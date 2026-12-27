@@ -1,0 +1,12 @@
+{
+  "module_id": "gem_calculator",
+  "title_zh": "宝石综合计算器",
+  "title_en": "Ultimate Gem Calculator",
+  "description_zh": "综合计算每小时宝石/遗物/电池扩容收益、可视化炸弹循环模拟、礼物掉落期望、神圣宝箱重随概率与 Rodys Relic DLC。",
+  "description_en": "Comprehensive hourly Gems/Relics/Bomb Cap calculator, interactive Bomb Rotation simulator, Gift Averages, Divine Chest reroll & Rodys Relic DLC.",
+  "icon": "items/gem.png",
+  "version": "1.0.0",
+  "source_sheet": "2.2 Idle Obelisk Miner: The Ultimate Gem Calculator",
+  "category": "economy",
+  "default_order": 5
+}

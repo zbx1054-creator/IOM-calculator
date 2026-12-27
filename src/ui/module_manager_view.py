@@ -21,7 +21,6 @@ from src.ui.widgets import SectionCard
 
 
 PLANNED_MODULES = [
-    ("v0.2 计划", "宝石综合计算器 2.2 (Ultimate Gem Calculator)", "包含宝石/遗物收益、可视化炸弹循环编辑器、礼物期望、神圣宝箱重随概率与 Rodys Relic DLC。"),
     ("v0.3 计划", "星辰收益清单 V2.0.6 (Star Gain Checklist)", "全来源星辰/超级星辰追踪，以及 What's Left 剩余提升收益排序预测。"),
     ("v0.3 计划", "契约与伤害计算器 2.0 (Contract / Damage Calc)", "契约期望点数与重生判断、升级所需契约统计与镐子伤害模拟。"),
     ("v0.4 计划", "钓鱼模拟 V3.3.3 (Let's Go Fishing)", "Obefish 升级覆盖模拟、船坞刷鱼与卡牌效率、传说鱼献祭与消耗计算。"),

@@ -1,0 +1,84 @@
+{
+  "source_sheet": "2.2 Ultimate Gem Calculator",
+  "founder_tiers": [
+    {"name": "F2P",     "supply_interval": 0,  "supply_2x": 0.00, "supply_3x": 0.00, "supply_crit": 0.00, "gold_bug_bonus": 0,  "speed_mult": 1.00, "freebie_gems_bonus": 0, "freebie_cap_bonus": 0,  "stonks_bonus": 0.0},
+    {"name": "Tier 1",  "supply_interval": 60, "supply_2x": 0.00, "supply_3x": 0.00, "supply_crit": 0.00, "gold_bug_bonus": 0,  "speed_mult": 1.00, "freebie_gems_bonus": 0, "freebie_cap_bonus": 0,  "stonks_bonus": 0.0},
+    {"name": "Tier 2",  "supply_interval": 58, "supply_2x": 0.12, "supply_3x": 0.00, "supply_crit": 0.00, "gold_bug_bonus": 0,  "speed_mult": 1.00, "freebie_gems_bonus": 0, "freebie_cap_bonus": 0,  "stonks_bonus": 0.0},
+    {"name": "Tier 3",  "supply_interval": 56, "supply_2x": 0.18, "supply_3x": 0.00, "supply_crit": 0.00, "gold_bug_bonus": 0,  "speed_mult": 1.00, "freebie_gems_bonus": 0, "freebie_cap_bonus": 0,  "stonks_bonus": 0.0},
+    {"name": "Tier 4",  "supply_interval": 54, "supply_2x": 0.24, "supply_3x": 0.00, "supply_crit": 0.00, "gold_bug_bonus": 0,  "speed_mult": 1.00, "freebie_gems_bonus": 0, "freebie_cap_bonus": 0,  "stonks_bonus": 0.0},
+    {"name": "Tier 5",  "supply_interval": 52, "supply_2x": 0.30, "supply_3x": 0.00, "supply_crit": 0.00, "gold_bug_bonus": 6,  "speed_mult": 1.00, "freebie_gems_bonus": 0, "freebie_cap_bonus": 0,  "stonks_bonus": 0.0},
+    {"name": "Tier 6",  "supply_interval": 50, "supply_2x": 0.36, "supply_3x": 0.00, "supply_crit": 0.00, "gold_bug_bonus": 9,  "speed_mult": 1.00, "freebie_gems_bonus": 0, "freebie_cap_bonus": 4,  "stonks_bonus": 0.0},
+    {"name": "Tier 7",  "supply_interval": 48, "supply_2x": 0.42, "supply_3x": 0.16, "supply_crit": 0.00, "gold_bug_bonus": 12, "speed_mult": 1.00, "freebie_gems_bonus": 0, "freebie_cap_bonus": 6,  "stonks_bonus": 0.0},
+    {"name": "Tier 8",  "supply_interval": 46, "supply_2x": 0.48, "supply_3x": 0.24, "supply_crit": 0.00, "gold_bug_bonus": 15, "speed_mult": 1.00, "freebie_gems_bonus": 2, "freebie_cap_bonus": 8,  "stonks_bonus": 0.0},
+    {"name": "Tier 9",  "supply_interval": 44, "supply_2x": 0.54, "supply_3x": 0.32, "supply_crit": 0.00, "gold_bug_bonus": 18, "speed_mult": 1.00, "freebie_gems_bonus": 3, "freebie_cap_bonus": 10, "stonks_bonus": 0.0},
+    {"name": "Tier 10", "supply_interval": 42, "supply_2x": 0.60, "supply_3x": 0.40, "supply_crit": 0.00, "gold_bug_bonus": 21, "speed_mult": 1.10, "freebie_gems_bonus": 4, "freebie_cap_bonus": 12, "stonks_bonus": 0.0},
+    {"name": "Tier 11", "supply_interval": 40, "supply_2x": 0.66, "supply_3x": 0.48, "supply_crit": 0.10, "gold_bug_bonus": 24, "speed_mult": 1.11, "freebie_gems_bonus": 5, "freebie_cap_bonus": 14, "stonks_bonus": 0.0},
+    {"name": "Tier 12", "supply_interval": 38, "supply_2x": 0.72, "supply_3x": 0.56, "supply_crit": 0.12, "gold_bug_bonus": 27, "speed_mult": 1.12, "freebie_gems_bonus": 6, "freebie_cap_bonus": 16, "stonks_bonus": 0.0},
+    {"name": "Tier 13", "supply_interval": 36, "supply_2x": 0.78, "supply_3x": 0.64, "supply_crit": 0.14, "gold_bug_bonus": 30, "speed_mult": 1.13, "freebie_gems_bonus": 7, "freebie_cap_bonus": 18, "stonks_bonus": 0.0025}
+  ],
+  "bomb_types": {
+    "gem":      {"emoji": "💎", "en": "Gem Bomb",      "zh": "宝石炸弹",   "base_cd": 315.0},
+    "cherry":   {"emoji": "🍒", "en": "Cherry Bomb",   "zh": "樱桃炸弹",   "base_cd": 330.0},
+    "battery":  {"emoji": "🔋", "en": "Battery Bomb",  "zh": "电池炸弹",   "base_cd": 345.0},
+    "d20":      {"emoji": "🎲", "en": "D20 Bomb",      "zh": "二十面骰炸弹", "base_cd": 400.0},
+    "founders": {"emoji": "⛲", "en": "Founders Bomb", "zh": "创始人炸弹",  "base_cd": 540.0}
+  },
+  "rotation_presets": {
+    "default_gem": {
+      "label_zh": "默认宝石循环 (Default Gem)",
+      "label_en": "Default Gem Rotation",
+      "sequence": ["gem","founders","cherry","gem","d20","founders","battery","founders","cherry","gem","d20","battery","cherry","gem","founders","d20","battery","cherry","gem","founders","d20","battery","cherry","gem","founders","d20","battery","cherry","gem","founders","d20","battery","cherry","gem","founders","d20","battery","cherry","gem","founders","battery","cherry","gem","founders","battery","cherry","gem","founders","battery","cherry","gem","founders","battery","cherry","gem","founders"]
+    },
+    "default_battery": {
+      "label_zh": "默认电池扩容循环 (Default Battery)",
+      "label_en": "Default Battery Rotation",
+      "sequence": ["gem","founders","cherry","battery","founders","d20","gem","founders","cherry","battery","d20","cherry","battery","d20","gem","founders","cherry","battery","d20","cherry","battery","d20","gem","founders","cherry","battery","d20","cherry","battery","d20","gem","founders","cherry","battery","d20","cherry","battery","d20","gem","founders","cherry","battery","d20","cherry","battery","d20","gem","founders","cherry","battery","d20","cherry","battery","d20","gem","founders"]
+    },
+    "default_d20": {
+      "label_zh": "默认 D20 综合循环 (Default D20)",
+      "label_en": "Default D20 Rotation",
+      "sequence": ["gem","founders","cherry","d20","gem","founders","battery","cherry","d20","gem","founders","battery","cherry","d20","gem","founders","battery","cherry","d20","gem","founders","battery","cherry","d20","gem","founders","battery","cherry","d20","gem","founders","battery","cherry","d20","gem","founders","battery","cherry","d20","gem","founders","battery","cherry","d20","gem","founders","battery","cherry","d20","gem","founders","battery","cherry","d20","gem","founders","battery"]
+    },
+    "sleep_custom": {
+      "label_zh": "均衡交替循环 (Balanced Cycle)",
+      "label_en": "Balanced Cycle",
+      "sequence": ["gem","founders","cherry","d20","battery","gem","founders","cherry","d20","battery","gem","founders","cherry","d20","battery","gem","founders","cherry","d20","battery","gem","founders","cherry","d20","battery","gem","founders","cherry","d20","battery","gem","founders","cherry","d20","battery","gem","founders","cherry","d20","battery","gem","founders","cherry","d20","battery","gem","founders","cherry","d20","battery","gem","founders","cherry","d20","battery","gem","founders"]
+    }
+  },
+  "drones": [
+    {"id": "bear",       "en": "Bear Drone",       "zh": "熊无人机",   "suit_idx": 0,  "base_sec": 240.0, "grade_sec": 12.0,  "json_equipped": "is_drone_bear_equipped",       "json_fueled": "is_drone_bear_equipped_and_fueled",       "json_grade": "bear_fuel_grade"},
+    {"id": "chain",      "en": "Chain Drone",      "zh": "链条无人机", "suit_idx": 1,  "base_sec": 220.0, "grade_sec": 11.0,  "json_equipped": "is_drone_chain_equipped",      "json_fueled": "is_drone_chain_equipped_and_fueled",      "json_grade": "chain_fuel_grade"},
+    {"id": "midas",      "en": "Midas Drone",      "zh": "迈达斯无人机","suit_idx": 2,  "base_sec": 200.0, "grade_sec": 10.0,  "json_equipped": "is_drone_midas_equipped",      "json_fueled": "is_drone_midas_equipped_and_fueled",      "json_grade": "midas_fuel_grade"},
+    {"id": "frogger",    "en": "Frogger Drone",    "zh": "青蛙无人机", "suit_idx": 3,  "base_sec": 180.0, "grade_sec": 9.0,   "json_equipped": "is_drone_frogger_equipped",    "json_fueled": "is_drone_frogger_equipped_and_fueled",    "json_grade": "frogger_fuel_grade"},
+    {"id": "veinseeker", "en": "Veinseeker Drone", "zh": "寻脉无人机", "suit_idx": 4,  "base_sec": 160.0, "grade_sec": 8.0,   "json_equipped": "is_drone_veinseeker_equipped", "json_fueled": "is_drone_veinseeker_equipped_and_fueled", "json_grade": "veinseeker_fuel_grade"},
+    {"id": "starburst",  "en": "Starburst Drone",  "zh": "星爆无人机", "suit_idx": 5,  "base_sec": 140.0, "grade_sec": 7.0,   "json_equipped": "is_drone_starburst_equipped",  "json_fueled": "is_drone_starburst_equipped_and_fueled",  "json_grade": "starburst_fuel_grade"},
+    {"id": "elixir",     "en": "Elixir Drone",     "zh": "灵药无人机", "suit_idx": 6,  "base_sec": 210.0, "grade_sec": 10.5,  "json_equipped": "is_drone_elixir_equipped",     "json_fueled": "is_drone_elixir_equipped_and_fueled",     "json_grade": "elixir_fuel_grade"},
+    {"id": "void",       "en": "Void Drone",       "zh": "虚空无人机", "suit_idx": 7,  "base_sec": 180.0, "grade_sec": 9.0,   "json_equipped": "is_drone_void_equipped",       "json_fueled": "is_drone_void_equipped_and_fueled",       "json_grade": "void_fuel_grade"},
+    {"id": "angler",     "en": "Angler Drone",     "zh": "垂钓无人机", "suit_idx": 8,  "base_sec": 120.0, "grade_sec": 6.0,   "json_equipped": "is_drone_angler_equipped",     "json_fueled": "is_drone_angler_equipped_and_fueled",     "json_grade": "angler_fuel_grade"},
+    {"id": "prism",      "en": "Prism Drone",      "zh": "棱镜无人机", "suit_idx": 9,  "base_sec": 70.0,  "grade_sec": 3.0,   "json_equipped": "is_drone_prism_equipped",      "json_fueled": "is_drone_prism_equipped_and_fueled",      "json_grade": "prism_fuel_grade"},
+    {"id": "minotaur",   "en": "Minotaur Drone",   "zh": "米诺陶无人机","suit_idx": 10, "base_sec": 65.0,  "grade_sec": 3.0,   "json_equipped": "is_drone_minotaur_equipped",   "json_fueled": "is_drone_minotaur_equipped_and_fueled",   "json_grade": "minotaur_fuel_grade"}
+  ],
+  "sticker_keys": [
+    {"id": "gems",            "en": "Gems",           "zh": "宝石贴纸",     "array_idx": 0},
+    {"id": "relics",          "en": "Relics",         "zh": "遗物贴纸",     "array_idx": 1},
+    {"id": "fuel",            "en": "Fuel",           "zh": "燃料贴纸",     "array_idx": 2},
+    {"id": "skill_bits",      "en": "Skill Bits",     "zh": "技能碎片贴纸",  "array_idx": 3},
+    {"id": "cherry_charges",  "en": "Cherry Charges", "zh": "樱桃充能贴纸",  "array_idx": 4},
+    {"id": "sushi",           "en": "Sushi",          "zh": "寿司贴纸",     "array_idx": 5},
+    {"id": "steak",           "en": "Steak",          "zh": "牛排贴纸",     "array_idx": 6},
+    {"id": "candy",           "en": "Candy",          "zh": "糖果贴纸",     "array_idx": 7},
+    {"id": "frogspawn",       "en": "Frogspawn",      "zh": "蛙卵贴纸",     "array_idx": 8}
+  ],
+  "gift_drop_multipliers": [
+    {"mult": 3.0,  "odds": 0.05},
+    {"mult": 50.0, "odds": 0.0004}
+  ],
+  "divine_chest_constants": {
+    "divine_odds_per_chest": 0.00004,
+    "reroll_gem_cost": 200.0,
+    "upper_recommend_prob": 0.98,
+    "borderline_prob": 0.63,
+    "stretch_prob": 0.10,
+    "max_divines_total": 123
+  }
+}

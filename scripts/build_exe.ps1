@@ -19,6 +19,7 @@ pyinstaller `
     --icon "assets/icons/items/gem.ico" `
     --add-data "data;data" `
     --add-data "assets;assets" `
+    --add-data "src/modules/gem_calculator/manifest.json;src/modules/gem_calculator" `
     --add-data "src/modules/best_floor/manifest.json;src/modules/best_floor" `
     --add-data "src/modules/frogspawn/manifest.json;src/modules/frogspawn" `
     --add-data "src/modules/world3_checklist/manifest.json;src/modules/world3_checklist" `
