@@ -200,6 +200,38 @@ class TestGemCalculatorEngine(unittest.TestCase):
             self.assertEqual(eff_g2.d20_refills, 72.0)
             self.assertTrue(eff_g2.has_10x_bomb_buff_in_json)
 
+    def test_empty_rotation_and_drone_three_states(self):
+        p = GemCalcParams(
+            obelisk_level=45,
+            worlds_unlocked=2,
+            game_speed_multi=3.0,
+            bomb_recharge_speed=5.0,
+            bomb_capacity=5000.0,
+            elixir_equipped=False,
+            elixir_fueled=False,
+        )
+        # Empty rotation should cleanly produce 0 bomb gems without division by zero
+        r_empty = calculate_gem_summary(p, [], self.data)
+        self.assertEqual(r_empty.bomb_rotation.sequence, [])
+        self.assertEqual(r_empty.gems_from_bombs, 0.0)
+
+        # Elixir equipped (unfueled) gives 0 fuel cost and boosts 10x/2x buffs
+        seq = self.data["rotation_presets"]["default_d20"]["sequence"]
+        r_off = calculate_gem_summary(p, seq, self.data)
+        p_eq = GemCalcParams(**p.__dict__)
+        p_eq.elixir_equipped = True
+        p_eq.elixir_fueled = False
+        r_eq = calculate_gem_summary(p_eq, seq, self.data)
+        self.assertEqual(r_eq.drone_fuel_gem_cost, 0.0)
+        self.assertGreater(r_eq.buff_10x_bomb_min_per_hr, r_off.buff_10x_bomb_min_per_hr)
+
+        # Elixir fueled incurs fuel cost and increases 10x/2x buffs further
+        p_fl = GemCalcParams(**p_eq.__dict__)
+        p_fl.elixir_fueled = True
+        r_fl = calculate_gem_summary(p_fl, seq, self.data)
+        self.assertGreater(r_fl.drone_fuel_gem_cost, 0.0)
+        self.assertGreater(r_fl.buff_10x_bomb_min_per_hr, r_eq.buff_10x_bomb_min_per_hr)
+
 
 if __name__ == "__main__":
     unittest.main()

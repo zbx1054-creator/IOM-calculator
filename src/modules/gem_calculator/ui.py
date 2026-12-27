@@ -28,6 +28,7 @@ from src.core.formatting import format_delta, format_duration, format_number, fo
 from src.core.i18n import I18nManager
 from src.core.state import AppState
 from src.modules.gem_calculator.engine import (
+    GemCalcParams,
     apply_overrides,
     calculate_divine_chests,
     calculate_gem_summary,
@@ -50,6 +51,8 @@ class GemCalculatorView(QWidget):
 
         self.num_controls: dict[str, OverrideNumberRow] = {}
         self.bool_controls: dict[str, OverrideBoolRow] = {}
+        self.drone_combos: dict[str, QComboBox] = {}
+        self.drone_labels: dict[str, QLabel] = {}
 
         root = QVBoxLayout(self)
         root.setContentsMargins(18, 14, 18, 14)
@@ -292,12 +295,14 @@ class GemCalculatorView(QWidget):
         self.sp_total_chests = QSpinBox()
         self.sp_total_chests.setRange(100, 10_000_000)
         self.sp_total_chests.setSingleStep(10000)
+        self.sp_total_chests.setKeyboardTracking(False)
         self.sp_total_chests.valueChanged.connect(lambda v: self._on_override("total_relic_chests", int(v)))
         grid.addWidget(self.sp_total_chests, 0, 1)
 
         grid.addWidget(QLabel("当前神圣数 (Current Divines)："), 0, 2)
         self.sp_cur_divines = QSpinBox()
         self.sp_cur_divines.setRange(0, 123)
+        self.sp_cur_divines.setKeyboardTracking(False)
         self.sp_cur_divines.valueChanged.connect(lambda v: self._on_override("current_divines", int(v)))
         grid.addWidget(self.sp_cur_divines, 0, 3)
 
@@ -306,6 +311,7 @@ class GemCalculatorView(QWidget):
         self.sp_gem_budget.setRange(0, 1e10)
         self.sp_gem_budget.setDecimals(0)
         self.sp_gem_budget.setSingleStep(10000)
+        self.sp_gem_budget.setKeyboardTracking(False)
         self.sp_gem_budget.valueChanged.connect(lambda v: self._on_override("reroll_gems_budget", float(v)))
         grid.addWidget(self.sp_gem_budget, 1, 1)
 
@@ -415,7 +421,49 @@ class GemCalculatorView(QWidget):
         add_num(c_free.body_layout, "super_stonks_multi", "Super Stonks Multiplier", "super_stonks_multi", "x", 2, 1000, 2, 0.5)
         lay.addWidget(c_free)
 
-        c_lb = SectionCard("战利品虫与无人机配置")
+        c_dr = SectionCard(
+            "无人机搭配与供油 (Drone Loadout)",
+            "可随时手动自由切换搭配（不受真实模式锁定限制）；初始值来自 JSON，点右上角可一键还原。",
+        )
+        btn_sync_dr = QPushButton("同步 JSON")
+        btn_sync_dr.setProperty("variant", "ghost")
+        btn_sync_dr.setToolTip("将 3 架无人机的装备与供油状态还原为导入 JSON 时的状态")
+        btn_sync_dr.clicked.connect(self._reset_drones_to_json)
+        c_dr.header_layout.addWidget(btn_sync_dr)
+
+        for dkey, dtitle in (
+            ("bear", "熊无人机 (Bear)"),
+            ("frogger", "青蛙无人机 (Frogger)"),
+            ("elixir", "药剂无人机 (Elixir)"),
+        ):
+            drow = QHBoxLayout()
+            drow.setSpacing(6)
+            dlbl = QLabel(dtitle)
+            dlbl.setWordWrap(True)
+            drow.addWidget(dlbl, 1)
+            dcb = QComboBox()
+            dcb.addItem("未装备", "off")
+            dcb.addItem("已装备（不供油）", "equipped")
+            dcb.addItem("已装备 + 供油", "fueled")
+            dcb.setMinimumWidth(134)
+            dcb.currentIndexChanged.connect(
+                lambda _i, dk=dkey, box=dcb: self._on_drone_mode_changed(dk, str(box.currentData()))
+            )
+            drow.addWidget(dcb)
+            c_dr.body_layout.addLayout(drow)
+            self.drone_labels[dkey] = dlbl
+            self.drone_combos[dkey] = dcb
+
+        self.drone_analysis_lbl = QLabel("")
+        self.drone_analysis_lbl.setWordWrap(True)
+        self.drone_analysis_lbl.setStyleSheet(
+            "color: #CBD5E1; font-size: 11px; background-color: #101521; "
+            "border: 1px solid #243044; border-radius: 6px; padding: 7px 9px;"
+        )
+        c_dr.body_layout.addWidget(self.drone_analysis_lbl)
+        lay.addWidget(c_dr)
+
+        c_lb = SectionCard("战利品虫配置")
         add_num(c_lb.body_layout, "lootbug_spawn_rate", "Lootbug Spawn Rate", "lootbug_spawn_rate", "x", 1, 1000, 2, 0.5)
         add_num(c_lb.body_layout, "lootbug_loot_multi", "Lootbug Loot Multi", "lootbug_loot_multi", "x", 1, 1000, 2, 0.25)
         add_num(c_lb.body_layout, "lootbug_golden_chance", "Golden Lootbug Chance", "lootbug_golden_chance", "%", 0, 1, 2, 2, 100.0)
@@ -425,9 +473,6 @@ class GemCalculatorView(QWidget):
         add_bool(c_lb.body_layout, "buy_2x_speed", "Buy Paid 2x Game Speed", None)
         add_bool(c_lb.body_layout, "buy_arch_seconds", "Buy Paid Arch Seconds", None)
         add_bool(c_lb.body_layout, "buy_fish_ticks", "Buy Paid Fish Ticks", None)
-        add_bool(c_lb.body_layout, "bear_fueled", "Bear Drone Fueled", "is_drone_bear_equipped_and_fueled")
-        add_bool(c_lb.body_layout, "frogger_fueled", "Frogger Drone Fueled", "is_drone_frogger_equipped_and_fueled")
-        add_bool(c_lb.body_layout, "elixir_fueled", "Elixir Drone Fueled", "is_drone_elixir_equipped_and_fueled")
         lay.addWidget(c_lb)
 
         c_st = SectionCard("礼物贴纸数量 (Gift Stickers)")
@@ -448,7 +493,7 @@ class GemCalculatorView(QWidget):
     # =========================================================================
     def _get_rotation(self) -> list[str]:
         saved = self.state.get_manual("gem_rotation")
-        if isinstance(saved, list) and len(saved) > 0:
+        if isinstance(saved, list):
             return list(saved)
         return list(self.data["rotation_presets"]["default_d20"]["sequence"])
 
@@ -484,8 +529,11 @@ class GemCalculatorView(QWidget):
     def _rebuild_rotation_chips(self, seq: list[str]) -> None:
         while self.rot_grid.count():
             it = self.rot_grid.takeAt(0)
-            if it.widget():
-                it.widget().deleteLater()
+            w = it.widget()
+            if w is not None:
+                w.hide()
+                w.setParent(None)
+                w.deleteLater()
         btypes = self.data["bomb_types"]
         cols = 14
         for idx, bk in enumerate(seq):
@@ -495,11 +543,34 @@ class GemCalculatorView(QWidget):
             btn.setToolTip(f"第 {idx+1} 步：{info['zh']} ({info['en']})\n点击移除此步")
             btn.clicked.connect(lambda _=False, i=idx: self._remove_bomb_at(i))
             self.rot_grid.addWidget(btn, idx // cols, idx % cols)
-        self.rot_count_lbl.setText(f"当前循环共 {len(seq)} 步（最多 80 步，点击单个图标即可删除）")
+        if seq:
+            self.rot_count_lbl.setText(f"当前循环共 {len(seq)} 步（最多 80 步，点击单个图标即可删除）")
+        else:
+            self.rot_count_lbl.setText("当前循环已清空（0 步）· 点击上方炸弹按钮自由编排，或选择预设后点击「应用此预设」")
 
     # =========================================================================
     # State sync & Refresh
     # =========================================================================
+    def _on_drone_mode_changed(self, drone_key: str, mode: str) -> None:
+        if self._updating:
+            return
+        base = extract_base_params(self.state, self.data)
+        eq = mode in ("equipped", "fueled")
+        fl = mode == "fueled"
+        self._updating = True
+        self.state.set_override(f"gem.{drone_key}_equipped", eq, base_value=getattr(base, f"{drone_key}_equipped"))
+        self.state.set_override(f"gem.{drone_key}_fueled", fl, base_value=getattr(base, f"{drone_key}_fueled"))
+        self._updating = False
+        self.refresh()
+
+    def _reset_drones_to_json(self) -> None:
+        self._updating = True
+        for dk in ("bear", "frogger", "elixir"):
+            self.state.clear_override(f"gem.{dk}_equipped")
+            self.state.clear_override(f"gem.{dk}_fueled")
+        self._updating = False
+        self.refresh()
+
     def _on_override(self, field_name: str, val) -> None:
         if self._updating:
             return
@@ -532,27 +603,49 @@ class GemCalculatorView(QWidget):
         sim = self.state.is_simulation_mode
         for fn, ctrl in self.num_controls.items():
             _, is_ov = self.state.get_effective(f"gem.{fn}", getattr(base, fn))
-            ctrl.set_values(float(getattr(eff, fn)), float(getattr(base, fn)), is_ov)
+            real_base = float(self.state.get_reality(f"gem.{fn}", getattr(base, fn)))
+            ctrl.set_values(float(getattr(eff, fn)), real_base, is_ov)
             ctrl.set_mode_locked(sim)
         for fn, ctrl in self.bool_controls.items():
             _, is_ov = self.state.get_effective(f"gem.{fn}", getattr(base, fn))
             ctrl.set_values(bool(getattr(eff, fn)), is_ov)
             ctrl.set_mode_locked(sim)
 
+        # Sync 3-state Drone Loadout selectors (always editable)
+        drone_meta = [
+            ("bear", "熊无人机", "Bear", eff.bear_equipped, eff.bear_fueled, eff.bear_suit_level, eff.bear_fuel_grade),
+            ("frogger", "青蛙无人机", "Frogger", eff.frogger_equipped, eff.frogger_fueled, eff.frogger_suit_level, eff.frogger_fuel_grade),
+            ("elixir", "药剂无人机", "Elixir", eff.elixir_equipped, eff.elixir_fueled, eff.elixir_suit_level, eff.elixir_fuel_grade),
+        ]
+        for dk, zh_n, en_n, eq, fl, slv, flv in drone_meta:
+            name_txt = en_n if self.i18n.mode == I18nManager.MODE_EN else zh_n
+            self.drone_labels[dk].setText(f"{name_txt}  <span style='color:#94A3B8;font-size:11px;'>(服{slv}·油{flv})</span>")
+            self.drone_labels[dk].setToolTip(f"{zh_n} ({en_n})\n服装等级：Lv.{slv} ｜ 燃料等级：Lv.{flv}")
+            mode_val = "fueled" if (eq and fl) else ("equipped" if eq else "off")
+            cb = self.drone_combos[dk]
+            idx = cb.findData(mode_val)
+            if idx >= 0 and cb.currentIndex() != idx:
+                cb.setCurrentIndex(idx)
+
         # Sync Founder & Divine inputs
         ci = self.cb_cur_founder.findData(eff.founder_tier)
-        if ci >= 0:
+        if ci >= 0 and self.cb_cur_founder.currentIndex() != ci:
             self.cb_cur_founder.setCurrentIndex(ci)
-        self.chk_sim_founder.setChecked(eff.sim_founder_enabled)
+        if self.chk_sim_founder.isChecked() != eff.sim_founder_enabled:
+            self.chk_sim_founder.setChecked(eff.sim_founder_enabled)
         ti = self.cb_tgt_founder.findData(eff.target_founder_tier)
-        if ti >= 0:
+        if ti >= 0 and self.cb_tgt_founder.currentIndex() != ti:
             self.cb_tgt_founder.setCurrentIndex(ti)
         self.cb_tgt_founder.setEnabled(eff.sim_founder_enabled)
 
-        self.sp_total_chests.setValue(int(eff.total_relic_chests))
-        self.sp_cur_divines.setValue(int(eff.current_divines))
-        self.sp_gem_budget.setValue(float(eff.reroll_gems_budget))
-        self.chk_large_packs.setChecked(bool(eff.purchase_large_resource_packs))
+        if self.sp_total_chests.value() != int(eff.total_relic_chests):
+            self.sp_total_chests.setValue(int(eff.total_relic_chests))
+        if self.sp_cur_divines.value() != int(eff.current_divines):
+            self.sp_cur_divines.setValue(int(eff.current_divines))
+        if abs(self.sp_gem_budget.value() - float(eff.reroll_gems_budget)) > 1e-6:
+            self.sp_gem_budget.setValue(float(eff.reroll_gems_budget))
+        if self.chk_large_packs.isChecked() != bool(eff.purchase_large_resource_packs):
+            self.chk_large_packs.setChecked(bool(eff.purchase_large_resource_packs))
         self._updating = False
 
         seq = self._get_rotation()
@@ -561,6 +654,34 @@ class GemCalculatorView(QWidget):
         res = calculate_gem_summary(eff, seq, self.data)
         base_res = calculate_gem_summary(base, seq, self.data) if ov_count > 0 else res
         n = self.state.notation
+
+        # Per-drone marginal impact breakdown (compared against turning that single drone off)
+        def _drone_delta_html(label: str, dkey: str, test_fueled: bool) -> str:
+            p_off = GemCalcParams(**eff.__dict__)
+            setattr(p_off, f"{dkey}_equipped", False)
+            setattr(p_off, f"{dkey}_fueled", False)
+            p_on = GemCalcParams(**eff.__dict__)
+            setattr(p_on, f"{dkey}_equipped", True)
+            setattr(p_on, f"{dkey}_fueled", test_fueled)
+            r_off = calculate_gem_summary(p_off, seq, self.data)
+            r_on = calculate_gem_summary(p_on, seq, self.data)
+            dg = r_on.total_gems_per_hour - r_off.total_gems_per_hour
+            dr = r_on.total_relics_per_hour - r_off.total_relics_per_hour
+            df = r_on.drone_fuel_gem_cost - r_off.drone_fuel_gem_cost
+            col = "#34D399" if dg >= 0 else "#FB7185"
+            sign = "+" if dg >= 0 else ""
+            extra = f" · 遗物 +{format_number(dr, n, 1)}/h" if dr > 0.05 else ""
+            fuel_txt = f"（油 -{format_number(df, n, 1)}/h）" if df > 0.05 else "（0 耗油）"
+            return f"<b>{label}</b>：<span style='color:{col};font-weight:700;'>{sign}{format_number(dg, n, 1)} 💎/h</span>{extra} {fuel_txt}"
+
+        self.drone_analysis_lbl.setText(
+            f"当前无人机总耗油：<b style='color:#FB7185;'>-{format_number(res.drone_fuel_gem_cost, n, 1)} 💎/h</b><br>"
+            + _drone_delta_html("熊(供油)", "bear", True) + "<br>"
+            + _drone_delta_html("青蛙(供油)", "frogger", True) + "<br>"
+            + _drone_delta_html("药剂(不供油)", "elixir", False) + "<br>"
+            + _drone_delta_html("药剂(供油)", "elixir", True)
+            + "<br><span style='color:#94A3B8;'>注：若某机显示负宝石，是因为燃料耗钻（及熊机增加的付费虫开销）高于其带来的炸弹/虫收益，此时可改选不供油或未装备。</span>"
+        )
 
         # --- Tab 1: Overview ---
         self.kpi_gems_hr.set_value(

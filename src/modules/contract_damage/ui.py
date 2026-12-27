@@ -262,7 +262,7 @@ class ContractDamageView(QWidget):
         # 33-upgrade table
         n = len(self.data["upgrades"])
         self.upg_table = QTableWidget(n, 7)
-        self.upg_table.setHorizontalHeaderLabels(["世界", "契约升级项", "预设", "当前等级", "目标等级", "上限", "所需点数 / 契约"])
+        self.upg_table.setHorizontalHeaderLabels(["世界", "契约升级项", "预设", "当前等级", "目标等级", "等级/上限", "所需点数 / 契约"])
         self.upg_table.verticalHeader().setVisible(False)
         self.upg_table.setAlternatingRowColors(True)
         self.upg_table.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeToContents)
@@ -281,6 +281,7 @@ class ContractDamageView(QWidget):
             sc.setRange(0, 120)
             sc.setFixedHeight(28)
             sc.setAlignment(Qt.AlignRight)
+            sc.setKeyboardTracking(False)
             sc.valueChanged.connect(lambda v, i=idx: self._on_cur_lvl_changed(i, v))
             self._cur_spins.append(sc)
             self.upg_table.setCellWidget(idx, 3, sc)
@@ -289,6 +290,7 @@ class ContractDamageView(QWidget):
             sd.setRange(0, 120)
             sd.setFixedHeight(28)
             sd.setAlignment(Qt.AlignRight)
+            sd.setKeyboardTracking(False)
             sd.valueChanged.connect(lambda v, i=idx: self._on_des_lvl_changed(i, v))
             self._des_spins.append(sd)
             self.upg_table.setCellWidget(idx, 4, sd)
@@ -510,13 +512,13 @@ class ContractDamageView(QWidget):
             self._des_spins[i].setEnabled(row.unlocked)
 
             if not row.unlocked:
-                m_item = QTableWidgetItem("未解锁")
+                m_item = QTableWidgetItem(f"未解锁 (0/{row.max_level})")
                 m_item.setForeground(QColor("#64748B"))
             elif row.current_level >= row.max_level:
-                m_item = QTableWidgetItem(f"✓ 已满 ({row.max_level})")
+                m_item = QTableWidgetItem(f"✓ {row.current_level}/{row.max_level}")
                 m_item.setForeground(QColor("#34D399"))
             else:
-                m_item = QTableWidgetItem(f"差 {row.max_level - row.current_level} / {row.max_level}")
+                m_item = QTableWidgetItem(f"{row.current_level}/{row.max_level}")
                 m_item.setForeground(QColor("#FBBF24"))
             m_item.setTextAlignment(Qt.AlignCenter)
             self.upg_table.setItem(i, 5, m_item)

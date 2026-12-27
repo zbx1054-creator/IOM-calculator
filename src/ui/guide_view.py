@@ -49,7 +49,7 @@ class GuideView(QWidget):
                 <ul>
                     <li>所有由 JSON 自动读取的属性自动锁定防误改；</li>
                     <li>凡带有紫色 <code>手动</code> 标签的非 JSON 项，填好后自动<b>永久保存</b>为你的真实数据，后续重导新版 JSON 也不会被清空；</li>
-                    <li>满级项目统一以翠绿 <code>✓ 满</code> 标记，未满级项目以琥珀橙 <code>未满 / 差 X</code> 提醒。</li>
+                    <li>满级项目统一以翠绿 <code>✓ 当前/满级</code> 标记，未满级项目统一以琥珀黄 <code>当前/满级</code> 提醒。</li>
                 </ul>
             </li>
             <li><b>🧪 模拟模式（顶栏一键切换）</b>：

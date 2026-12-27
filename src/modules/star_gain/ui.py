@@ -163,9 +163,9 @@ class StarGainView(QWidget):
         self._add_combo_row(g1, "当前星辰卡牌品阶", self.tier_combo)
 
         self._add_bool(g1, "ctrl_f_following", "Ctrl-F Following", None)
-        self._add_bool(g1, "elixir_equipped", "Elixir Drone Fueled", "is_drone_elixir_equipped_and_fueled")
-        self._add_bool(g1, "starburst_equipped", "Starburst Drone Fueled", "is_drone_starburst_equipped_and_fueled")
-        self._add_bool(g1, "midas_equipped", "Enhanced Midas Fueled", "is_drone_midas_equipped_and_fueled")
+        self._add_bool(g1, "elixir_equipped", "Elixir Drone Fueled", "is_drone_elixir_equipped_and_fueled", allow_reality_edit=True)
+        self._add_bool(g1, "starburst_equipped", "Starburst Drone Fueled", "is_drone_starburst_equipped_and_fueled", allow_reality_edit=True)
+        self._add_bool(g1, "midas_equipped", "Enhanced Midas Fueled", "is_drone_midas_equipped_and_fueled", allow_reality_edit=True)
         self._add_bool(g1, "full_2x_spawn_buff", "Full 2x Star Spawn Buff", None)
         self._add_bool(g1, "full_3x_super_buff", "Full 3x Super Star Buff", None)
         self._add_bool(g1, "starfruit_active", "Starfruit Active", None)
@@ -267,6 +267,7 @@ class StarGainView(QWidget):
             sp = QSpinBox()
             sp.setRange(0, 100)
             sp.setFixedWidth(74)
+            sp.setKeyboardTracking(False)
             sp.valueChanged.connect(lambda v, k=key: self._on_whatif_changed(k, v))
             cap_l = QLabel("0")
             cap_l.setAlignment(Qt.AlignCenter)
@@ -436,15 +437,15 @@ class StarGainView(QWidget):
         self.wl_summary.setProperty("role", "muted")
         lay.addWidget(self.wl_summary)
 
-        self.wl_table = QTableWidget(0, 8)
-        self.wl_table.setHorizontalHeaderLabels(["分类", "未满级升级项", "当前", "上限", "还差", "方尖碑", "世界", "影响"])
+        self.wl_table = QTableWidget(0, 6)
+        self.wl_table.setHorizontalHeaderLabels(["分类", "未满级升级项", "等级/上限", "方尖碑", "世界", "影响"])
         self.wl_table.verticalHeader().setVisible(False)
         self.wl_table.setEditTriggers(QTableWidget.NoEditTriggers)
         self.wl_table.setAlternatingRowColors(True)
         self.wl_table.setSortingEnabled(True)
         self.wl_table.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeToContents)
         self.wl_table.horizontalHeader().setSectionResizeMode(1, QHeaderView.Stretch)
-        for c in (2, 3, 4, 5, 6, 7):
+        for c in (2, 3, 4, 5):
             self.wl_table.horizontalHeader().setSectionResizeMode(c, QHeaderView.ResizeToContents)
         lay.addWidget(self.wl_table, 1)
         return w
@@ -475,8 +476,8 @@ class StarGainView(QWidget):
         bar.addWidget(self.cl_manual_only)
         lay.addLayout(bar)
 
-        self.cl_table = QTableWidget(0, 6)
-        self.cl_table.setHorizontalHeaderLabels(["分类", "升级项", "来源", "当前等级", "上限", "状态"])
+        self.cl_table = QTableWidget(0, 5)
+        self.cl_table.setHorizontalHeaderLabels(["分类", "升级项", "来源", "当前等级", "等级/上限"])
         self.cl_table.verticalHeader().setVisible(False)
         self.cl_table.setAlternatingRowColors(True)
         self.cl_table.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeToContents)
@@ -484,7 +485,6 @@ class StarGainView(QWidget):
         self.cl_table.horizontalHeader().setSectionResizeMode(2, QHeaderView.ResizeToContents)
         self.cl_table.horizontalHeader().setSectionResizeMode(3, QHeaderView.Fixed)
         self.cl_table.horizontalHeader().setSectionResizeMode(4, QHeaderView.ResizeToContents)
-        self.cl_table.horizontalHeader().setSectionResizeMode(5, QHeaderView.ResizeToContents)
         self.cl_table.setColumnWidth(3, 88)
         lay.addWidget(self.cl_table, 1)
         return w
@@ -517,8 +517,8 @@ class StarGainView(QWidget):
         self.num_controls[key] = row
         card.body_layout.addWidget(row)
 
-    def _add_bool(self, card: SectionCard, key: str, en_key: str, json_key: str | None) -> None:
-        row = OverrideBoolRow(self.i18n, en_key, json_key=json_key)
+    def _add_bool(self, card: SectionCard, key: str, en_key: str, json_key: str | None, allow_reality_edit: bool = False) -> None:
+        row = OverrideBoolRow(self.i18n, en_key, json_key=json_key, allow_reality_edit=allow_reality_edit)
         row.valueChanged.connect(lambda val, k=key: self._on_bool_changed(k, val))
         row.resetRequested.connect(lambda k=key: self.state.clear_override(f"sg.{k}"))
         self.bool_controls[key] = row
@@ -810,17 +810,19 @@ class StarGainView(QWidget):
             u_item.setToolTip(tip)
             self.wl_table.setItem(i, 1, u_item)
 
-            for c_idx, val in ((2, r.current_level), (3, r.cap), (4, r.remaining), (5, r.req_obelisk)):
-                it = QTableWidgetItem()
-                it.setData(Qt.DisplayRole, int(val))
-                it.setTextAlignment(Qt.AlignCenter)
-                if c_idx == 4:
-                    it.setForeground(QColor("#FBBF24"))
-                self.wl_table.setItem(i, c_idx, it)
+            prog_it = QTableWidgetItem(f"{r.current_level}/{r.cap}")
+            prog_it.setTextAlignment(Qt.AlignCenter)
+            prog_it.setForeground(QColor("#FBBF24"))
+            self.wl_table.setItem(i, 2, prog_it)
+
+            ob_it = QTableWidgetItem()
+            ob_it.setData(Qt.DisplayRole, int(r.req_obelisk))
+            ob_it.setTextAlignment(Qt.AlignCenter)
+            self.wl_table.setItem(i, 3, ob_it)
 
             wi = QTableWidgetItem(f"W{r.req_world}")
             wi.setTextAlignment(Qt.AlignCenter)
-            self.wl_table.setItem(i, 6, wi)
+            self.wl_table.setItem(i, 4, wi)
 
             imp_parts = []
             if r.affects_stars:
@@ -831,7 +833,7 @@ class StarGainView(QWidget):
                 imp_parts.append("上限/前置")
             ii = QTableWidgetItem(" + ".join(imp_parts))
             ii.setTextAlignment(Qt.AlignCenter)
-            self.wl_table.setItem(i, 7, ii)
+            self.wl_table.setItem(i, 5, ii)
         self.wl_table.setSortingEnabled(True)
 
     def _refresh_checklist_table(self) -> None:
@@ -880,6 +882,7 @@ class StarGainView(QWidget):
                 sp.setFixedHeight(28)
                 sp.setValue(r.current_level)
                 sp.setAlignment(Qt.AlignRight)
+                sp.setKeyboardTracking(False)
                 sp.valueChanged.connect(lambda v, iid=r.id: self._on_manual_item_changed(iid, v))
                 self.cl_table.setCellWidget(i, 3, sp)
             else:
@@ -888,12 +891,10 @@ class StarGainView(QWidget):
                 ci.setTextAlignment(Qt.AlignCenter)
                 self.cl_table.setItem(i, 3, ci)
 
-            capi = QTableWidgetItem(str(r.cap))
-            capi.setTextAlignment(Qt.AlignCenter)
-            self.cl_table.setItem(i, 4, capi)
-
-            st_item = QTableWidgetItem("✓ 已满" if r.remaining == 0 else f"未满 · 差 {r.remaining}")
+            st_item = QTableWidgetItem(
+                f"✓ {r.current_level}/{r.cap}" if r.remaining == 0 else f"{r.current_level}/{r.cap}"
+            )
             st_item.setTextAlignment(Qt.AlignCenter)
             st_item.setForeground(QColor("#34D399") if r.remaining == 0 else QColor("#FBBF24"))
-            self.cl_table.setItem(i, 5, st_item)
+            self.cl_table.setItem(i, 4, st_item)
         self._updating = False

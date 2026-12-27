@@ -135,9 +135,9 @@ class FishingView(QWidget):
         self._add_combo_row(g1, "当前活跃船坞", self.dock_combo)
         self._add_num(g1, "gems_per_hour", "Gems Per Hour (Fishing)", None, minimum=0, maximum=1e7, decimals=0, step=500)
         self._add_num(g1, "active_playtime_hrs", "Active Playtime (h/day)", None, minimum=0, maximum=24, decimals=1, step=1)
-        self._add_bool(g1, "elixir_3x_tick", "Elixir 3x Fishing Tick", "lootbug_and_elixir_uptime_array")
-        self._add_bool(g1, "angler_equipped", "Angler Drone Fueled", "is_drone_angler_equipped_and_fueled")
-        self._add_bool(g1, "pike_active", "Pike Item Active", "item_uptime_array")
+        self._add_bool(g1, "elixir_3x_tick", "Elixir 3x Fishing Tick", "lootbug_and_elixir_uptime_array", allow_reality_edit=True)
+        self._add_bool(g1, "angler_equipped", "Angler Drone Fueled", "is_drone_angler_equipped_and_fueled", allow_reality_edit=True)
+        self._add_bool(g1, "pike_active", "Pike Item Active", "item_uptime_array", allow_reality_edit=True)
         self._add_num(g1, "forbidden_sushi_bonus", "Forbidden Sushi Ticks", None, minimum=0, maximum=10, decimals=0, step=1, cap=10)
         rlay.addWidget(g1)
 
@@ -188,7 +188,7 @@ class FishingView(QWidget):
 
         n = len(self.data["upgrades"])
         self.upg_table = QTableWidget(n, 7)
-        self.upg_table.setHorizontalHeaderLabels(["🏆", "钓鱼升级项", "当前等级", "上限", "下级增幅", "下级消耗 (鱼类)", "预计耗时"])
+        self.upg_table.setHorizontalHeaderLabels(["🏆", "钓鱼升级项", "当前等级", "等级/上限", "下级增幅", "下级消耗 (鱼类)", "预计耗时"])
         self.upg_table.verticalHeader().setVisible(False)
         self.upg_table.setAlternatingRowColors(True)
         self.upg_table.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeToContents)
@@ -206,6 +206,7 @@ class FishingView(QWidget):
             sp.setRange(0, int(u["max_level"]))
             sp.setFixedHeight(28)
             sp.setAlignment(Qt.AlignRight)
+            sp.setKeyboardTracking(False)
             sp.valueChanged.connect(lambda v, idx=i: self._on_upg_changed(idx, v))
             self._upg_spins.append(sp)
             self.upg_table.setCellWidget(i, 2, sp)
@@ -234,7 +235,7 @@ class FishingView(QWidget):
         n_enh = len(self.data["enhances"])
         n_sk = len(self.data["skill_nodes"])
         self.enh_table = QTableWidget(n_enh + n_sk, 7)
-        self.enh_table.setHorizontalHeaderLabels(["🏆", "类型", "宝石强化 / 技能节点", "当前等级", "上限", "下级增幅", "下级宝石 / 耗时"])
+        self.enh_table.setHorizontalHeaderLabels(["🏆", "类型", "宝石强化 / 技能节点", "当前等级", "等级/上限", "下级增幅", "下级宝石 / 耗时"])
         self.enh_table.verticalHeader().setVisible(False)
         self.enh_table.setAlternatingRowColors(True)
         self.enh_table.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeToContents)
@@ -252,6 +253,7 @@ class FishingView(QWidget):
             sp.setRange(0, int(e["max_level"]))
             sp.setFixedHeight(28)
             sp.setAlignment(Qt.AlignRight)
+            sp.setKeyboardTracking(False)
             sp.valueChanged.connect(lambda v, idx=i: self._on_enh_changed(idx, v))
             self._enh_spins.append(sp)
             self.enh_table.setCellWidget(i, 3, sp)
@@ -263,6 +265,7 @@ class FishingView(QWidget):
             sp.setRange(0, int(sk["max_level"]))
             sp.setFixedHeight(28)
             sp.setAlignment(Qt.AlignRight)
+            sp.setKeyboardTracking(False)
             sp.valueChanged.connect(lambda v, k=sk["key"]: self._on_skill_changed(k, v))
             self._skill_spins.append(sp)
             self.enh_table.setCellWidget(r, 3, sp)
@@ -391,8 +394,8 @@ class FishingView(QWidget):
         self.num_controls[key] = row
         card.body_layout.addWidget(row)
 
-    def _add_bool(self, card: SectionCard, key: str, en_key: str, json_key: str | None) -> None:
-        row = OverrideBoolRow(self.i18n, en_key, json_key=json_key)
+    def _add_bool(self, card: SectionCard, key: str, en_key: str, json_key: str | None, allow_reality_edit: bool = False) -> None:
+        row = OverrideBoolRow(self.i18n, en_key, json_key=json_key, allow_reality_edit=allow_reality_edit)
         row.valueChanged.connect(lambda val, k=key: self._on_bool_changed(k, val))
         row.resetRequested.connect(lambda k=key: self.state.clear_override(f"fish.{k}"))
         self.bool_controls[key] = row
@@ -544,13 +547,13 @@ class FishingView(QWidget):
             self._upg_spins[i].setEnabled(row.unlocked and sim)
 
             if row.is_maxed:
-                m_i = QTableWidgetItem(f"✓ 满 ({row.max_level})")
+                m_i = QTableWidgetItem(f"✓ {row.current_level}/{row.max_level}")
                 m_i.setForeground(QColor("#34D399"))
             elif not row.unlocked:
-                m_i = QTableWidgetItem(f"锁 ({row.max_level})")
+                m_i = QTableWidgetItem(f"未解锁 (0/{row.max_level})")
                 m_i.setForeground(QColor("#64748B"))
             else:
-                m_i = QTableWidgetItem(f"差 {row.max_level - row.current_level} / {row.max_level}")
+                m_i = QTableWidgetItem(f"{row.current_level}/{row.max_level}")
                 m_i.setForeground(QColor("#FBBF24"))
             m_i.setTextAlignment(Qt.AlignCenter)
             self.upg_table.setItem(i, 3, m_i)
@@ -680,13 +683,13 @@ class FishingView(QWidget):
         self.enh_table.setItem(r, 2, ni)
 
         if row.is_maxed:
-            mi = QTableWidgetItem(f"✓ 满 ({row.max_level})")
+            mi = QTableWidgetItem(f"✓ {row.current_level}/{row.max_level}")
             mi.setForeground(QColor("#34D399"))
         elif not row.unlocked:
-            mi = QTableWidgetItem(f"锁 ({row.max_level})")
+            mi = QTableWidgetItem(f"未解锁 (0/{row.max_level})")
             mi.setForeground(QColor("#64748B"))
         else:
-            mi = QTableWidgetItem(f"差 {row.max_level - row.current_level} / {row.max_level}")
+            mi = QTableWidgetItem(f"{row.current_level}/{row.max_level}")
             mi.setForeground(QColor("#FBBF24"))
         mi.setTextAlignment(Qt.AlignCenter)
         self.enh_table.setItem(r, 4, mi)

@@ -220,8 +220,11 @@ class MainWindow(QMainWindow):
     def _rebuild_sidebar_nav(self) -> None:
         while self.nav_layout.count():
             it = self.nav_layout.takeAt(0)
-            if it.widget():
-                it.widget().deleteLater()
+            w = it.widget()
+            if w is not None:
+                w.hide()
+                w.setParent(None)
+                w.deleteLater()
         self._nav_buttons.clear()
 
         self._add_section_header("数据中心")

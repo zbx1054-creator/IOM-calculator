@@ -93,8 +93,11 @@ class ModuleManagerView(QWidget):
     def refresh(self) -> None:
         while self.rows_layout.count():
             item = self.rows_layout.takeAt(0)
-            if item.widget():
-                item.widget().deleteLater()
+            w = item.widget()
+            if w is not None:
+                w.hide()
+                w.setParent(None)
+                w.deleteLater()
 
         order = self.state.preferences.get("modules_order", [])
         disabled = set(self.state.preferences.get("modules_disabled", []))

@@ -241,16 +241,20 @@ class OverrideNumberRow(QWidget):
             self.spin.style().polish(self.spin)
 
         if self._cap is not None:
+            cur_s = f"{int(round(effective_internal))}" if abs(effective_internal - round(effective_internal)) < 1e-6 else f"{effective_internal:g}"
+            cap_s = f"{int(round(self._cap))}" if abs(self._cap - round(self._cap)) < 1e-6 else f"{self._cap:g}"
             if effective_internal >= self._cap - 1e-9:
-                self.cap_badge.setText("满")
-                self.cap_badge.setProperty("role", "badge_max")
-                self.cap_badge.setToolTip(f"已达上限 ({self._cap:g})")
+                new_role = "badge_max"
+                self.cap_badge.setText(f"✓ {cur_s}/{cap_s}")
+                self.cap_badge.setToolTip(f"已满级 ({cur_s}/{cap_s})")
             else:
-                self.cap_badge.setText("未满")
-                self.cap_badge.setProperty("role", "badge_unmax")
-                self.cap_badge.setToolTip(f"尚未满级（上限 {self._cap:g}）")
-            self.cap_badge.style().unpolish(self.cap_badge)
-            self.cap_badge.style().polish(self.cap_badge)
+                new_role = "badge_unmax"
+                self.cap_badge.setText(f"{cur_s}/{cap_s}")
+                self.cap_badge.setToolTip(f"未满级 ({cur_s}/{cap_s})")
+            if self.cap_badge.property("role") != new_role:
+                self.cap_badge.setProperty("role", new_role)
+                self.cap_badge.style().unpolish(self.cap_badge)
+                self.cap_badge.style().polish(self.cap_badge)
             self.cap_badge.setVisible(True)
 
         if is_overridden:
@@ -285,12 +289,14 @@ class OverrideBoolRow(QWidget):
         i18n: I18nManager,
         en_key: str,
         json_key: str | None = None,
+        allow_reality_edit: bool = False,
         parent: QWidget | None = None,
     ) -> None:
         super().__init__(parent)
         self._i18n = i18n
         self._en_key = en_key
         self._json_key = json_key
+        self._allow_reality_edit = allow_reality_edit
         self._updating = False
 
         lay = QHBoxLayout(self)
@@ -327,7 +333,7 @@ class OverrideBoolRow(QWidget):
         self.checkbox.setToolTip(self._i18n.tooltip(self._en_key, json_key=self._json_key))
 
     def set_mode_locked(self, is_simulation_mode: bool) -> None:
-        if self._json_key is not None:
+        if self._json_key is not None and not self._allow_reality_edit:
             self.checkbox.setEnabled(is_simulation_mode)
         else:
             self.checkbox.setEnabled(True)

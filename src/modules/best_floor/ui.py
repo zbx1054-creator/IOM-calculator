@@ -376,8 +376,11 @@ class BestFloorView(QWidget):
     def _set_banners(self, layout: QVBoxLayout, warnings: list[str], reminders: list[str]) -> None:
         while layout.count():
             it = layout.takeAt(0)
-            if it.widget():
-                it.widget().deleteLater()
+            w = it.widget()
+            if w is not None:
+                w.hide()
+                w.setParent(None)
+                w.deleteLater()
         for msg in warnings:
             b = QFrame()
             b.setProperty("banner", "warning")
