@@ -1,0 +1,443 @@
+{
+  "source_sheet": "Contract / Damage Calc 2.0",
+  "presets": [
+    {
+      "id": "D",
+      "zh": "伤害预设 (Damage)",
+      "en": "Damage"
+    },
+    {
+      "id": "O",
+      "zh": "矿石/锭预设 (Ores/Bars)",
+      "en": "Ores/Bars"
+    },
+    {
+      "id": "V",
+      "zh": "矿脉预设 (Veins)",
+      "en": "Veins"
+    },
+    {
+      "id": "S",
+      "zh": "星辰预设 (Stars)",
+      "en": "Stars"
+    },
+    {
+      "id": "F",
+      "zh": "刷图综合 (Farm)",
+      "en": "Farm"
+    }
+  ],
+  "damage_projection_steps": [
+    0,
+    10,
+    100,
+    250,
+    500,
+    1000,
+    5000,
+    12000
+  ],
+  "upgrades": [
+    {
+      "index": 0,
+      "world": 1,
+      "en": "Pickaxe Damage Per Contract Complete",
+      "base_cost": 10.0,
+      "base_cap": 1,
+      "fixed_costs": [
+        10.0,
+        500.0,
+        1500.0,
+        3000.0,
+        5000.0,
+        8500.0,
+        12500.0,
+        14000.0,
+        17000.0,
+        20000.0,
+        23000.0,
+        26000.0,
+        29000.0,
+        32000.0
+      ],
+      "presets": [
+        "D"
+      ]
+    },
+    {
+      "index": 1,
+      "world": 1,
+      "en": "Triple Craft Chance",
+      "base_cost": 14.0,
+      "base_cap": 5,
+      "fixed_costs": null,
+      "presets": [
+        "O",
+        "F"
+      ]
+    },
+    {
+      "index": 2,
+      "world": 1,
+      "en": "Pickaxe Super Crit Chance",
+      "base_cost": 18.0,
+      "base_cap": 5,
+      "fixed_costs": null,
+      "presets": [
+        "D"
+      ]
+    },
+    {
+      "index": 3,
+      "world": 1,
+      "en": "Bomb Recharge Rate",
+      "base_cost": 22.0,
+      "base_cap": 5,
+      "fixed_costs": null,
+      "presets": [
+        "F"
+      ]
+    },
+    {
+      "index": 4,
+      "world": 1,
+      "en": "Exp Gain",
+      "base_cost": 26.0,
+      "base_cap": 5,
+      "fixed_costs": null,
+      "presets": [
+        "F"
+      ]
+    },
+    {
+      "index": 5,
+      "world": 1,
+      "en": "Pickaxe Crit Damage",
+      "base_cost": 30.0,
+      "base_cap": 5,
+      "fixed_costs": null,
+      "presets": [
+        "D"
+      ]
+    },
+    {
+      "index": 6,
+      "world": 1,
+      "en": "Pickaxe Damage",
+      "base_cost": 34.0,
+      "base_cap": 3,
+      "fixed_costs": null,
+      "presets": [
+        "D"
+      ]
+    },
+    {
+      "index": 7,
+      "world": 1,
+      "en": "Upgrade Bar Costs",
+      "base_cost": 38.0,
+      "base_cap": 3,
+      "fixed_costs": null,
+      "presets": [
+        "F"
+      ]
+    },
+    {
+      "index": 8,
+      "world": 1,
+      "en": "Prestige Point Gain",
+      "base_cost": 42.0,
+      "base_cap": 3,
+      "fixed_costs": null,
+      "presets": [
+        "F"
+      ]
+    },
+    {
+      "index": 9,
+      "world": 1,
+      "en": "10x Craft Chance",
+      "base_cost": 150.0,
+      "base_cap": 1,
+      "fixed_costs": null,
+      "presets": [
+        "O",
+        "F"
+      ]
+    },
+    {
+      "index": 10,
+      "world": 2,
+      "en": "Bomb Damage Per Contract Complete",
+      "base_cost": 100.0,
+      "base_cap": 1,
+      "fixed_costs": [
+        100.0,
+        500.0,
+        1500.0,
+        3000.0,
+        5000.0,
+        8500.0,
+        12500.0,
+        14000.0,
+        17000.0,
+        20000.0,
+        23000.0,
+        26000.0,
+        29000.0,
+        32000.0
+      ],
+      "presets": []
+    },
+    {
+      "index": 11,
+      "world": 2,
+      "en": "Ore Sell Price",
+      "base_cost": 75.0,
+      "base_cap": 10,
+      "fixed_costs": null,
+      "presets": [
+        "F"
+      ]
+    },
+    {
+      "index": 12,
+      "world": 2,
+      "en": "Vein Spawn Rate",
+      "base_cost": 100.0,
+      "base_cap": 5,
+      "fixed_costs": null,
+      "presets": [
+        "V"
+      ]
+    },
+    {
+      "index": 13,
+      "world": 2,
+      "en": "Pickaxe and Bomb Ultra Crit Chance",
+      "base_cost": 125.0,
+      "base_cap": 5,
+      "fixed_costs": null,
+      "presets": [
+        "D"
+      ]
+    },
+    {
+      "index": 14,
+      "world": 2,
+      "en": "Golden Floor Multiplier",
+      "base_cost": 150.0,
+      "base_cap": 5,
+      "fixed_costs": null,
+      "presets": [
+        "O",
+        "F"
+      ]
+    },
+    {
+      "index": 15,
+      "world": 2,
+      "en": "Golden Vein Chance",
+      "base_cost": 175.0,
+      "base_cap": 5,
+      "fixed_costs": null,
+      "presets": [
+        "V"
+      ]
+    },
+    {
+      "index": 16,
+      "world": 2,
+      "en": "Super Star Spawn Rate",
+      "base_cost": 200.0,
+      "base_cap": 5,
+      "fixed_costs": null,
+      "presets": [
+        "S"
+      ]
+    },
+    {
+      "index": 17,
+      "world": 2,
+      "en": "Base Game Speed",
+      "base_cost": 250.0,
+      "base_cap": 10,
+      "fixed_costs": null,
+      "presets": [
+        "O",
+        "F",
+        "V",
+        "S"
+      ]
+    },
+    {
+      "index": 18,
+      "world": 2,
+      "en": "Rainbow Floor Multi",
+      "base_cost": 265.0,
+      "base_cap": 10,
+      "fixed_costs": null,
+      "presets": [
+        "O",
+        "F"
+      ]
+    },
+    {
+      "index": 19,
+      "world": 2,
+      "en": "Super Star Supernova Chance",
+      "base_cost": 280.0,
+      "base_cap": 10,
+      "fixed_costs": null,
+      "presets": [
+        "S"
+      ]
+    },
+    {
+      "index": 20,
+      "world": 3,
+      "en": "Rainbow Floor Chance",
+      "base_cost": 300.0,
+      "base_cap": 10,
+      "fixed_costs": null,
+      "presets": [
+        "O",
+        "F"
+      ]
+    },
+    {
+      "index": 21,
+      "world": 3,
+      "en": "Golden Ore Chance",
+      "base_cost": 325.0,
+      "base_cap": 15,
+      "fixed_costs": null,
+      "presets": [
+        "O",
+        "F"
+      ]
+    },
+    {
+      "index": 22,
+      "world": 3,
+      "en": "Pickaxe & Bomb Omega Crit Chance",
+      "base_cost": 350.0,
+      "base_cap": 15,
+      "fixed_costs": null,
+      "presets": [
+        "D"
+      ]
+    },
+    {
+      "index": 23,
+      "world": 3,
+      "en": "Pickaxe & Bomb Damage",
+      "base_cost": 400.0,
+      "base_cap": 5,
+      "fixed_costs": null,
+      "presets": [
+        "D"
+      ]
+    },
+    {
+      "index": 24,
+      "world": 3,
+      "en": "Star Supergiant Chance",
+      "base_cost": 500.0,
+      "base_cap": 5,
+      "fixed_costs": null,
+      "presets": [
+        "S"
+      ]
+    },
+    {
+      "index": 25,
+      "world": 3,
+      "en": "superstar supergiantchance",
+      "base_cost": 550.0,
+      "base_cap": 5,
+      "fixed_costs": null,
+      "presets": [
+        "S"
+      ]
+    },
+    {
+      "index": 26,
+      "world": 4,
+      "en": "Rainbow vein multi",
+      "base_cost": 2500.0,
+      "base_cap": 5,
+      "fixed_costs": null,
+      "presets": [
+        "V"
+      ]
+    },
+    {
+      "index": 27,
+      "world": 4,
+      "en": "prismatic floor multi",
+      "base_cost": 3250.0,
+      "base_cap": 5,
+      "fixed_costs": null,
+      "presets": [
+        "O",
+        "F"
+      ]
+    },
+    {
+      "index": 28,
+      "world": 4,
+      "en": "All star multi",
+      "base_cost": 4000.0,
+      "base_cap": 5,
+      "fixed_costs": null,
+      "presets": [
+        "S"
+      ]
+    },
+    {
+      "index": 29,
+      "world": 4,
+      "en": "lootfrog triple spawn chance",
+      "base_cost": 4750.0,
+      "base_cap": 5,
+      "fixed_costs": null,
+      "presets": [
+        "F"
+      ]
+    },
+    {
+      "index": 30,
+      "world": 4,
+      "en": "Golden portal multi",
+      "base_cost": 5500.0,
+      "base_cap": 5,
+      "fixed_costs": null,
+      "presets": [
+        "O",
+        "F",
+        "V"
+      ]
+    },
+    {
+      "index": 31,
+      "world": 4,
+      "en": "All radiant multi",
+      "base_cost": 6000.0,
+      "base_cap": 5,
+      "fixed_costs": null,
+      "presets": [
+        "S"
+      ]
+    },
+    {
+      "index": 32,
+      "world": 4,
+      "en": "Rune Craft Multi",
+      "base_cost": 6500.0,
+      "base_cap": 5,
+      "fixed_costs": null,
+      "presets": []
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "module_id": "contract_damage",
+  "title_zh": "契约与伤害计算器",
+  "title_en": "Contract / Damage Calc",
+  "description_zh": "计算契约期望点数与重生运气百分位，规划 33 项契约升级预设与期望契约数，模拟各契约数下的镐子潜力伤害。",
+  "description_en": "Expected contract points & prestige percentile check, 33 contract upgrade planner with presets, and Pickaxe Damage projection.",
+  "icon": "items/contract.png",
+  "version": "1.0.0",
+  "source_sheet": "Contract / Damage Calc 2.0",
+  "category": "progression",
+  "default_order": 15
+}

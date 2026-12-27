@@ -1,0 +1,12 @@
+{
+  "module_id": "star_gain",
+  "title_zh": "星辰收益与清单",
+  "title_en": "Star Gain Checklist",
+  "description_zh": "追踪 180 项星辰与超级星辰全来源进度、What's Left 剩余提升筛选、假设契约/神圣遗物收益对比及黑洞与卡牌刷取耗时计算。",
+  "description_en": "Tracks 180 Star & Super Star gain sources, What's Left remaining overview, What-If Contract/Divine simulator, and Black Hole & Card/Shard timers.",
+  "icon": "items/star.png",
+  "version": "1.0.0",
+  "source_sheet": "IOM Star Gain Checklist V2.0.6",
+  "category": "progression",
+  "default_order": 25
+}
