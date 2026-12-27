@@ -197,6 +197,7 @@ class OverrideNumberRow(QWidget):
         self.spin.setSuffix(suffix)
         self.spin.setFixedWidth(82)
         self.spin.setAlignment(Qt.AlignRight)
+        self.spin.setKeyboardTracking(False)
         self.spin.valueChanged.connect(self._on_spin_changed)
         lay.addWidget(self.spin)
 
@@ -230,10 +231,14 @@ class OverrideNumberRow(QWidget):
     def set_values(self, effective_internal: float, base_internal: float, is_overridden: bool) -> None:
         self._updating = True
         self._base_internal = base_internal
-        self.spin.setValue(effective_internal * self._display_scale)
-        self.spin.setProperty("overridden", "true" if is_overridden else "false")
-        self.spin.style().unpolish(self.spin)
-        self.spin.style().polish(self.spin)
+        target_disp = effective_internal * self._display_scale
+        if abs(self.spin.value() - target_disp) > 1e-9:
+            self.spin.setValue(target_disp)
+        new_ov = "true" if is_overridden else "false"
+        if self.spin.property("overridden") != new_ov:
+            self.spin.setProperty("overridden", new_ov)
+            self.spin.style().unpolish(self.spin)
+            self.spin.style().polish(self.spin)
 
         if self._cap is not None:
             if effective_internal >= self._cap - 1e-9:
@@ -329,10 +334,13 @@ class OverrideBoolRow(QWidget):
 
     def set_values(self, effective: bool, is_overridden: bool) -> None:
         self._updating = True
-        self.checkbox.setChecked(bool(effective))
-        self.checkbox.setProperty("overridden", "true" if is_overridden else "false")
-        self.checkbox.style().unpolish(self.checkbox)
-        self.checkbox.style().polish(self.checkbox)
+        if self.checkbox.isChecked() != bool(effective):
+            self.checkbox.setChecked(bool(effective))
+        new_ov = "true" if is_overridden else "false"
+        if self.checkbox.property("overridden") != new_ov:
+            self.checkbox.setProperty("overridden", new_ov)
+            self.checkbox.style().unpolish(self.checkbox)
+            self.checkbox.style().polish(self.checkbox)
         self.badge.setVisible(is_overridden)
         self.reset_btn.setVisible(is_overridden)
         self._updating = False

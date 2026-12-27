@@ -158,6 +158,48 @@ class TestGemCalculatorEngine(unittest.TestCase):
         gems_row = next(r for r in res.rows if r.reward_en == "Gems")
         self.assertGreater(gems_row.avg_per_gift, 2000.0)
 
+    def test_reality_mode_manual_edits_apply_and_persist(self):
+        import tempfile
+        from pathlib import Path
+        from src.core.state import AppState
+        from src.modules.best_floor.engine import apply_overrides as bf_apply, extract_base_params as bf_base
+        from src.modules.frogspawn.engine import apply_overrides as frog_apply, extract_base_params as frog_base
+        from src.modules.gem_calculator.engine import apply_overrides as gem_apply, extract_base_params as gem_base
+
+        with tempfile.TemporaryDirectory() as td:
+            p_path = Path(td) / "state.json"
+            st = AppState(p_path)
+            self.assertFalse(st.is_simulation_mode)
+
+            # Edit Gem Calculator manual fields in Reality Mode
+            gb = gem_base(st, self.data)
+            st.set_override("gem.gem_bomb_chance", 0.065, base_value=gb.gem_bomb_chance)
+            st.set_override("gem.d20_refills", 72, base_value=gb.d20_refills)
+            st.set_override("gem.has_10x_bomb_buff_in_json", True, base_value=gb.has_10x_bomb_buff_in_json)
+
+            eff_g = gem_apply(gb, st)
+            self.assertAlmostEqual(eff_g.gem_bomb_chance, 0.065, places=6)
+            self.assertEqual(eff_g.d20_refills, 72.0)
+            self.assertTrue(eff_g.has_10x_bomb_buff_in_json)
+
+            # Edit Best Floor & Frogspawn fields in Reality Mode
+            bb = bf_base(st)
+            st.set_override("bf.void_portal_chance", 0.25, base_value=bb.void_portal_chance)
+            eff_b = bf_apply(bb, st)
+            self.assertAlmostEqual(eff_b.void_portal_chance, 0.25, places=6)
+
+            fb = frog_base(st)
+            st.set_override("frog.lootfrog_capacity", 12.0, base_value=fb.lootfrog_capacity)
+            eff_f = frog_apply(fb, st)
+            self.assertAlmostEqual(eff_f.lootfrog_capacity, 12.0, places=6)
+
+            # Reload from disk and verify permanence
+            st2 = AppState(p_path)
+            eff_g2 = gem_apply(gem_base(st2, self.data), st2)
+            self.assertAlmostEqual(eff_g2.gem_bomb_chance, 0.065, places=6)
+            self.assertEqual(eff_g2.d20_refills, 72.0)
+            self.assertTrue(eff_g2.has_10x_bomb_buff_in_json)
+
 
 if __name__ == "__main__":
     unittest.main()

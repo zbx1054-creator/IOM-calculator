@@ -321,17 +321,26 @@ def extract_base_params(state: AppState, data: dict[str, Any] | None = None) -> 
 
 
 def apply_overrides(base: BestFloorParams, state: AppState) -> BestFloorParams:
-    """Apply simulation overrides (`bf.*`) onto baseline params."""
+    """Apply reality manual values and simulation overrides (`bf.*`) onto baseline params."""
     eff = BestFloorParams(**base.__dict__)
     for field_name in base.__dataclass_fields__:
         key = f"bf.{field_name}"
-        val, is_ov = state.get_effective(key, getattr(base, field_name))
-        if is_ov:
-            setattr(eff, field_name, val)
+        bval = getattr(base, field_name)
+        val, _is_ov = state.get_effective(key, bval)
+        if isinstance(bval, bool):
+            coerced = bool(val)
+        elif isinstance(bval, int):
+            coerced = int(round(float(val)))
+        elif isinstance(bval, float):
+            coerced = float(val)
+        else:
+            coerced = val
+        if coerced != bval:
+            setattr(eff, field_name, coerced)
             if field_name == "void_portal_chance":
-                eff.void_portal_chance_raw = max(float(val), eff.void_portal_chance_raw if float(val) >= 1.0 else float(val))
+                eff.void_portal_chance_raw = max(float(coerced), eff.void_portal_chance_raw if float(coerced) >= 1.0 else float(coerced))
             elif field_name == "prismatic_floor_chance":
-                eff.prismatic_floor_chance_raw = float(val)
+                eff.prismatic_floor_chance_raw = float(coerced)
     return eff
 
 

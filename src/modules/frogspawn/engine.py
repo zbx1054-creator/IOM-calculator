@@ -58,9 +58,8 @@ def extract_base_params(state: AppState) -> FrogspawnParams:
 def apply_overrides(base: FrogspawnParams, state: AppState) -> FrogspawnParams:
     eff = FrogspawnParams(**base.__dict__)
     for field_name in base.__dataclass_fields__:
-        val, is_ov = state.get_effective(f"frog.{field_name}", getattr(base, field_name))
-        if is_ov:
-            setattr(eff, field_name, float(val))
+        val, _is_ov = state.get_effective(f"frog.{field_name}", getattr(base, field_name))
+        setattr(eff, field_name, float(val))
     return eff
 
 

@@ -292,8 +292,15 @@ def extract_base_params(state: AppState, data: dict[str, Any] | None = None) -> 
 def apply_overrides(base: GemCalcParams, state: AppState) -> GemCalcParams:
     eff = GemCalcParams(**base.__dict__)
     for fn in base.__dataclass_fields__:
-        val, is_ov = state.get_effective(f"gem.{fn}", getattr(base, fn))
-        if is_ov:
+        bval = getattr(base, fn)
+        val, _is_ov = state.get_effective(f"gem.{fn}", bval)
+        if isinstance(bval, bool):
+            setattr(eff, fn, bool(val))
+        elif isinstance(bval, int):
+            setattr(eff, fn, int(round(float(val))))
+        elif isinstance(bval, float):
+            setattr(eff, fn, float(val))
+        else:
             setattr(eff, fn, val)
     return eff
 
