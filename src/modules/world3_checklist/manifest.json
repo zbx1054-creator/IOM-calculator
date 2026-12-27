@@ -1,0 +1,12 @@
+{
+  "module_id": "world3_checklist",
+  "title_zh": "世界 3 进度清单",
+  "title_en": "World 3 Checklist",
+  "description_zh": "世界 3 主线推荐路线、支线属性门槛节点、世界 4 备战项、炼狱宠物与炼狱无人机进度追踪。",
+  "description_en": "World 3 progression roadmap, side quest breakpoints, World 4 prep, Infernal Pets & Drones tracker.",
+  "icon": "items/world.png",
+  "version": "1.0.0",
+  "source_sheet": "IOM World 3 Checklist",
+  "category": "checklist",
+  "default_order": 30
+}

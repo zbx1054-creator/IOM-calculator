@@ -1,0 +1,12 @@
+{
+  "module_id": "best_floor",
+  "title_zh": "最优刷层计算器",
+  "title_en": "Best Floor To Farm",
+  "description_zh": "计算每种矿石与矿脉的最高收益楼层、虚空无人机推荐、丰饶/嬗变炸弹对比与炸弹秒杀检测。",
+  "description_en": "Calculates optimal farming floors for ores & veins, Void Drone advice, BoP vs Transmuter bomb, and bomb one-shot check.",
+  "icon": "items/pickaxe.png",
+  "version": "1.0.0",
+  "source_sheet": "IOM - Best Floor To Farm V3.4.6",
+  "category": "farming",
+  "default_order": 10
+}

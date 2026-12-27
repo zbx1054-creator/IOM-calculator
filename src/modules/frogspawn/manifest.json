@@ -1,0 +1,12 @@
+{
+  "module_id": "frogspawn",
+  "title_zh": "青蛙与蛙卵掉落",
+  "title_en": "Frogspawn Calculator",
+  "description_zh": "计算战利品蛙（单只 / 单次生成 / 单颗蛙卵）的宝石、遗物、燃料、寿司、技能点与蛙卵期望掉落。",
+  "description_en": "Calculates expected Lootfrog rewards per Frog, per Spawn, and per Frogspawn.",
+  "icon": "items/frogspawn.png",
+  "version": "1.0.0",
+  "source_sheet": "Public Frogspawn Calculator",
+  "category": "farming",
+  "default_order": 20
+}

@@ -1,0 +1,215 @@
+{
+  "source_sheet": "Public Frogspawn Calculator",
+  "rewards_summary_order": [
+    {
+      "id": "gems",
+      "en": "Gems",
+      "icon": "items/gem.png",
+      "entries": [
+        "gems_1",
+        "gems_2",
+        "gems_3"
+      ]
+    },
+    {
+      "id": "relics",
+      "en": "Relics",
+      "icon": "items/relic.png",
+      "entries": [
+        "relics_1",
+        "relics_2"
+      ]
+    },
+    {
+      "id": "fuel",
+      "en": "Fuel",
+      "icon": "items/fuel.png",
+      "entries": [
+        "fuel_1"
+      ]
+    },
+    {
+      "id": "t2_items",
+      "en": "T2 Items",
+      "icon": "items/t2_items.png",
+      "entries": [
+        "t2_items_1"
+      ]
+    },
+    {
+      "id": "sushi",
+      "en": "Sushi",
+      "icon": "items/sushi.png",
+      "entries": [
+        "sushi_1",
+        "sushi_2"
+      ]
+    },
+    {
+      "id": "blue_cow",
+      "en": "Blue Cow",
+      "icon": "items/blue_cow.png",
+      "entries": [
+        "blue_cow_1"
+      ]
+    },
+    {
+      "id": "skill_points",
+      "en": "Skill Points",
+      "icon": "items/skill_point.png",
+      "entries": [
+        "skill_points_1"
+      ]
+    },
+    {
+      "id": "lanterns",
+      "en": "Lanterns",
+      "icon": "items/lantern.png",
+      "entries": [
+        "lanterns_1"
+      ]
+    },
+    {
+      "id": "frogspawn",
+      "en": "Frogspawn",
+      "icon": "items/frogspawn.png",
+      "entries": [
+        "frogspawn_1"
+      ]
+    },
+    {
+      "id": "frogurt",
+      "en": "Frogurt",
+      "icon": "items/frogurt.png",
+      "entries": [
+        "frogurt_1"
+      ]
+    }
+  ],
+  "drop_entries": [
+    {
+      "id": "gems_1",
+      "label": "Gems 1",
+      "base": 75.0,
+      "weight": 70.0,
+      "uses_gem_multi": true,
+      "caps": null
+    },
+    {
+      "id": "relics_1",
+      "label": "Relics 1",
+      "base": 15.0,
+      "weight": 50.0,
+      "uses_gem_multi": false,
+      "caps": null
+    },
+    {
+      "id": "fuel_1",
+      "label": "Fuel 1",
+      "base": 22.5,
+      "weight": 40.0,
+      "uses_gem_multi": false,
+      "caps": null
+    },
+    {
+      "id": "t2_items_1",
+      "label": "T2 Items 1",
+      "base": 6.0,
+      "weight": 8.0,
+      "uses_gem_multi": false,
+      "caps": null
+    },
+    {
+      "id": "sushi_1",
+      "label": "Sushi 1",
+      "base": 4.0,
+      "weight": 8.0,
+      "uses_gem_multi": false,
+      "caps": null
+    },
+    {
+      "id": "blue_cow_1",
+      "label": "Blue Cow 1",
+      "base": 7.0,
+      "weight": 6.0,
+      "uses_gem_multi": false,
+      "caps": null
+    },
+    {
+      "id": "gems_2",
+      "label": "Gems 2",
+      "base": 225.0,
+      "weight": 4.0,
+      "uses_gem_multi": true,
+      "caps": null
+    },
+    {
+      "id": "gems_3",
+      "label": "Gems 3",
+      "base": 2000.0,
+      "weight": 2.0,
+      "uses_gem_multi": true,
+      "caps": null
+    },
+    {
+      "id": "relics_2",
+      "label": "Relics 2",
+      "base": 125.0,
+      "weight": 2.0,
+      "uses_gem_multi": false,
+      "caps": null
+    },
+    {
+      "id": "skill_points_1",
+      "label": "Skill Points 1",
+      "base": 2.0,
+      "weight": 2.0,
+      "uses_gem_multi": false,
+      "caps": null
+    },
+    {
+      "id": "sushi_2",
+      "label": "Sushi 2",
+      "base": 22.5,
+      "weight": 2.0,
+      "uses_gem_multi": false,
+      "caps": null
+    },
+    {
+      "id": "lanterns_1",
+      "label": "Lanterns 1",
+      "base": 0.5,
+      "weight": 1.0,
+      "uses_gem_multi": false,
+      "caps": {
+        "basic": 3.0,
+        "big": 6.0,
+        "huge": 9.0
+      }
+    },
+    {
+      "id": "frogspawn_1",
+      "label": "Frogspawn 1",
+      "base": 0.5,
+      "weight": 1.0,
+      "uses_gem_multi": false,
+      "caps": {
+        "basic": 3.0,
+        "big": 3.0,
+        "huge": 6.0
+      }
+    },
+    {
+      "id": "frogurt_1",
+      "label": "Frogurt 1",
+      "base": 0.5,
+      "weight": 1.0,
+      "uses_gem_multi": false,
+      "caps": {
+        "basic": 3.0,
+        "big": 3.0,
+        "huge": 3.0
+      }
+    }
+  ]
+}
