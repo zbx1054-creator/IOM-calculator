@@ -19,6 +19,7 @@ pyinstaller `
     --icon "assets/icons/items/gem.ico" `
     --add-data "data;data" `
     --add-data "assets;assets" `
+    --add-data "src/modules/strategy_guide/manifest.json;src/modules/strategy_guide" `
     --add-data "src/modules/gem_calculator/manifest.json;src/modules/gem_calculator" `
     --add-data "src/modules/contract_damage/manifest.json;src/modules/contract_damage" `
     --add-data "src/modules/best_floor/manifest.json;src/modules/best_floor" `

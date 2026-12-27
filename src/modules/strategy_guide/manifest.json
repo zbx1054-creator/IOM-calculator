@@ -1,0 +1,12 @@
+{
+  "module_id": "strategy_guide",
+  "title_zh": "全阶段进程攻略",
+  "title_en": "Progression Guide (OB0-74)",
+  "description_zh": "整合 OB0–OB74 全阶段深度进程攻略，支持自动定位当前存档方尖碑阶段、全文检索、内置实时编辑器与外置 .md 热更新，附 QQ 玩家交流群二维码。",
+  "description_en": "Full OB0–OB74 progression guide with Obelisk stage auto-locator, keyword search, built-in live Markdown editor, external .md hot-reload, and QQ community QR.",
+  "icon": "items/lantern.png",
+  "version": "1.0.0",
+  "source_sheet": "OB0–OB74 深度攻略 (可随时在线/外置编辑)",
+  "category": "guide",
+  "default_order": 1
+}
