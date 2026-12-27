@@ -1,0 +1,12 @@
+{
+  "module_id": "fishing",
+  "title_zh": "钓鱼模拟与规划",
+  "title_en": "Let's Go Fishing",
+  "description_zh": "自动读取钓鱼升级/强化/卡牌与船坞属性，计算 Obefish 升级与宝石强化性价比排行、44 种鱼类刷取与卡牌/寿司耗时，以及 11 种传说鱼献祭收益与宝石总账。",
+  "description_en": "Auto-reads fishing upgrades, enhances, and cards; computes Obefish upgrade & gem enhance ROI rankings, 44-fish farming/card/sushi timers, and 11 Legendary fish tribute & gem tracker.",
+  "icon": "items/fish.png",
+  "version": "1.0.0",
+  "source_sheet": "Let's Go Fishing V3.3.3",
+  "category": "economy",
+  "default_order": 30
+}

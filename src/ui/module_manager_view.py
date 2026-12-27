@@ -20,9 +20,7 @@ from src.core.state import AppState
 from src.ui.widgets import SectionCard
 
 
-PLANNED_MODULES = [
-    ("v0.4 计划", "钓鱼模拟 V3.3.3 (Let's Go Fishing)", "Obefish 升级覆盖模拟、船坞刷鱼与卡牌效率、传说鱼献祭与消耗计算。"),
-]
+PLANNED_MODULES: list[tuple[str, str, str]] = []
 
 
 class ModuleManagerView(QWidget):
@@ -64,27 +62,28 @@ class ModuleManagerView(QWidget):
         self.active_card.body_layout.addLayout(self.rows_layout)
         self.lay.addWidget(self.active_card)
 
-        roadmap_card = SectionCard("后续版本规划模块（源表格已归整就绪）", "后续版本更新后将自动出现在上方列表，无需重做配置。")
-        for ver, title, desc in PLANNED_MODULES:
-            row = QFrame()
-            row.setStyleSheet("background-color: #131824; border: 1px dashed #2D384F; border-radius: 8px;")
-            rl = QHBoxLayout(row)
-            rl.setContentsMargins(12, 10, 12, 10)
-            badge = QLabel(ver)
-            badge.setProperty("role", "badge_override")
-            badge.setFixedWidth(72)
-            rl.addWidget(badge)
-            col = QVBoxLayout()
-            t = QLabel(title)
-            t.setStyleSheet("font-weight: 600; color: #CBD5E1;")
-            d = QLabel(desc)
-            d.setProperty("role", "muted")
-            d.setWordWrap(True)
-            col.addWidget(t)
-            col.addWidget(d)
-            rl.addLayout(col, 1)
-            roadmap_card.body_layout.addWidget(row)
-        self.lay.addWidget(roadmap_card)
+        if PLANNED_MODULES:
+            roadmap_card = SectionCard("后续版本规划模块（源表格已归整就绪）", "后续版本更新后将自动出现在上方列表，无需重做配置。")
+            for ver, title, desc in PLANNED_MODULES:
+                row = QFrame()
+                row.setStyleSheet("background-color: #131824; border: 1px dashed #2D384F; border-radius: 8px;")
+                rl = QHBoxLayout(row)
+                rl.setContentsMargins(12, 10, 12, 10)
+                badge = QLabel(ver)
+                badge.setProperty("role", "badge_override")
+                badge.setFixedWidth(72)
+                rl.addWidget(badge)
+                col = QVBoxLayout()
+                t = QLabel(title)
+                t.setStyleSheet("font-weight: 600; color: #CBD5E1;")
+                d = QLabel(desc)
+                d.setProperty("role", "muted")
+                d.setWordWrap(True)
+                col.addWidget(t)
+                col.addWidget(d)
+                rl.addLayout(col, 1)
+                roadmap_card.body_layout.addWidget(row)
+            self.lay.addWidget(roadmap_card)
 
         self.lay.addStretch(1)
         scroll.setWidget(content)

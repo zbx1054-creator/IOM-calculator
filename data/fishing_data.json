@@ -1,0 +1,3775 @@
+{
+  "source_sheet": "Let's Go Fishing V3.3.3",
+  "docks": [
+    {
+      "index": 0,
+      "name": "Lake",
+      "tier": 1,
+      "base_ticks": 5,
+      "gild_gem_costs": [
+        1000,
+        1250,
+        1500,
+        1750
+      ],
+      "legendary_card_gems": 30000,
+      "tribute_1_gems": 25000,
+      "tribute_2_gems": 125000
+    },
+    {
+      "index": 1,
+      "name": "Desert",
+      "tier": 1,
+      "base_ticks": 8,
+      "gild_gem_costs": [
+        2000,
+        2250,
+        2500,
+        2750
+      ],
+      "legendary_card_gems": 60000,
+      "tribute_1_gems": 50000,
+      "tribute_2_gems": 150000
+    },
+    {
+      "index": 2,
+      "name": "Tundra",
+      "tier": 1,
+      "base_ticks": 12,
+      "gild_gem_costs": [
+        3000,
+        3250,
+        3500,
+        3750
+      ],
+      "legendary_card_gems": 90000,
+      "tribute_1_gems": 80000,
+      "tribute_2_gems": 300000
+    },
+    {
+      "index": 3,
+      "name": "Ocean",
+      "tier": 1,
+      "base_ticks": 16,
+      "gild_gem_costs": [
+        4000,
+        4250,
+        4500,
+        4750
+      ],
+      "legendary_card_gems": 120000,
+      "tribute_1_gems": 100000,
+      "tribute_2_gems": 400000
+    },
+    {
+      "index": 4,
+      "name": "Nuclear",
+      "tier": 1,
+      "base_ticks": 22,
+      "gild_gem_costs": [
+        5000,
+        5250,
+        5500,
+        5750
+      ],
+      "legendary_card_gems": 150000,
+      "tribute_1_gems": 150000,
+      "tribute_2_gems": 500000
+    },
+    {
+      "index": 5,
+      "name": "Abyss",
+      "tier": 1,
+      "base_ticks": 30,
+      "gild_gem_costs": [
+        6000,
+        6250,
+        6500,
+        6750
+      ],
+      "legendary_card_gems": 180000,
+      "tribute_1_gems": 175000,
+      "tribute_2_gems": 750000
+    },
+    {
+      "index": 6,
+      "name": "Cave",
+      "tier": 2,
+      "base_ticks": 40,
+      "gild_gem_costs": [
+        7000,
+        7250,
+        7500,
+        7750
+      ],
+      "legendary_card_gems": 210000,
+      "tribute_1_gems": 225000,
+      "tribute_2_gems": 1100000
+    },
+    {
+      "index": 7,
+      "name": "Volcano",
+      "tier": 2,
+      "base_ticks": 50,
+      "gild_gem_costs": [
+        8000,
+        8250,
+        8500,
+        8750
+      ],
+      "legendary_card_gems": 240000,
+      "tribute_1_gems": 266000,
+      "tribute_2_gems": 1260000
+    },
+    {
+      "index": 8,
+      "name": "Sky",
+      "tier": 2,
+      "base_ticks": 60,
+      "gild_gem_costs": [
+        9000,
+        9250,
+        9500,
+        9750
+      ],
+      "legendary_card_gems": 270000,
+      "tribute_1_gems": 275000,
+      "tribute_2_gems": 1380000
+    },
+    {
+      "index": 9,
+      "name": "Solarys",
+      "tier": 2,
+      "base_ticks": 70,
+      "gild_gem_costs": [
+        10000,
+        10250,
+        10500,
+        10750
+      ],
+      "legendary_card_gems": 300000,
+      "tribute_1_gems": 650000,
+      "tribute_2_gems": 1650000
+    },
+    {
+      "index": 10,
+      "name": "Galaxy",
+      "tier": 2,
+      "base_ticks": 80,
+      "gild_gem_costs": [
+        11000,
+        11250,
+        11500,
+        11750
+      ],
+      "legendary_card_gems": 330000,
+      "tribute_1_gems": 850000,
+      "tribute_2_gems": 2450000
+    }
+  ],
+  "fishes": [
+    {
+      "id": 0,
+      "name": "Guppy",
+      "dock_index": 0,
+      "slot": 0,
+      "power_rating": 100.0,
+      "base_card_odds": 1500.0,
+      "poly_card_odds": 15000.0,
+      "infernal_card_odds": 100000000000.0,
+      "gild_gems": 1000
+    },
+    {
+      "id": 1,
+      "name": "Bass",
+      "dock_index": 0,
+      "slot": 1,
+      "power_rating": 170.0,
+      "base_card_odds": 1650.0,
+      "poly_card_odds": 16500.0,
+      "infernal_card_odds": 100000000000.0,
+      "gild_gems": 1250
+    },
+    {
+      "id": 2,
+      "name": "Catfish",
+      "dock_index": 0,
+      "slot": 2,
+      "power_rating": 290.0,
+      "base_card_odds": 1815.0,
+      "poly_card_odds": 18150.0,
+      "infernal_card_odds": 100000000000.0,
+      "gild_gems": 1500
+    },
+    {
+      "id": 3,
+      "name": "Golden Trout",
+      "dock_index": 0,
+      "slot": 3,
+      "power_rating": 490.0,
+      "base_card_odds": 1996.5,
+      "poly_card_odds": 19965.0,
+      "infernal_card_odds": 100000000000.0,
+      "gild_gems": 1750
+    },
+    {
+      "id": 4,
+      "name": "Sandscale Carp",
+      "dock_index": 1,
+      "slot": 0,
+      "power_rating": 240.0,
+      "base_card_odds": 2196.15,
+      "poly_card_odds": 21961.5,
+      "infernal_card_odds": 100000000000.0,
+      "gild_gems": 2000
+    },
+    {
+      "id": 5,
+      "name": "Armored Roller",
+      "dock_index": 1,
+      "slot": 1,
+      "power_rating": 410.0,
+      "base_card_odds": 2415.765,
+      "poly_card_odds": 24157.65,
+      "infernal_card_odds": 100000000000.0,
+      "gild_gems": 2250
+    },
+    {
+      "id": 6,
+      "name": "Spiny Puffer",
+      "dock_index": 1,
+      "slot": 2,
+      "power_rating": 690.0,
+      "base_card_odds": 2657.3415,
+      "poly_card_odds": 26573.415,
+      "infernal_card_odds": 100000000000.0,
+      "gild_gems": 2500
+    },
+    {
+      "id": 7,
+      "name": "Scarabshoe Crab",
+      "dock_index": 1,
+      "slot": 3,
+      "power_rating": 1170.0,
+      "base_card_odds": 2923.0757,
+      "poly_card_odds": 29230.7565,
+      "infernal_card_odds": 100000000000.0,
+      "gild_gems": 2750
+    },
+    {
+      "id": 8,
+      "name": "Snow-bellied Swarmer",
+      "dock_index": 2,
+      "slot": 0,
+      "power_rating": 570.0,
+      "base_card_odds": 3215.3832,
+      "poly_card_odds": 32153.8322,
+      "infernal_card_odds": 100000000000.0,
+      "gild_gems": 3000
+    },
+    {
+      "id": 9,
+      "name": "Frostshell Crab",
+      "dock_index": 2,
+      "slot": 1,
+      "power_rating": 970.0,
+      "base_card_odds": 3536.9215,
+      "poly_card_odds": 35369.2154,
+      "infernal_card_odds": 100000000000.0,
+      "gild_gems": 3250
+    },
+    {
+      "id": 10,
+      "name": "Frostdrip Spearfish",
+      "dock_index": 2,
+      "slot": 2,
+      "power_rating": 1650.0,
+      "base_card_odds": 3890.6137,
+      "poly_card_odds": 38906.1369,
+      "infernal_card_odds": 100000000000.0,
+      "gild_gems": 3500
+    },
+    {
+      "id": 11,
+      "name": "Autoreel",
+      "dock_index": 2,
+      "slot": 3,
+      "power_rating": 2800.0,
+      "base_card_odds": 4279.6751,
+      "poly_card_odds": 42796.7506,
+      "infernal_card_odds": 100000000000.0,
+      "gild_gems": 3750
+    },
+    {
+      "id": 12,
+      "name": "Coralstar",
+      "dock_index": 3,
+      "slot": 0,
+      "power_rating": 1360.0,
+      "base_card_odds": 4707.6426,
+      "poly_card_odds": 47076.4257,
+      "infernal_card_odds": 100000000000.0,
+      "gild_gems": 4000
+    },
+    {
+      "id": 13,
+      "name": "Anchorfin Stingray",
+      "dock_index": 3,
+      "slot": 1,
+      "power_rating": 2310.0,
+      "base_card_odds": 5178.4068,
+      "poly_card_odds": 51784.0682,
+      "infernal_card_odds": 100000000000.0,
+      "gild_gems": 4250
+    },
+    {
+      "id": 14,
+      "name": "Pearlescent Tetra",
+      "dock_index": 3,
+      "slot": 2,
+      "power_rating": 3930.0,
+      "base_card_odds": 5696.2475,
+      "poly_card_odds": 56962.475,
+      "infernal_card_odds": 100000000000.0,
+      "gild_gems": 4500
+    },
+    {
+      "id": 15,
+      "name": "Gem Whale",
+      "dock_index": 3,
+      "slot": 3,
+      "power_rating": 6680.0,
+      "base_card_odds": 6265.8723,
+      "poly_card_odds": 62658.7225,
+      "infernal_card_odds": 100000000000.0,
+      "gild_gems": 4750
+    },
+    {
+      "id": 16,
+      "name": "Ionizing Eel",
+      "dock_index": 4,
+      "slot": 0,
+      "power_rating": 3240.0,
+      "base_card_odds": 6892.4595,
+      "poly_card_odds": 68924.5948,
+      "infernal_card_odds": 100000000000.0,
+      "gild_gems": 5000
+    },
+    {
+      "id": 17,
+      "name": "Gammangler Fish",
+      "dock_index": 4,
+      "slot": 1,
+      "power_rating": 5510.0,
+      "base_card_odds": 7581.7054,
+      "poly_card_odds": 75817.0543,
+      "infernal_card_odds": 100000000000.0,
+      "gild_gems": 5250
+    },
+    {
+      "id": 18,
+      "name": "Elephant's Blob",
+      "dock_index": 4,
+      "slot": 2,
+      "power_rating": 9370.0,
+      "base_card_odds": 8339.876,
+      "poly_card_odds": 83398.7597,
+      "infernal_card_odds": 100000000000.0,
+      "gild_gems": 5500
+    },
+    {
+      "id": 19,
+      "name": "Wastefish",
+      "dock_index": 4,
+      "slot": 3,
+      "power_rating": 15930.0,
+      "base_card_odds": 9173.8636,
+      "poly_card_odds": 91738.6357,
+      "infernal_card_odds": 100000000000.0,
+      "gild_gems": 5750
+    },
+    {
+      "id": 20,
+      "name": "Hadal Crusher",
+      "dock_index": 5,
+      "slot": 0,
+      "power_rating": 7740.0,
+      "base_card_odds": 10091.2499,
+      "poly_card_odds": 100912.4992,
+      "infernal_card_odds": 100000000000.0,
+      "gild_gems": 6000
+    },
+    {
+      "id": 21,
+      "name": "Live sea Mine",
+      "dock_index": 5,
+      "slot": 1,
+      "power_rating": 13150.0,
+      "base_card_odds": 11100.3749,
+      "poly_card_odds": 111003.7492,
+      "infernal_card_odds": 100000000000.0,
+      "gild_gems": 6250
+    },
+    {
+      "id": 22,
+      "name": "Ventilator Remora",
+      "dock_index": 5,
+      "slot": 2,
+      "power_rating": 22360.0,
+      "base_card_odds": 12210.4124,
+      "poly_card_odds": 122104.1241,
+      "infernal_card_odds": 100000000000.0,
+      "gild_gems": 6500
+    },
+    {
+      "id": 23,
+      "name": "Wreckshell Pilferer",
+      "dock_index": 5,
+      "slot": 3,
+      "power_rating": 38020.0,
+      "base_card_odds": 13431.4536,
+      "poly_card_odds": 134314.5365,
+      "infernal_card_odds": 100000000000.0,
+      "gild_gems": 6750
+    },
+    {
+      "id": 24,
+      "name": "Stonescale Carp",
+      "dock_index": 6,
+      "slot": 0,
+      "power_rating": 27700.0,
+      "base_card_odds": 1477459.9014,
+      "poly_card_odds": 14774599.0137,
+      "infernal_card_odds": 200000000000.0,
+      "gild_gems": 7000
+    },
+    {
+      "id": 25,
+      "name": "Sturgem",
+      "dock_index": 6,
+      "slot": 1,
+      "power_rating": 47090.0,
+      "base_card_odds": 1625205.8915,
+      "poly_card_odds": 16252058.9151,
+      "infernal_card_odds": 200000000000.0,
+      "gild_gems": 7250
+    },
+    {
+      "id": 26,
+      "name": "Conductive Eel",
+      "dock_index": 6,
+      "slot": 2,
+      "power_rating": 80060.0,
+      "base_card_odds": 1787726.4807,
+      "poly_card_odds": 17877264.8066,
+      "infernal_card_odds": 200000000000.0,
+      "gild_gems": 7500
+    },
+    {
+      "id": 27,
+      "name": "Arapaim-al",
+      "dock_index": 6,
+      "slot": 3,
+      "power_rating": 136080.0,
+      "base_card_odds": 1966499.1287,
+      "poly_card_odds": 19664991.2872,
+      "infernal_card_odds": 200000000000.0,
+      "gild_gems": 7750
+    },
+    {
+      "id": 28,
+      "name": "Molten Archerfish",
+      "dock_index": 7,
+      "slot": 0,
+      "power_rating": 66090.0,
+      "base_card_odds": 2163149.0416,
+      "poly_card_odds": 21631490.416,
+      "infernal_card_odds": 200000000000.0,
+      "gild_gems": 8000
+    },
+    {
+      "id": 29,
+      "name": "Lava Snal",
+      "dock_index": 7,
+      "slot": 1,
+      "power_rating": 112360.0,
+      "base_card_odds": 2379463.9458,
+      "poly_card_odds": 23794639.4576,
+      "infernal_card_odds": 200000000000.0,
+      "gild_gems": 8250
+    },
+    {
+      "id": 30,
+      "name": "Obsidian-Tooth Barracuda",
+      "dock_index": 7,
+      "slot": 2,
+      "power_rating": 191030.0,
+      "base_card_odds": 2617410.3403,
+      "poly_card_odds": 26174103.4033,
+      "infernal_card_odds": 200000000000.0,
+      "gild_gems": 8500
+    },
+    {
+      "id": 31,
+      "name": "Basalturtle",
+      "dock_index": 7,
+      "slot": 3,
+      "power_rating": 324740.0,
+      "base_card_odds": 2879151.3744,
+      "poly_card_odds": 28791513.7437,
+      "infernal_card_odds": 200000000000.0,
+      "gild_gems": 8750
+    },
+    {
+      "id": 32,
+      "name": "Sunglazed Flying Fish",
+      "dock_index": 8,
+      "slot": 0,
+      "power_rating": 157720.0,
+      "base_card_odds": 3167066.5118,
+      "poly_card_odds": 31670665.118,
+      "infernal_card_odds": 200000000000.0,
+      "gild_gems": 9000
+    },
+    {
+      "id": 33,
+      "name": "Cloudcutter Manta",
+      "dock_index": 8,
+      "slot": 1,
+      "power_rating": 268140.0,
+      "base_card_odds": 3483773.163,
+      "poly_card_odds": 34837731.6298,
+      "infernal_card_odds": 200000000000.0,
+      "gild_gems": 9250
+    },
+    {
+      "id": 34,
+      "name": "Shocksailfish",
+      "dock_index": 8,
+      "slot": 2,
+      "power_rating": 455830.0,
+      "base_card_odds": 3832150.4793,
+      "poly_card_odds": 38321504.7928,
+      "infernal_card_odds": 200000000000.0,
+      "gild_gems": 9500
+    },
+    {
+      "id": 35,
+      "name": "Lunar Sunfish",
+      "dock_index": 8,
+      "slot": 3,
+      "power_rating": 774930.0,
+      "base_card_odds": 4215365.5272,
+      "poly_card_odds": 42153655.2721,
+      "infernal_card_odds": 200000000000.0,
+      "gild_gems": 9750
+    },
+    {
+      "id": 36,
+      "name": "Lanternfish Comet",
+      "dock_index": 9,
+      "slot": 0,
+      "power_rating": 376390.0,
+      "base_card_odds": 4636902.0799,
+      "poly_card_odds": 46369020.7993,
+      "infernal_card_odds": 200000000000.0,
+      "gild_gems": 10000
+    },
+    {
+      "id": 37,
+      "name": "UFO",
+      "dock_index": 9,
+      "slot": 1,
+      "power_rating": 639870.0,
+      "base_card_odds": 5100592.2879,
+      "poly_card_odds": 51005922.8792,
+      "infernal_card_odds": 200000000000.0,
+      "gild_gems": 10250
+    },
+    {
+      "id": 38,
+      "name": "Sub-Solar Squid",
+      "dock_index": 9,
+      "slot": 2,
+      "power_rating": 1090000.0,
+      "base_card_odds": 5610651.5167,
+      "poly_card_odds": 56106515.1672,
+      "infernal_card_odds": 200000000000.0,
+      "gild_gems": 10500
+    },
+    {
+      "id": 39,
+      "name": "Planetary Jellyfish",
+      "dock_index": 9,
+      "slot": 3,
+      "power_rating": 1850000.0,
+      "base_card_odds": 6171716.6684,
+      "poly_card_odds": 61717166.6839,
+      "infernal_card_odds": 200000000000.0,
+      "gild_gems": 10750
+    },
+    {
+      "id": 40,
+      "name": "Heliocentric clam",
+      "dock_index": 10,
+      "slot": 0,
+      "power_rating": 898180.0,
+      "base_card_odds": 6788888.3352,
+      "poly_card_odds": 67888883.3523,
+      "infernal_card_odds": 200000000000.0,
+      "gild_gems": 11000
+    },
+    {
+      "id": 41,
+      "name": "Gamma Rayburst Shrimp",
+      "dock_index": 10,
+      "slot": 1,
+      "power_rating": 1530000.0,
+      "base_card_odds": 7467777.1687,
+      "poly_card_odds": 74677771.6875,
+      "infernal_card_odds": 200000000000.0,
+      "gild_gems": 11250
+    },
+    {
+      "id": 42,
+      "name": "Galaxia Whale",
+      "dock_index": 10,
+      "slot": 2,
+      "power_rating": 2600000.0,
+      "base_card_odds": 8214554.8856,
+      "poly_card_odds": 82145548.8562,
+      "infernal_card_odds": 200000000000.0,
+      "gild_gems": 11500
+    },
+    {
+      "id": 43,
+      "name": "Dark Matter Blackdragon",
+      "dock_index": 10,
+      "slot": 3,
+      "power_rating": 4410000.0,
+      "base_card_odds": 9036010.3742,
+      "poly_card_odds": 90360103.7419,
+      "infernal_card_odds": 200000000000.0,
+      "gild_gems": 11750
+    }
+  ],
+  "legendaries": [
+    {
+      "index": 0,
+      "dock_index": 0,
+      "dock_name": "Lake",
+      "name": "Rainbow Trout",
+      "tribute_1_costs": [
+        "50m",
+        "5qi",
+        "20b",
+        "15m",
+        "25k"
+      ],
+      "tribute_2_costs": [
+        "250m",
+        "50qi",
+        "100b",
+        "75m",
+        "125k"
+      ],
+      "tribute_1_reward": "Leprechaun Pet\nCap +3\n\nRainbow Floor\nMulti 1.15x",
+      "tribute_2_reward": "Mr Nibbles Pet\nCap +3\n\nAll Floor\nMultis 1.10x",
+      "card_base": "Rainbow Floor Multi 1.25x",
+      "card_gild": "Rainbow Floor Multi 1.50x",
+      "card_poly": "Rainbow Floor Multi 2.00x",
+      "card_gild_gems": 30000,
+      "tribute_1_gems": 25000,
+      "tribute_2_gems": 125000
+    },
+    {
+      "index": 1,
+      "dock_index": 1,
+      "dock_name": "Desert",
+      "name": "Dune's Eelworm",
+      "tribute_1_costs": [
+        "250m",
+        "30qi",
+        "40b",
+        "80m",
+        "50k"
+      ],
+      "tribute_2_costs": [
+        "1.25b",
+        "300qi",
+        "200b",
+        "400m",
+        "150k"
+      ],
+      "tribute_1_reward": "Golden Void Portal\nChance 5%\n\nHercules/Draco\nCap +3",
+      "tribute_2_reward": "Elixir Buff Crit\nChance +10%\n\nGolden Void Portal\nMulti 1.50x",
+      "card_base": "Golden Portal Multi 1.40x",
+      "card_gild": "Golden Portal Multi 1.80x",
+      "card_poly": "Golden Portal Multi 2.40x",
+      "card_gild_gems": 60000,
+      "tribute_1_gems": 50000,
+      "tribute_2_gems": 150000
+    },
+    {
+      "index": 2,
+      "dock_index": 2,
+      "dock_name": "Tundra",
+      "name": "Glacial Shellstealer",
+      "tribute_1_costs": [
+        "750m",
+        "120qi",
+        "80b",
+        "100m",
+        "80k"
+      ],
+      "tribute_2_costs": [
+        "3.75b",
+        "1.2sx",
+        "400b",
+        "500m",
+        "300k"
+      ],
+      "tribute_1_reward": "Gleaming Vein\nChance +5%\n\nTotem Pet\nCap +5",
+      "tribute_2_reward": "Gleaming Vein\nMulti +10x\n\nVoid Drone Grade\nCap +15",
+      "card_base": "Rainbow Vein Multi  1.30x",
+      "card_gild": "Rainbow Vein Multi 1.60x",
+      "card_poly": "Rainbow Vein Multi 2.00x",
+      "card_gild_gems": 90000,
+      "tribute_1_gems": 80000,
+      "tribute_2_gems": 300000
+    },
+    {
+      "index": 3,
+      "dock_index": 3,
+      "dock_name": "Ocean",
+      "name": "Megalodon",
+      "tribute_1_costs": [
+        "2b",
+        "1sx",
+        "125b",
+        "120m",
+        "100k"
+      ],
+      "tribute_2_costs": [
+        "10b",
+        "10sx",
+        "600b",
+        "600m",
+        "400k"
+      ],
+      "tribute_1_reward": "Cancer Star\nCap +10\n\nTriple Star\nChance +5%\n\nGalactic Floor\nMulti 1.15x",
+      "tribute_2_reward": "All Supernova\nMultis 1.25x\n\nSuper Star 10x\nChance +5%",
+      "card_base": "Star Supernova Multi 1.35x",
+      "card_gild": "Star Supernova Multi 1.70x",
+      "card_poly": "Star Supernova Multi 2.25x",
+      "card_gild_gems": 120000,
+      "tribute_1_gems": 100000,
+      "tribute_2_gems": 400000
+    },
+    {
+      "index": 4,
+      "dock_index": 4,
+      "dock_name": "Nuclear",
+      "name": "Radioactive Slug",
+      "tribute_1_costs": [
+        "3b",
+        "25sx",
+        "250b",
+        "150m",
+        "150k"
+      ],
+      "tribute_2_costs": [
+        "15b",
+        "125sx",
+        "1.25t",
+        "600m",
+        "500k"
+      ],
+      "tribute_1_reward": "All Bomb Crit\nMultis 2.00x\n\nWorkshop\nCap +3",
+      "tribute_2_reward": "Unlock\nGolden Plenty Bomb!",
+      "card_base": "Bomb Damage/Exp Gain 3x",
+      "card_gild": "Bomb Damage/Exp Gain 5x",
+      "card_poly": "Bomb Damage/Exp Gain 11x",
+      "card_gild_gems": 150000,
+      "tribute_1_gems": 150000,
+      "tribute_2_gems": 500000
+    },
+    {
+      "index": 5,
+      "dock_index": 5,
+      "dock_name": "Abyss",
+      "name": "Cthulhu",
+      "tribute_1_costs": [
+        "4b",
+        "125sx",
+        "400b",
+        "200m",
+        "175k"
+      ],
+      "tribute_2_costs": [
+        "20b",
+        "625sx",
+        "2t",
+        "1b",
+        "750k"
+      ],
+      "tribute_1_reward": "All Dock Ticks\nReqs -10%\n\nSuper Shiny\nMulti +3x",
+      "tribute_2_reward": "Unlock\n+1 Drone!",
+      "card_base": "Divine Relics Cap +1",
+      "card_gild": "Divine Relics Cap +2",
+      "card_poly": "Divine Relics Cap +4",
+      "card_gild_gems": 180000,
+      "tribute_1_gems": 175000,
+      "tribute_2_gems": 750000
+    },
+    {
+      "index": 6,
+      "dock_index": 6,
+      "dock_name": "Cave",
+      "name": "Glimmering Geoduck",
+      "tribute_1_costs": [
+        "8b",
+        "12.5oc",
+        "10t",
+        "300m",
+        "225k"
+      ],
+      "tribute_2_costs": [
+        "35b",
+        "125oc",
+        "50t",
+        "1.5b",
+        "1.1m"
+      ],
+      "tribute_1_reward": "Fragment Gain per Mythic Chest Owned +0.25%\n\nPolychrome Star Card Multi 1.25x",
+      "tribute_2_reward": "Unlock Golden Gem Bomb!\n\nPolychrome Ore Card Multi 1.30x",
+      "card_base": "Banked Freebie 1.14x",
+      "card_gild": "Banked Freebie 1.28x",
+      "card_poly": "Banked Freebie 1.56x",
+      "card_gild_gems": 210000,
+      "tribute_1_gems": 225000,
+      "tribute_2_gems": 1100000
+    },
+    {
+      "index": 7,
+      "dock_index": 7,
+      "dock_name": "Volcano",
+      "name": "Laviathan",
+      "tribute_1_costs": [
+        "16b",
+        "66oc",
+        "60t",
+        "666m",
+        "266k"
+      ],
+      "tribute_2_costs": [
+        "66b",
+        "666oc",
+        "160t",
+        "6.66b",
+        "1.26m"
+      ],
+      "tribute_1_reward": "Unlock Infernal Ore and Bar Cards!",
+      "tribute_2_reward": "Unlock Infernal Fish and Legendary Fish Cards!",
+      "card_base": "Bar Output Multiplier 1.40x",
+      "card_gild": "Bar Output Multiplier 1.80x",
+      "card_poly": "Bar Output Multiplier 2.40x",
+      "card_gild_gems": 240000,
+      "tribute_1_gems": 266000,
+      "tribute_2_gems": 1260000
+    },
+    {
+      "index": 8,
+      "dock_index": 8,
+      "dock_name": "Sky",
+      "name": "Storm Serpent",
+      "tribute_1_costs": [
+        "40b",
+        "75no",
+        "250t",
+        "999m",
+        "275k"
+      ],
+      "tribute_2_costs": [
+        "150b",
+        "755no",
+        "700t",
+        "9.99b",
+        "1.38m"
+      ],
+      "tribute_1_reward": "Unlock Golden Exp Bomb\nCrab Pet Cap +5\nLootbug Banked Cap +10",
+      "tribute_2_reward": "Unlock Golden Eye of Newt\nCetus Star Cap +10\nLootbug Loot Multi 1.20x",
+      "card_base": "Super Stonks Multiplier 1.14x",
+      "card_gild": "Super Stonks Multiplier 1.28x",
+      "card_poly": "Super Stonks Multiplier 1.56x",
+      "card_gild_gems": 270000,
+      "tribute_1_gems": 275000,
+      "tribute_2_gems": 1380000
+    },
+    {
+      "index": 9,
+      "dock_index": 9,
+      "dock_name": "Solarys",
+      "name": "Melting Gobbous",
+      "tribute_1_costs": [
+        "5t",
+        "2no",
+        "425t",
+        "40b",
+        "650k"
+      ],
+      "tribute_2_costs": [
+        "50t",
+        "25no",
+        "1.25q",
+        "140b",
+        "1.65m"
+      ],
+      "tribute_1_reward": "All Star Multi 1.20x\nRainbow Portal Chance +2% \nNotice Upgrade Cap +5",
+      "tribute_2_reward": "Pet Quest Cap +1\nUnlock Golden Lootbug Lantern\nGolden Frog Chance +1%",
+      "card_base": "Gems From Freebie +10%",
+      "card_gild": "Gems From Freebie +20%",
+      "card_poly": "Gems From Freebie +30%",
+      "card_gild_gems": 300000,
+      "tribute_1_gems": 650000,
+      "tribute_2_gems": 1650000
+    },
+    {
+      "index": 10,
+      "dock_index": 10,
+      "dock_name": "Galaxy",
+      "name": "Blackened Basker",
+      "tribute_1_costs": [
+        "8t",
+        "8no",
+        "950t",
+        "100b",
+        "850k"
+      ],
+      "tribute_2_costs": [
+        "95t",
+        "250no",
+        "4q",
+        "250b",
+        "2.45m"
+      ],
+      "tribute_1_reward": "All Drone Grade Caps +5\nRadiant Super Star Chance +2%\nUnlock Golden Hamburger",
+      "tribute_2_reward": "Unlock +1 Mining Drone!\nRadiant Star Chance +2%",
+      "card_base": "Super Stonks Chance +0.15%",
+      "card_gild": "Super Stonks Chance +0.30%",
+      "card_poly": "Super Stonks Chance +0.60%",
+      "card_gild_gems": 330000,
+      "tribute_1_gems": 850000,
+      "tribute_2_gems": 2450000
+    }
+  ],
+  "upgrades": [
+    {
+      "index": 0,
+      "name": "Fishing Rod",
+      "max_level": 60,
+      "unlock_type": "t1_boat",
+      "unlock_level": 0,
+      "levels": [
+        {
+          "level": 1,
+          "cost": 10.0,
+          "fish_id": 0
+        },
+        {
+          "level": 2,
+          "cost": 12.0,
+          "fish_id": 0
+        },
+        {
+          "level": 3,
+          "cost": 15.0,
+          "fish_id": 1
+        },
+        {
+          "level": 4,
+          "cost": 18.0,
+          "fish_id": 1
+        },
+        {
+          "level": 5,
+          "cost": 22.0,
+          "fish_id": 2
+        },
+        {
+          "level": 6,
+          "cost": 28.0,
+          "fish_id": 2
+        },
+        {
+          "level": 7,
+          "cost": 34.0,
+          "fish_id": 3
+        },
+        {
+          "level": 8,
+          "cost": 42.0,
+          "fish_id": 3
+        },
+        {
+          "level": 9,
+          "cost": 52.0,
+          "fish_id": 4
+        },
+        {
+          "level": 10,
+          "cost": 64.0,
+          "fish_id": 4
+        },
+        {
+          "level": 11,
+          "cost": 79.0,
+          "fish_id": 5
+        },
+        {
+          "level": 12,
+          "cost": 97.0,
+          "fish_id": 5
+        },
+        {
+          "level": 13,
+          "cost": 119.0,
+          "fish_id": 6
+        },
+        {
+          "level": 14,
+          "cost": 147.0,
+          "fish_id": 6
+        },
+        {
+          "level": 15,
+          "cost": 181.0,
+          "fish_id": 7
+        },
+        {
+          "level": 16,
+          "cost": 223.0,
+          "fish_id": 7
+        },
+        {
+          "level": 17,
+          "cost": 274.0,
+          "fish_id": 8
+        },
+        {
+          "level": 18,
+          "cost": 337.0,
+          "fish_id": 8
+        },
+        {
+          "level": 19,
+          "cost": 415.0,
+          "fish_id": 9
+        },
+        {
+          "level": 20,
+          "cost": 510.0,
+          "fish_id": 9
+        },
+        {
+          "level": 21,
+          "cost": 628.0,
+          "fish_id": 10
+        },
+        {
+          "level": 22,
+          "cost": 772.0,
+          "fish_id": 10
+        },
+        {
+          "level": 23,
+          "cost": 950.0,
+          "fish_id": 11
+        },
+        {
+          "level": 24,
+          "cost": 1169.0,
+          "fish_id": 11
+        },
+        {
+          "level": 25,
+          "cost": 1437.0,
+          "fish_id": 12
+        },
+        {
+          "level": 26,
+          "cost": 1768.0,
+          "fish_id": 12
+        },
+        {
+          "level": 27,
+          "cost": 2175.0,
+          "fish_id": 13
+        },
+        {
+          "level": 28,
+          "cost": 2675.0,
+          "fish_id": 13
+        },
+        {
+          "level": 29,
+          "cost": 3291.0,
+          "fish_id": 14
+        },
+        {
+          "level": 30,
+          "cost": 4048.0,
+          "fish_id": 14
+        },
+        {
+          "level": 31,
+          "cost": 4979.0,
+          "fish_id": 15
+        },
+        {
+          "level": 32,
+          "cost": 6124.0,
+          "fish_id": 15
+        },
+        {
+          "level": 33,
+          "cost": 7532.0,
+          "fish_id": 16
+        },
+        {
+          "level": 34,
+          "cost": 9265.0,
+          "fish_id": 16
+        },
+        {
+          "level": 35,
+          "cost": 11396.0,
+          "fish_id": 17
+        },
+        {
+          "level": 36,
+          "cost": 14017.0,
+          "fish_id": 17
+        },
+        {
+          "level": 37,
+          "cost": 17241.0,
+          "fish_id": 18
+        },
+        {
+          "level": 38,
+          "cost": 21207.0,
+          "fish_id": 18
+        },
+        {
+          "level": 39,
+          "cost": 26085.0,
+          "fish_id": 19
+        },
+        {
+          "level": 40,
+          "cost": 32084.0,
+          "fish_id": 19
+        },
+        {
+          "level": 41,
+          "cost": 39464.0,
+          "fish_id": 20
+        },
+        {
+          "level": 42,
+          "cost": 48541.0,
+          "fish_id": 15
+        },
+        {
+          "level": 43,
+          "cost": 59705.0,
+          "fish_id": 16
+        },
+        {
+          "level": 44,
+          "cost": 73437.0,
+          "fish_id": 17
+        },
+        {
+          "level": 45,
+          "cost": 90328.0,
+          "fish_id": 14
+        },
+        {
+          "level": 46,
+          "cost": 111104.0,
+          "fish_id": 10
+        },
+        {
+          "level": 47,
+          "cost": 136658.0,
+          "fish_id": 4
+        },
+        {
+          "level": 48,
+          "cost": 168089.0,
+          "fish_id": 15
+        },
+        {
+          "level": 49,
+          "cost": 206749.0,
+          "fish_id": 18
+        },
+        {
+          "level": 50,
+          "cost": 254302.0,
+          "fish_id": 19
+        },
+        {
+          "level": 51,
+          "cost": 1560000.0,
+          "fish_id": 25
+        },
+        {
+          "level": 52,
+          "cost": 1920000.0,
+          "fish_id": 26
+        },
+        {
+          "level": 53,
+          "cost": 2370000.0,
+          "fish_id": 29
+        },
+        {
+          "level": 54,
+          "cost": 2910000.0,
+          "fish_id": 30
+        },
+        {
+          "level": 55,
+          "cost": 3580000.0,
+          "fish_id": 33
+        },
+        {
+          "level": 56,
+          "cost": 4400000.0,
+          "fish_id": 34
+        },
+        {
+          "level": 57,
+          "cost": 5420000.0,
+          "fish_id": 37
+        },
+        {
+          "level": 58,
+          "cost": 6660000.0,
+          "fish_id": 38
+        },
+        {
+          "level": 59,
+          "cost": 8190000.0,
+          "fish_id": 41
+        },
+        {
+          "level": 60,
+          "cost": 10080000.0,
+          "fish_id": 42
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "name": "Fishing Drone (x1)",
+      "max_level": 50,
+      "unlock_type": "t1_boat",
+      "unlock_level": 0,
+      "levels": [
+        {
+          "level": 1,
+          "cost": 12.0,
+          "fish_id": 1
+        },
+        {
+          "level": 2,
+          "cost": 14.0,
+          "fish_id": 0
+        },
+        {
+          "level": 3,
+          "cost": 17.0,
+          "fish_id": 1
+        },
+        {
+          "level": 4,
+          "cost": 21.0,
+          "fish_id": 0
+        },
+        {
+          "level": 5,
+          "cost": 26.0,
+          "fish_id": 2
+        },
+        {
+          "level": 6,
+          "cost": 32.0,
+          "fish_id": 0
+        },
+        {
+          "level": 7,
+          "cost": 39.0,
+          "fish_id": 2
+        },
+        {
+          "level": 8,
+          "cost": 48.0,
+          "fish_id": 3
+        },
+        {
+          "level": 9,
+          "cost": 58.0,
+          "fish_id": 4
+        },
+        {
+          "level": 10,
+          "cost": 71.0,
+          "fish_id": 5
+        },
+        {
+          "level": 11,
+          "cost": 87.0,
+          "fish_id": 1
+        },
+        {
+          "level": 12,
+          "cost": 106.0,
+          "fish_id": 4
+        },
+        {
+          "level": 13,
+          "cost": 130.0,
+          "fish_id": 3
+        },
+        {
+          "level": 14,
+          "cost": 159.0,
+          "fish_id": 6
+        },
+        {
+          "level": 15,
+          "cost": 194.0,
+          "fish_id": 3
+        },
+        {
+          "level": 16,
+          "cost": 236.0,
+          "fish_id": 5
+        },
+        {
+          "level": 17,
+          "cost": 289.0,
+          "fish_id": 7
+        },
+        {
+          "level": 18,
+          "cost": 352.0,
+          "fish_id": 4
+        },
+        {
+          "level": 19,
+          "cost": 430.0,
+          "fish_id": 5
+        },
+        {
+          "level": 20,
+          "cost": 524.0,
+          "fish_id": 6
+        },
+        {
+          "level": 21,
+          "cost": 640.0,
+          "fish_id": 7
+        },
+        {
+          "level": 22,
+          "cost": 781.0,
+          "fish_id": 8
+        },
+        {
+          "level": 23,
+          "cost": 953.0,
+          "fish_id": 8
+        },
+        {
+          "level": 24,
+          "cost": 1162.0,
+          "fish_id": 8
+        },
+        {
+          "level": 25,
+          "cost": 1418.0,
+          "fish_id": 0
+        },
+        {
+          "level": 26,
+          "cost": 1730.0,
+          "fish_id": 9
+        },
+        {
+          "level": 27,
+          "cost": 2111.0,
+          "fish_id": 9
+        },
+        {
+          "level": 28,
+          "cost": 2575.0,
+          "fish_id": 9
+        },
+        {
+          "level": 29,
+          "cost": 3142.0,
+          "fish_id": 10
+        },
+        {
+          "level": 30,
+          "cost": 3833.0,
+          "fish_id": 10
+        },
+        {
+          "level": 31,
+          "cost": 4677.0,
+          "fish_id": 12
+        },
+        {
+          "level": 32,
+          "cost": 5706.0,
+          "fish_id": 12
+        },
+        {
+          "level": 33,
+          "cost": 6961.0,
+          "fish_id": 12
+        },
+        {
+          "level": 34,
+          "cost": 8492.0,
+          "fish_id": 13
+        },
+        {
+          "level": 35,
+          "cost": 10361.0,
+          "fish_id": 13
+        },
+        {
+          "level": 36,
+          "cost": 12640.0,
+          "fish_id": 13
+        },
+        {
+          "level": 37,
+          "cost": 15421.0,
+          "fish_id": 3
+        },
+        {
+          "level": 38,
+          "cost": 18814.0,
+          "fish_id": 3
+        },
+        {
+          "level": 39,
+          "cost": 22953.0,
+          "fish_id": 3
+        },
+        {
+          "level": 40,
+          "cost": 28003.0,
+          "fish_id": 6
+        },
+        {
+          "level": 41,
+          "cost": 34164.0,
+          "fish_id": 6
+        },
+        {
+          "level": 42,
+          "cost": 41680.0,
+          "fish_id": 6
+        },
+        {
+          "level": 43,
+          "cost": 50850.0,
+          "fish_id": 16
+        },
+        {
+          "level": 44,
+          "cost": 62037.0,
+          "fish_id": 3
+        },
+        {
+          "level": 45,
+          "cost": 75685.0,
+          "fish_id": 16
+        },
+        {
+          "level": 46,
+          "cost": 92336.0,
+          "fish_id": 7
+        },
+        {
+          "level": 47,
+          "cost": 112650.0,
+          "fish_id": 16
+        },
+        {
+          "level": 48,
+          "cost": 137433.0,
+          "fish_id": 17
+        },
+        {
+          "level": 49,
+          "cost": 167669.0,
+          "fish_id": 17
+        },
+        {
+          "level": 50,
+          "cost": 204556.0,
+          "fish_id": 17
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "name": "Upgrade Boat",
+      "max_level": 5,
+      "unlock_type": "t1_boat",
+      "unlock_level": 0,
+      "levels": [
+        {
+          "level": 1,
+          "cost": 15.0,
+          "fish_id": 3
+        },
+        {
+          "level": 2,
+          "cost": 45.0,
+          "fish_id": 7
+        },
+        {
+          "level": 3,
+          "cost": 135.0,
+          "fish_id": 11
+        },
+        {
+          "level": 4,
+          "cost": 405.0,
+          "fish_id": 15
+        },
+        {
+          "level": 5,
+          "cost": 1215.0,
+          "fish_id": 19
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "name": "Tick Speed",
+      "max_level": 40,
+      "unlock_type": "t1_boat",
+      "unlock_level": 1,
+      "levels": [
+        {
+          "level": 1,
+          "cost": 40.0,
+          "fish_id": 1
+        },
+        {
+          "level": 2,
+          "cost": 49.0,
+          "fish_id": 2
+        },
+        {
+          "level": 3,
+          "cost": 61.0,
+          "fish_id": 3
+        },
+        {
+          "level": 4,
+          "cost": 76.0,
+          "fish_id": 4
+        },
+        {
+          "level": 5,
+          "cost": 94.0,
+          "fish_id": 5
+        },
+        {
+          "level": 6,
+          "cost": 117.0,
+          "fish_id": 4
+        },
+        {
+          "level": 7,
+          "cost": 145.0,
+          "fish_id": 3
+        },
+        {
+          "level": 8,
+          "cost": 180.0,
+          "fish_id": 2
+        },
+        {
+          "level": 9,
+          "cost": 223.0,
+          "fish_id": 1
+        },
+        {
+          "level": 10,
+          "cost": 277.0,
+          "fish_id": 5
+        },
+        {
+          "level": 11,
+          "cost": 343.0,
+          "fish_id": 6
+        },
+        {
+          "level": 12,
+          "cost": 426.0,
+          "fish_id": 7
+        },
+        {
+          "level": 13,
+          "cost": 528.0,
+          "fish_id": 8
+        },
+        {
+          "level": 14,
+          "cost": 655.0,
+          "fish_id": 9
+        },
+        {
+          "level": 15,
+          "cost": 812.0,
+          "fish_id": 10
+        },
+        {
+          "level": 16,
+          "cost": 1007.0,
+          "fish_id": 9
+        },
+        {
+          "level": 17,
+          "cost": 1249.0,
+          "fish_id": 8
+        },
+        {
+          "level": 18,
+          "cost": 1549.0,
+          "fish_id": 7
+        },
+        {
+          "level": 19,
+          "cost": 1921.0,
+          "fish_id": 9
+        },
+        {
+          "level": 20,
+          "cost": 2382.0,
+          "fish_id": 11
+        },
+        {
+          "level": 21,
+          "cost": 2954.0,
+          "fish_id": 12
+        },
+        {
+          "level": 22,
+          "cost": 3663.0,
+          "fish_id": 13
+        },
+        {
+          "level": 23,
+          "cost": 4542.0,
+          "fish_id": 14
+        },
+        {
+          "level": 24,
+          "cost": 5633.0,
+          "fish_id": 15
+        },
+        {
+          "level": 25,
+          "cost": 6985.0,
+          "fish_id": 14
+        },
+        {
+          "level": 26,
+          "cost": 8661.0,
+          "fish_id": 13
+        },
+        {
+          "level": 27,
+          "cost": 10740.0,
+          "fish_id": 12
+        },
+        {
+          "level": 28,
+          "cost": 13318.0,
+          "fish_id": 11
+        },
+        {
+          "level": 29,
+          "cost": 16514.0,
+          "fish_id": 10
+        },
+        {
+          "level": 30,
+          "cost": 20478.0,
+          "fish_id": 9
+        },
+        {
+          "level": 31,
+          "cost": 25392.0,
+          "fish_id": 8
+        },
+        {
+          "level": 32,
+          "cost": 31487.0,
+          "fish_id": 7
+        },
+        {
+          "level": 33,
+          "cost": 39043.0,
+          "fish_id": 6
+        },
+        {
+          "level": 34,
+          "cost": 48414.0,
+          "fish_id": 5
+        },
+        {
+          "level": 35,
+          "cost": 60034.0,
+          "fish_id": 4
+        },
+        {
+          "level": 36,
+          "cost": 74442.0,
+          "fish_id": 3
+        },
+        {
+          "level": 37,
+          "cost": 92308.0,
+          "fish_id": 2
+        },
+        {
+          "level": 38,
+          "cost": 114462.0,
+          "fish_id": 1
+        },
+        {
+          "level": 39,
+          "cost": 141933.0,
+          "fish_id": 0
+        },
+        {
+          "level": 40,
+          "cost": 175997.0,
+          "fish_id": 1
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "name": "Fish Multiplier",
+      "max_level": 30,
+      "unlock_type": "t1_boat",
+      "unlock_level": 1,
+      "levels": [
+        {
+          "level": 1,
+          "cost": 55.0,
+          "fish_id": 0
+        },
+        {
+          "level": 2,
+          "cost": 68.0,
+          "fish_id": 1
+        },
+        {
+          "level": 3,
+          "cost": 85.0,
+          "fish_id": 2
+        },
+        {
+          "level": 4,
+          "cost": 107.0,
+          "fish_id": 3
+        },
+        {
+          "level": 5,
+          "cost": 134.0,
+          "fish_id": 4
+        },
+        {
+          "level": 6,
+          "cost": 167.0,
+          "fish_id": 5
+        },
+        {
+          "level": 7,
+          "cost": 209.0,
+          "fish_id": 6
+        },
+        {
+          "level": 8,
+          "cost": 262.0,
+          "fish_id": 7
+        },
+        {
+          "level": 9,
+          "cost": 327.0,
+          "fish_id": 0
+        },
+        {
+          "level": 10,
+          "cost": 409.0,
+          "fish_id": 1
+        },
+        {
+          "level": 11,
+          "cost": 512.0,
+          "fish_id": 2
+        },
+        {
+          "level": 12,
+          "cost": 640.0,
+          "fish_id": 3
+        },
+        {
+          "level": 13,
+          "cost": 800.0,
+          "fish_id": 4
+        },
+        {
+          "level": 14,
+          "cost": 1000.0,
+          "fish_id": 5
+        },
+        {
+          "level": 15,
+          "cost": 1250.0,
+          "fish_id": 6
+        },
+        {
+          "level": 16,
+          "cost": 1563.0,
+          "fish_id": 7
+        },
+        {
+          "level": 17,
+          "cost": 1953.0,
+          "fish_id": 0
+        },
+        {
+          "level": 18,
+          "cost": 2442.0,
+          "fish_id": 1
+        },
+        {
+          "level": 19,
+          "cost": 3053.0,
+          "fish_id": 2
+        },
+        {
+          "level": 20,
+          "cost": 3816.0,
+          "fish_id": 3
+        },
+        {
+          "level": 21,
+          "cost": 4770.0,
+          "fish_id": 4
+        },
+        {
+          "level": 22,
+          "cost": 5963.0,
+          "fish_id": 5
+        },
+        {
+          "level": 23,
+          "cost": 7453.0,
+          "fish_id": 6
+        },
+        {
+          "level": 24,
+          "cost": 9317.0,
+          "fish_id": 7
+        },
+        {
+          "level": 25,
+          "cost": 11646.0,
+          "fish_id": 0
+        },
+        {
+          "level": 26,
+          "cost": 14558.0,
+          "fish_id": 1
+        },
+        {
+          "level": 27,
+          "cost": 18197.0,
+          "fish_id": 2
+        },
+        {
+          "level": 28,
+          "cost": 22747.0,
+          "fish_id": 3
+        },
+        {
+          "level": 29,
+          "cost": 28434.0,
+          "fish_id": 4
+        },
+        {
+          "level": 30,
+          "cost": 35542.0,
+          "fish_id": 5
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "name": "Rod Multiplier",
+      "max_level": 20,
+      "unlock_type": "t1_boat",
+      "unlock_level": 2,
+      "levels": [
+        {
+          "level": 1,
+          "cost": 75.0,
+          "fish_id": 4
+        },
+        {
+          "level": 2,
+          "cost": 97.0,
+          "fish_id": 4
+        },
+        {
+          "level": 3,
+          "cost": 126.0,
+          "fish_id": 5
+        },
+        {
+          "level": 4,
+          "cost": 164.0,
+          "fish_id": 5
+        },
+        {
+          "level": 5,
+          "cost": 214.0,
+          "fish_id": 3
+        },
+        {
+          "level": 6,
+          "cost": 278.0,
+          "fish_id": 3
+        },
+        {
+          "level": 7,
+          "cost": 362.0,
+          "fish_id": 4
+        },
+        {
+          "level": 8,
+          "cost": 470.0,
+          "fish_id": 4
+        },
+        {
+          "level": 9,
+          "cost": 611.0,
+          "fish_id": 5
+        },
+        {
+          "level": 10,
+          "cost": 795.0,
+          "fish_id": 5
+        },
+        {
+          "level": 11,
+          "cost": 1033.0,
+          "fish_id": 6
+        },
+        {
+          "level": 12,
+          "cost": 1344.0,
+          "fish_id": 6
+        },
+        {
+          "level": 13,
+          "cost": 1747.0,
+          "fish_id": 8
+        },
+        {
+          "level": 14,
+          "cost": 2271.0,
+          "fish_id": 8
+        },
+        {
+          "level": 15,
+          "cost": 2953.0,
+          "fish_id": 8
+        },
+        {
+          "level": 16,
+          "cost": 3838.0,
+          "fish_id": 8
+        },
+        {
+          "level": 17,
+          "cost": 4990.0,
+          "fish_id": 9
+        },
+        {
+          "level": 18,
+          "cost": 6487.0,
+          "fish_id": 9
+        },
+        {
+          "level": 19,
+          "cost": 8434.0,
+          "fish_id": 9
+        },
+        {
+          "level": 20,
+          "cost": 10964.0,
+          "fish_id": 9
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "name": "Drone Multiplier",
+      "max_level": 20,
+      "unlock_type": "t1_boat",
+      "unlock_level": 2,
+      "levels": [
+        {
+          "level": 1,
+          "cost": 95.0,
+          "fish_id": 5
+        },
+        {
+          "level": 2,
+          "cost": 123.0,
+          "fish_id": 5
+        },
+        {
+          "level": 3,
+          "cost": 160.0,
+          "fish_id": 6
+        },
+        {
+          "level": 4,
+          "cost": 208.0,
+          "fish_id": 6
+        },
+        {
+          "level": 5,
+          "cost": 271.0,
+          "fish_id": 8
+        },
+        {
+          "level": 6,
+          "cost": 352.0,
+          "fish_id": 8
+        },
+        {
+          "level": 7,
+          "cost": 458.0,
+          "fish_id": 9
+        },
+        {
+          "level": 8,
+          "cost": 596.0,
+          "fish_id": 9
+        },
+        {
+          "level": 9,
+          "cost": 774.0,
+          "fish_id": 3
+        },
+        {
+          "level": 10,
+          "cost": 1007.0,
+          "fish_id": 3
+        },
+        {
+          "level": 11,
+          "cost": 1309.0,
+          "fish_id": 7
+        },
+        {
+          "level": 12,
+          "cost": 1702.0,
+          "fish_id": 7
+        },
+        {
+          "level": 13,
+          "cost": 2213.0,
+          "fish_id": 10
+        },
+        {
+          "level": 14,
+          "cost": 2877.0,
+          "fish_id": 10
+        },
+        {
+          "level": 15,
+          "cost": 3740.0,
+          "fish_id": 8
+        },
+        {
+          "level": 16,
+          "cost": 4862.0,
+          "fish_id": 8
+        },
+        {
+          "level": 17,
+          "cost": 6321.0,
+          "fish_id": 6
+        },
+        {
+          "level": 18,
+          "cost": 8217.0,
+          "fish_id": 0
+        },
+        {
+          "level": 19,
+          "cost": 10683.0,
+          "fish_id": 3
+        },
+        {
+          "level": 20,
+          "cost": 13888.0,
+          "fish_id": 3
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "name": "Double Tick Chance",
+      "max_level": 30,
+      "unlock_type": "t1_boat",
+      "unlock_level": 3,
+      "levels": [
+        {
+          "level": 1,
+          "cost": 125.0,
+          "fish_id": 8
+        },
+        {
+          "level": 2,
+          "cost": 152.0,
+          "fish_id": 8
+        },
+        {
+          "level": 3,
+          "cost": 186.0,
+          "fish_id": 8
+        },
+        {
+          "level": 4,
+          "cost": 226.0,
+          "fish_id": 9
+        },
+        {
+          "level": 5,
+          "cost": 276.0,
+          "fish_id": 9
+        },
+        {
+          "level": 6,
+          "cost": 337.0,
+          "fish_id": 9
+        },
+        {
+          "level": 7,
+          "cost": 412.0,
+          "fish_id": 8
+        },
+        {
+          "level": 8,
+          "cost": 502.0,
+          "fish_id": 8
+        },
+        {
+          "level": 9,
+          "cost": 613.0,
+          "fish_id": 8
+        },
+        {
+          "level": 10,
+          "cost": 748.0,
+          "fish_id": 9
+        },
+        {
+          "level": 11,
+          "cost": 913.0,
+          "fish_id": 9
+        },
+        {
+          "level": 12,
+          "cost": 1113.0,
+          "fish_id": 9
+        },
+        {
+          "level": 13,
+          "cost": 1359.0,
+          "fish_id": 10
+        },
+        {
+          "level": 14,
+          "cost": 1658.0,
+          "fish_id": 10
+        },
+        {
+          "level": 15,
+          "cost": 2022.0,
+          "fish_id": 10
+        },
+        {
+          "level": 16,
+          "cost": 2467.0,
+          "fish_id": 6
+        },
+        {
+          "level": 17,
+          "cost": 3010.0,
+          "fish_id": 6
+        },
+        {
+          "level": 18,
+          "cost": 3673.0,
+          "fish_id": 6
+        },
+        {
+          "level": 19,
+          "cost": 4481.0,
+          "fish_id": 12
+        },
+        {
+          "level": 20,
+          "cost": 5466.0,
+          "fish_id": 12
+        },
+        {
+          "level": 21,
+          "cost": 6669.0,
+          "fish_id": 12
+        },
+        {
+          "level": 22,
+          "cost": 8137.0,
+          "fish_id": 13
+        },
+        {
+          "level": 23,
+          "cost": 9927.0,
+          "fish_id": 13
+        },
+        {
+          "level": 24,
+          "cost": 12111.0,
+          "fish_id": 13
+        },
+        {
+          "level": 25,
+          "cost": 14775.0,
+          "fish_id": 12
+        },
+        {
+          "level": 26,
+          "cost": 18026.0,
+          "fish_id": 12
+        },
+        {
+          "level": 27,
+          "cost": 21992.0,
+          "fish_id": 12
+        },
+        {
+          "level": 28,
+          "cost": 26830.0,
+          "fish_id": 13
+        },
+        {
+          "level": 29,
+          "cost": 32732.0,
+          "fish_id": 0
+        },
+        {
+          "level": 30,
+          "cost": 39934.0,
+          "fish_id": 0
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "name": "Fishing Drone (x2)",
+      "max_level": 30,
+      "unlock_type": "t1_boat",
+      "unlock_level": 3,
+      "levels": [
+        {
+          "level": 1,
+          "cost": 145.0,
+          "fish_id": 0
+        },
+        {
+          "level": 2,
+          "cost": 176.0,
+          "fish_id": 1
+        },
+        {
+          "level": 3,
+          "cost": 215.0,
+          "fish_id": 2
+        },
+        {
+          "level": 4,
+          "cost": 263.0,
+          "fish_id": 3
+        },
+        {
+          "level": 5,
+          "cost": 321.0,
+          "fish_id": 4
+        },
+        {
+          "level": 6,
+          "cost": 391.0,
+          "fish_id": 5
+        },
+        {
+          "level": 7,
+          "cost": 478.0,
+          "fish_id": 6
+        },
+        {
+          "level": 8,
+          "cost": 583.0,
+          "fish_id": 7
+        },
+        {
+          "level": 9,
+          "cost": 711.0,
+          "fish_id": 8
+        },
+        {
+          "level": 10,
+          "cost": 868.0,
+          "fish_id": 9
+        },
+        {
+          "level": 11,
+          "cost": 1059.0,
+          "fish_id": 10
+        },
+        {
+          "level": 12,
+          "cost": 1292.0,
+          "fish_id": 11
+        },
+        {
+          "level": 13,
+          "cost": 1576.0,
+          "fish_id": 0
+        },
+        {
+          "level": 14,
+          "cost": 1923.0,
+          "fish_id": 1
+        },
+        {
+          "level": 15,
+          "cost": 2346.0,
+          "fish_id": 2
+        },
+        {
+          "level": 16,
+          "cost": 2862.0,
+          "fish_id": 3
+        },
+        {
+          "level": 17,
+          "cost": 3492.0,
+          "fish_id": 4
+        },
+        {
+          "level": 18,
+          "cost": 4260.0,
+          "fish_id": 5
+        },
+        {
+          "level": 19,
+          "cost": 5198.0,
+          "fish_id": 6
+        },
+        {
+          "level": 20,
+          "cost": 6341.0,
+          "fish_id": 7
+        },
+        {
+          "level": 21,
+          "cost": 7736.0,
+          "fish_id": 8
+        },
+        {
+          "level": 22,
+          "cost": 9438.0,
+          "fish_id": 9
+        },
+        {
+          "level": 23,
+          "cost": 11515.0,
+          "fish_id": 10
+        },
+        {
+          "level": 24,
+          "cost": 14048.0,
+          "fish_id": 11
+        },
+        {
+          "level": 25,
+          "cost": 17139.0,
+          "fish_id": 0
+        },
+        {
+          "level": 26,
+          "cost": 20910.0,
+          "fish_id": 1
+        },
+        {
+          "level": 27,
+          "cost": 25510.0,
+          "fish_id": 2
+        },
+        {
+          "level": 28,
+          "cost": 31123.0,
+          "fish_id": 3
+        },
+        {
+          "level": 29,
+          "cost": 37970.0,
+          "fish_id": 4
+        },
+        {
+          "level": 30,
+          "cost": 46323.0,
+          "fish_id": 5
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "name": "Shiny Fish Chance",
+      "max_level": 25,
+      "unlock_type": "t1_boat",
+      "unlock_level": 4,
+      "levels": [
+        {
+          "level": 1,
+          "cost": 175.0,
+          "fish_id": 2
+        },
+        {
+          "level": 2,
+          "cost": 215.0,
+          "fish_id": 6
+        },
+        {
+          "level": 3,
+          "cost": 264.0,
+          "fish_id": 10
+        },
+        {
+          "level": 4,
+          "cost": 325.0,
+          "fish_id": 2
+        },
+        {
+          "level": 5,
+          "cost": 400.0,
+          "fish_id": 6
+        },
+        {
+          "level": 6,
+          "cost": 492.0,
+          "fish_id": 10
+        },
+        {
+          "level": 7,
+          "cost": 605.0,
+          "fish_id": 12
+        },
+        {
+          "level": 8,
+          "cost": 745.0,
+          "fish_id": 13
+        },
+        {
+          "level": 9,
+          "cost": 916.0,
+          "fish_id": 10
+        },
+        {
+          "level": 10,
+          "cost": 1127.0,
+          "fish_id": 2
+        },
+        {
+          "level": 11,
+          "cost": 1387.0,
+          "fish_id": 6
+        },
+        {
+          "level": 12,
+          "cost": 1706.0,
+          "fish_id": 10
+        },
+        {
+          "level": 13,
+          "cost": 2098.0,
+          "fish_id": 6
+        },
+        {
+          "level": 14,
+          "cost": 2581.0,
+          "fish_id": 10
+        },
+        {
+          "level": 15,
+          "cost": 3174.0,
+          "fish_id": 14
+        },
+        {
+          "level": 16,
+          "cost": 3904.0,
+          "fish_id": 12
+        },
+        {
+          "level": 17,
+          "cost": 4803.0,
+          "fish_id": 0
+        },
+        {
+          "level": 18,
+          "cost": 5907.0,
+          "fish_id": 0
+        },
+        {
+          "level": 19,
+          "cost": 7266.0,
+          "fish_id": 12
+        },
+        {
+          "level": 20,
+          "cost": 8937.0,
+          "fish_id": 10
+        },
+        {
+          "level": 21,
+          "cost": 10993.0,
+          "fish_id": 14
+        },
+        {
+          "level": 22,
+          "cost": 13522.0,
+          "fish_id": 12
+        },
+        {
+          "level": 23,
+          "cost": 16632.0,
+          "fish_id": 10
+        },
+        {
+          "level": 24,
+          "cost": 20457.0,
+          "fish_id": 14
+        },
+        {
+          "level": 25,
+          "cost": 25162.0,
+          "fish_id": 12
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "name": "Drone Base Power",
+      "max_level": 30,
+      "unlock_type": "t1_boat",
+      "unlock_level": 4,
+      "levels": [
+        {
+          "level": 1,
+          "cost": 205.0,
+          "fish_id": 0
+        },
+        {
+          "level": 2,
+          "cost": 246.0,
+          "fish_id": 4
+        },
+        {
+          "level": 3,
+          "cost": 295.0,
+          "fish_id": 8
+        },
+        {
+          "level": 4,
+          "cost": 354.0,
+          "fish_id": 12
+        },
+        {
+          "level": 5,
+          "cost": 425.0,
+          "fish_id": 0
+        },
+        {
+          "level": 6,
+          "cost": 510.0,
+          "fish_id": 4
+        },
+        {
+          "level": 7,
+          "cost": 612.0,
+          "fish_id": 8
+        },
+        {
+          "level": 8,
+          "cost": 734.0,
+          "fish_id": 12
+        },
+        {
+          "level": 9,
+          "cost": 881.0,
+          "fish_id": 0
+        },
+        {
+          "level": 10,
+          "cost": 1057.0,
+          "fish_id": 4
+        },
+        {
+          "level": 11,
+          "cost": 1269.0,
+          "fish_id": 8
+        },
+        {
+          "level": 12,
+          "cost": 1523.0,
+          "fish_id": 12
+        },
+        {
+          "level": 13,
+          "cost": 1827.0,
+          "fish_id": 0
+        },
+        {
+          "level": 14,
+          "cost": 2193.0,
+          "fish_id": 4
+        },
+        {
+          "level": 15,
+          "cost": 2632.0,
+          "fish_id": 8
+        },
+        {
+          "level": 16,
+          "cost": 3158.0,
+          "fish_id": 12
+        },
+        {
+          "level": 17,
+          "cost": 3790.0,
+          "fish_id": 8
+        },
+        {
+          "level": 18,
+          "cost": 4548.0,
+          "fish_id": 8
+        },
+        {
+          "level": 19,
+          "cost": 5457.0,
+          "fish_id": 9
+        },
+        {
+          "level": 20,
+          "cost": 6549.0,
+          "fish_id": 9
+        },
+        {
+          "level": 21,
+          "cost": 7859.0,
+          "fish_id": 10
+        },
+        {
+          "level": 22,
+          "cost": 9431.0,
+          "fish_id": 10
+        },
+        {
+          "level": 23,
+          "cost": 11317.0,
+          "fish_id": 11
+        },
+        {
+          "level": 24,
+          "cost": 13580.0,
+          "fish_id": 11
+        },
+        {
+          "level": 25,
+          "cost": 16296.0,
+          "fish_id": 12
+        },
+        {
+          "level": 26,
+          "cost": 19556.0,
+          "fish_id": 0
+        },
+        {
+          "level": 27,
+          "cost": 23467.0,
+          "fish_id": 1
+        },
+        {
+          "level": 28,
+          "cost": 28160.0,
+          "fish_id": 2
+        },
+        {
+          "level": 29,
+          "cost": 33793.0,
+          "fish_id": 3
+        },
+        {
+          "level": 30,
+          "cost": 40551.0,
+          "fish_id": 14
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "name": "Triple Tick Chance",
+      "max_level": 25,
+      "unlock_type": "t1_boat",
+      "unlock_level": 4,
+      "levels": [
+        {
+          "level": 1,
+          "cost": 245.0,
+          "fish_id": 3
+        },
+        {
+          "level": 2,
+          "cost": 301.0,
+          "fish_id": 3
+        },
+        {
+          "level": 3,
+          "cost": 370.0,
+          "fish_id": 3
+        },
+        {
+          "level": 4,
+          "cost": 455.0,
+          "fish_id": 7
+        },
+        {
+          "level": 5,
+          "cost": 560.0,
+          "fish_id": 7
+        },
+        {
+          "level": 6,
+          "cost": 689.0,
+          "fish_id": 7
+        },
+        {
+          "level": 7,
+          "cost": 848.0,
+          "fish_id": 11
+        },
+        {
+          "level": 8,
+          "cost": 1043.0,
+          "fish_id": 11
+        },
+        {
+          "level": 9,
+          "cost": 1283.0,
+          "fish_id": 11
+        },
+        {
+          "level": 10,
+          "cost": 1578.0,
+          "fish_id": 12
+        },
+        {
+          "level": 11,
+          "cost": 1941.0,
+          "fish_id": 12
+        },
+        {
+          "level": 12,
+          "cost": 2388.0,
+          "fish_id": 12
+        },
+        {
+          "level": 13,
+          "cost": 2937.0,
+          "fish_id": 13
+        },
+        {
+          "level": 14,
+          "cost": 3613.0,
+          "fish_id": 13
+        },
+        {
+          "level": 15,
+          "cost": 4444.0,
+          "fish_id": 13
+        },
+        {
+          "level": 16,
+          "cost": 5466.0,
+          "fish_id": 14
+        },
+        {
+          "level": 17,
+          "cost": 6724.0,
+          "fish_id": 14
+        },
+        {
+          "level": 18,
+          "cost": 8270.0,
+          "fish_id": 14
+        },
+        {
+          "level": 19,
+          "cost": 10173.0,
+          "fish_id": 16
+        },
+        {
+          "level": 20,
+          "cost": 12513.0,
+          "fish_id": 16
+        },
+        {
+          "level": 21,
+          "cost": 15391.0,
+          "fish_id": 17
+        },
+        {
+          "level": 22,
+          "cost": 18930.0,
+          "fish_id": 17
+        },
+        {
+          "level": 23,
+          "cost": 23285.0,
+          "fish_id": 18
+        },
+        {
+          "level": 24,
+          "cost": 28640.0,
+          "fish_id": 18
+        },
+        {
+          "level": 25,
+          "cost": 35228.0,
+          "fish_id": 18
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "name": "Upgrade Tier 2 Boat",
+      "max_level": 5,
+      "unlock_type": "t1_boat",
+      "unlock_level": 5,
+      "levels": [
+        {
+          "level": 1,
+          "cost": 2000000.0,
+          "fish_id": 23
+        },
+        {
+          "level": 2,
+          "cost": 3000000.0,
+          "fish_id": 27
+        },
+        {
+          "level": 3,
+          "cost": 4500000.0,
+          "fish_id": 31
+        },
+        {
+          "level": 4,
+          "cost": 6750000.0,
+          "fish_id": 35
+        },
+        {
+          "level": 5,
+          "cost": 10120000.0,
+          "fish_id": 39
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "name": "Shiny Multiplier",
+      "max_level": 20,
+      "unlock_type": "t2_boat",
+      "unlock_level": 1,
+      "levels": [
+        {
+          "level": 1,
+          "cost": 215000.0,
+          "fish_id": 24
+        },
+        {
+          "level": 2,
+          "cost": 258000.0,
+          "fish_id": 25
+        },
+        {
+          "level": 3,
+          "cost": 309600.0,
+          "fish_id": 26
+        },
+        {
+          "level": 4,
+          "cost": 371520.0,
+          "fish_id": 27
+        },
+        {
+          "level": 5,
+          "cost": 445820.0,
+          "fish_id": 24
+        },
+        {
+          "level": 6,
+          "cost": 534990.0,
+          "fish_id": 25
+        },
+        {
+          "level": 7,
+          "cost": 641990.0,
+          "fish_id": 26
+        },
+        {
+          "level": 8,
+          "cost": 770380.0,
+          "fish_id": 27
+        },
+        {
+          "level": 9,
+          "cost": 924460.0,
+          "fish_id": 28
+        },
+        {
+          "level": 10,
+          "cost": 1110000.0,
+          "fish_id": 29
+        },
+        {
+          "level": 11,
+          "cost": 1330000.0,
+          "fish_id": 30
+        },
+        {
+          "level": 12,
+          "cost": 1600000.0,
+          "fish_id": 31
+        },
+        {
+          "level": 13,
+          "cost": 1920000.0,
+          "fish_id": 28
+        },
+        {
+          "level": 14,
+          "cost": 2300000.0,
+          "fish_id": 29
+        },
+        {
+          "level": 15,
+          "cost": 2760000.0,
+          "fish_id": 30
+        },
+        {
+          "level": 16,
+          "cost": 3310000.0,
+          "fish_id": 31
+        },
+        {
+          "level": 17,
+          "cost": 3980000.0,
+          "fish_id": 33
+        },
+        {
+          "level": 18,
+          "cost": 4770000.0,
+          "fish_id": 34
+        },
+        {
+          "level": 19,
+          "cost": 5720000.0,
+          "fish_id": 35
+        },
+        {
+          "level": 20,
+          "cost": 6870000.0,
+          "fish_id": 31
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "name": "Tier 2 Dock Power",
+      "max_level": 20,
+      "unlock_type": "t2_boat",
+      "unlock_level": 2,
+      "levels": [
+        {
+          "level": 1,
+          "cost": 325000.0,
+          "fish_id": 28
+        },
+        {
+          "level": 2,
+          "cost": 390000.0,
+          "fish_id": 29
+        },
+        {
+          "level": 3,
+          "cost": 468000.0,
+          "fish_id": 30
+        },
+        {
+          "level": 4,
+          "cost": 561600.0,
+          "fish_id": 31
+        },
+        {
+          "level": 5,
+          "cost": 673920.0,
+          "fish_id": 24
+        },
+        {
+          "level": 6,
+          "cost": 808704.0,
+          "fish_id": 25
+        },
+        {
+          "level": 7,
+          "cost": 970445.0,
+          "fish_id": 26
+        },
+        {
+          "level": 8,
+          "cost": 1164534.0,
+          "fish_id": 27
+        },
+        {
+          "level": 9,
+          "cost": 1397441.0,
+          "fish_id": 28
+        },
+        {
+          "level": 10,
+          "cost": 1676929.0,
+          "fish_id": 29
+        },
+        {
+          "level": 11,
+          "cost": 2012314.0,
+          "fish_id": 30
+        },
+        {
+          "level": 12,
+          "cost": 2414777.0,
+          "fish_id": 31
+        },
+        {
+          "level": 13,
+          "cost": 2897733.0,
+          "fish_id": 32
+        },
+        {
+          "level": 14,
+          "cost": 3477279.0,
+          "fish_id": 33
+        },
+        {
+          "level": 15,
+          "cost": 4172735.0,
+          "fish_id": 34
+        },
+        {
+          "level": 16,
+          "cost": 5007282.0,
+          "fish_id": 35
+        },
+        {
+          "level": 17,
+          "cost": 6008738.0,
+          "fish_id": 36
+        },
+        {
+          "level": 18,
+          "cost": 7210486.0,
+          "fish_id": 37
+        },
+        {
+          "level": 19,
+          "cost": 8652583.0,
+          "fish_id": 38
+        },
+        {
+          "level": 20,
+          "cost": 10383100.0,
+          "fish_id": 39
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "name": "Super Shiny Chance",
+      "max_level": 20,
+      "unlock_type": "t2_boat",
+      "unlock_level": 3,
+      "levels": [
+        {
+          "level": 1,
+          "cost": 475000.0,
+          "fish_id": 32
+        },
+        {
+          "level": 2,
+          "cost": 570000.0,
+          "fish_id": 33
+        },
+        {
+          "level": 3,
+          "cost": 684000.0,
+          "fish_id": 34
+        },
+        {
+          "level": 4,
+          "cost": 820800.0,
+          "fish_id": 35
+        },
+        {
+          "level": 5,
+          "cost": 984960.0,
+          "fish_id": 32
+        },
+        {
+          "level": 6,
+          "cost": 1181952.0,
+          "fish_id": 33
+        },
+        {
+          "level": 7,
+          "cost": 1418342.0,
+          "fish_id": 34
+        },
+        {
+          "level": 8,
+          "cost": 1702011.0,
+          "fish_id": 35
+        },
+        {
+          "level": 9,
+          "cost": 2042413.0,
+          "fish_id": 36
+        },
+        {
+          "level": 10,
+          "cost": 2450896.0,
+          "fish_id": 37
+        },
+        {
+          "level": 11,
+          "cost": 2941075.0,
+          "fish_id": 38
+        },
+        {
+          "level": 12,
+          "cost": 3529290.0,
+          "fish_id": 39
+        },
+        {
+          "level": 13,
+          "cost": 4235148.0,
+          "fish_id": 40
+        },
+        {
+          "level": 14,
+          "cost": 5082177.0,
+          "fish_id": 41
+        },
+        {
+          "level": 15,
+          "cost": 6098613.0,
+          "fish_id": 42
+        },
+        {
+          "level": 16,
+          "cost": 7318335.0,
+          "fish_id": 43
+        },
+        {
+          "level": 17,
+          "cost": 8782002.0,
+          "fish_id": 35
+        },
+        {
+          "level": 18,
+          "cost": 10538403.0,
+          "fish_id": 36
+        },
+        {
+          "level": 19,
+          "cost": 12646083.0,
+          "fish_id": 37
+        },
+        {
+          "level": 20,
+          "cost": 15175300.0,
+          "fish_id": 38
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "name": "Poly Card Multi",
+      "max_level": 25,
+      "unlock_type": "t2_boat",
+      "unlock_level": 4,
+      "levels": [
+        {
+          "level": 1,
+          "cost": 625000.0,
+          "fish_id": 36
+        },
+        {
+          "level": 2,
+          "cost": 750000.0,
+          "fish_id": 36
+        },
+        {
+          "level": 3,
+          "cost": 900000.0,
+          "fish_id": 37
+        },
+        {
+          "level": 4,
+          "cost": 1080000.0,
+          "fish_id": 37
+        },
+        {
+          "level": 5,
+          "cost": 1296000.0,
+          "fish_id": 38
+        },
+        {
+          "level": 6,
+          "cost": 1555200.0,
+          "fish_id": 38
+        },
+        {
+          "level": 7,
+          "cost": 1866240.0,
+          "fish_id": 39
+        },
+        {
+          "level": 8,
+          "cost": 2239488.0,
+          "fish_id": 39
+        },
+        {
+          "level": 9,
+          "cost": 2687386.0,
+          "fish_id": 28
+        },
+        {
+          "level": 10,
+          "cost": 3224863.0,
+          "fish_id": 28
+        },
+        {
+          "level": 11,
+          "cost": 3869835.0,
+          "fish_id": 29
+        },
+        {
+          "level": 12,
+          "cost": 4643802.0,
+          "fish_id": 29
+        },
+        {
+          "level": 13,
+          "cost": 5572563.0,
+          "fish_id": 30
+        },
+        {
+          "level": 14,
+          "cost": 6687075.0,
+          "fish_id": 30
+        },
+        {
+          "level": 15,
+          "cost": 8024490.0,
+          "fish_id": 31
+        },
+        {
+          "level": 16,
+          "cost": 9629388.0,
+          "fish_id": 31
+        },
+        {
+          "level": 17,
+          "cost": 11555266.0,
+          "fish_id": 39
+        },
+        {
+          "level": 18,
+          "cost": 13866319.0,
+          "fish_id": 39
+        },
+        {
+          "level": 19,
+          "cost": 16639583.0,
+          "fish_id": 40
+        },
+        {
+          "level": 20,
+          "cost": 19967500.0,
+          "fish_id": 40
+        },
+        {
+          "level": 21,
+          "cost": 23961000.0,
+          "fish_id": 41
+        },
+        {
+          "level": 22,
+          "cost": 28753200.0,
+          "fish_id": 41
+        },
+        {
+          "level": 23,
+          "cost": 34503840.0,
+          "fish_id": 42
+        },
+        {
+          "level": 24,
+          "cost": 41404608.0,
+          "fish_id": 42
+        },
+        {
+          "level": 25,
+          "cost": 49685530.0,
+          "fish_id": 43
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "name": "Drone Cloner",
+      "max_level": 30,
+      "unlock_type": "t2_boat",
+      "unlock_level": 5,
+      "levels": [
+        {
+          "level": 1,
+          "cost": 850000.0,
+          "fish_id": 36
+        },
+        {
+          "level": 2,
+          "cost": 1020000.0,
+          "fish_id": 37
+        },
+        {
+          "level": 3,
+          "cost": 1224000.0,
+          "fish_id": 38
+        },
+        {
+          "level": 4,
+          "cost": 1468800.0,
+          "fish_id": 39
+        },
+        {
+          "level": 5,
+          "cost": 1762560.0,
+          "fish_id": 32
+        },
+        {
+          "level": 6,
+          "cost": 2115072.0,
+          "fish_id": 33
+        },
+        {
+          "level": 7,
+          "cost": 2538086.0,
+          "fish_id": 34
+        },
+        {
+          "level": 8,
+          "cost": 3045704.0,
+          "fish_id": 35
+        },
+        {
+          "level": 9,
+          "cost": 3654844.0,
+          "fish_id": 40
+        },
+        {
+          "level": 10,
+          "cost": 4385813.0,
+          "fish_id": 41
+        },
+        {
+          "level": 11,
+          "cost": 5262976.0,
+          "fish_id": 42
+        },
+        {
+          "level": 12,
+          "cost": 6315571.0,
+          "fish_id": 43
+        },
+        {
+          "level": 13,
+          "cost": 7578685.0,
+          "fish_id": 40
+        },
+        {
+          "level": 14,
+          "cost": 9094422.0,
+          "fish_id": 41
+        },
+        {
+          "level": 15,
+          "cost": 10913307.0,
+          "fish_id": 42
+        },
+        {
+          "level": 16,
+          "cost": 13095968.0,
+          "fish_id": 43
+        },
+        {
+          "level": 17,
+          "cost": 15715162.0,
+          "fish_id": 40
+        },
+        {
+          "level": 18,
+          "cost": 18858194.0,
+          "fish_id": 41
+        },
+        {
+          "level": 19,
+          "cost": 22629833.0,
+          "fish_id": 42
+        },
+        {
+          "level": 20,
+          "cost": 27155800.0,
+          "fish_id": 35
+        },
+        {
+          "level": 21,
+          "cost": 32586960.0,
+          "fish_id": 28
+        },
+        {
+          "level": 22,
+          "cost": 39104352.0,
+          "fish_id": 34
+        },
+        {
+          "level": 23,
+          "cost": 46925222.0,
+          "fish_id": 25
+        },
+        {
+          "level": 24,
+          "cost": 56310267.0,
+          "fish_id": 29
+        },
+        {
+          "level": 25,
+          "cost": 67572320.0,
+          "fish_id": 35
+        },
+        {
+          "level": 26,
+          "cost": 81086784.0,
+          "fish_id": 43
+        },
+        {
+          "level": 27,
+          "cost": 97304141.0,
+          "fish_id": 40
+        },
+        {
+          "level": 28,
+          "cost": 116764969.0,
+          "fish_id": 37
+        },
+        {
+          "level": 29,
+          "cost": 140117963.0,
+          "fish_id": 34
+        },
+        {
+          "level": 30,
+          "cost": 168141556.0,
+          "fish_id": 36
+        }
+      ]
+    }
+  ],
+  "enhances": [
+    {
+      "index": 0,
+      "name": "Fish Multiplier",
+      "max_level": 255,
+      "base_gems": 500,
+      "step_gems": 500,
+      "cap_gems": 99999,
+      "unlock_type": "t1_boat",
+      "unlock_level": 0
+    },
+    {
+      "index": 1,
+      "name": "Fishing Drone (x1)",
+      "max_level": 25,
+      "base_gems": 750,
+      "step_gems": 500,
+      "cap_gems": null,
+      "unlock_type": "t1_boat",
+      "unlock_level": 0
+    },
+    {
+      "index": 2,
+      "name": "Rod Multiplier",
+      "max_level": 20,
+      "base_gems": 850,
+      "step_gems": 750,
+      "cap_gems": null,
+      "unlock_type": "t1_boat",
+      "unlock_level": 0
+    },
+    {
+      "index": 3,
+      "name": "Tick Speed",
+      "max_level": 20,
+      "base_gems": 1000,
+      "step_gems": 750,
+      "cap_gems": null,
+      "unlock_type": "t1_boat",
+      "unlock_level": 1
+    },
+    {
+      "index": 4,
+      "name": "Drone Multiplier",
+      "max_level": 25,
+      "base_gems": 1150,
+      "step_gems": 850,
+      "cap_gems": null,
+      "unlock_type": "t1_boat",
+      "unlock_level": 1
+    },
+    {
+      "index": 5,
+      "name": "Token Multiplier",
+      "max_level": 20,
+      "base_gems": 1250,
+      "step_gems": 950,
+      "cap_gems": null,
+      "unlock_type": "t1_boat",
+      "unlock_level": 1
+    },
+    {
+      "index": 6,
+      "name": "Double Tick Chance",
+      "max_level": 20,
+      "base_gems": 1450,
+      "step_gems": 1050,
+      "cap_gems": null,
+      "unlock_type": "t1_boat",
+      "unlock_level": 2
+    },
+    {
+      "index": 7,
+      "name": "Tiny Notice Chance",
+      "max_level": 20,
+      "base_gems": 1750,
+      "step_gems": 1125,
+      "cap_gems": null,
+      "unlock_type": "t1_boat",
+      "unlock_level": 3
+    },
+    {
+      "index": 8,
+      "name": "Shiny Multiplier",
+      "max_level": 20,
+      "base_gems": 1950,
+      "step_gems": 1325,
+      "cap_gems": null,
+      "unlock_type": "t1_boat",
+      "unlock_level": 4
+    },
+    {
+      "index": 9,
+      "name": "Fishing Drone (x3)",
+      "max_level": 20,
+      "base_gems": 2450,
+      "step_gems": 1775,
+      "cap_gems": null,
+      "unlock_type": "t1_boat",
+      "unlock_level": 5
+    },
+    {
+      "index": 10,
+      "name": "Tier 2 Dock Ticks",
+      "max_level": 10,
+      "base_gems": 15000,
+      "step_gems": 5000,
+      "cap_gems": null,
+      "unlock_type": "t2_boat",
+      "unlock_level": 1
+    },
+    {
+      "index": 11,
+      "name": "Triple Tick Chance",
+      "max_level": 20,
+      "base_gems": 4450,
+      "step_gems": 3475,
+      "cap_gems": null,
+      "unlock_type": "t2_boat",
+      "unlock_level": 2
+    },
+    {
+      "index": 12,
+      "name": "Super Shiny Multi",
+      "max_level": 20,
+      "base_gems": 5550,
+      "step_gems": 4250,
+      "cap_gems": null,
+      "unlock_type": "t2_boat",
+      "unlock_level": 3
+    },
+    {
+      "index": 13,
+      "name": "Tier 2 Dock Power",
+      "max_level": 20,
+      "base_gems": 7550,
+      "step_gems": 4950,
+      "cap_gems": null,
+      "unlock_type": "t2_boat",
+      "unlock_level": 4
+    },
+    {
+      "index": 14,
+      "name": "Poly Card Multi",
+      "max_level": 20,
+      "base_gems": 9550,
+      "step_gems": 6250,
+      "cap_gems": null,
+      "unlock_type": "t2_boat",
+      "unlock_level": 5
+    }
+  ],
+  "skill_nodes": [
+    {
+      "key": "fwf",
+      "name": "Fishing With Friends",
+      "skill_index": 42,
+      "max_level": 3,
+      "costs": [
+        5000,
+        6250,
+        7750
+      ]
+    },
+    {
+      "key": "lpu",
+      "name": "Let's Pick Up The Pace",
+      "skill_index": 44,
+      "max_level": 3,
+      "costs": [
+        5000,
+        6250,
+        7750
+      ]
+    },
+    {
+      "key": "fe",
+      "name": "Friendship Ended With Tier 1 Items",
+      "skill_index": 43,
+      "max_level": 3,
+      "costs": [
+        6250,
+        7750,
+        9750
+      ]
+    },
+    {
+      "key": "wtf",
+      "name": "With This Fish I Summon Two More Fish",
+      "skill_index": 45,
+      "max_level": 3,
+      "costs": [
+        6250,
+        7750,
+        9750
+      ]
+    },
+    {
+      "key": "ms",
+      "name": "Motley School",
+      "skill_index": 51,
+      "max_level": 3,
+      "costs": [
+        12500,
+        15625,
+        19500
+      ]
+    },
+    {
+      "key": "cg",
+      "name": "Completionist Gatekeeper",
+      "skill_index": 52,
+      "max_level": 3,
+      "costs": [
+        12500,
+        15625,
+        19500
+      ]
+    }
+  ]
+}
