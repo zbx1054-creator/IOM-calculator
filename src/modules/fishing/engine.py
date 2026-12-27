@@ -406,8 +406,17 @@ def compute_derived_stats(inp: FishingInputs, data: dict[str, Any]) -> tuple[Der
 
 def extract_base_inputs(state: AppState, data: dict[str, Any] | None = None) -> FishingInputs:
     data = data or load_fishing_data()
+    iap_fb = bool(state.get_iap("fish_bundle", False))
+    iap_poly = bool(state.get_iap("poly_potency_vp", False))
+    iap_lh = bool(state.get_iap("legendary_hauler_bundle", False))
+    iap_hw = bool(state.get_iap("halfway_package", False))
     if not state.has_json:
-        return FishingInputs()
+        return FishingInputs(
+            iap_fish_bundle=iap_fb,
+            iap_poly_vp=iap_poly,
+            iap_leg_hauler=iap_lh,
+            iap_halfway=iap_hw,
+        )
 
     def _f(k: str, d: float) -> float:
         v = state.get_raw_stat(k)
@@ -450,6 +459,10 @@ def extract_base_inputs(state: AppState, data: dict[str, Any] | None = None) -> 
         bar_upg_drone_base=int(_arr("regular_upgrades_array", 65, 0)),
         elixir_3x_tick=_arr("lootbug_and_elixir_uptime_array", 8, 0.0) > 0,
         relic_5x_tick=int(_arr("relics_array", 28, 0)),
+        iap_fish_bundle=iap_fb,
+        iap_poly_vp=iap_poly,
+        iap_leg_hauler=iap_lh,
+        iap_halfway=iap_hw,
         ws_sushi_ticks=int(_arr("workshop_array", 24, 0)),
         ws_drone_power=int(_arr("workshop_array", 25, 0)),
         challenge_shiny_10=_arr("challenge_upgrades_array", 28, 0.0) > 0,

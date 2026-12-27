@@ -420,8 +420,10 @@ def _read_checklist_item_level(
 
 def extract_base_inputs(state: AppState, data: dict[str, Any] | None = None) -> StarGainInputs:
     data = data or load_star_gain_data()
+    iap_poly = bool(state.get_iap("poly_potency_vp", False))
+    iap_3q = bool(state.get_iap("three_quarter_bundle", False))
     if not state.has_json:
-        return StarGainInputs()
+        return StarGainInputs(iap_poly_vp=iap_poly, iap_3q_bundle=iap_3q)
 
     def _f(k: str, d: float) -> float:
         v = state.get_raw_stat(k)
@@ -494,6 +496,8 @@ def extract_base_inputs(state: AppState, data: dict[str, Any] | None = None) -> 
         geoduck_bonus=_arr("fishing_legendary_tribute_levels_array", 7, 0.0) >= 2,
         happy_bot_quest=int(_arr("pet_quest_array", 9, 0)),
         happy_bot_skin_b=_arr("pet_skin_set_b_array", 9, 0.0) >= 1,
+        iap_poly_vp=iap_poly,
+        iap_3q_bundle=iap_3q,
         cur_contract_ss_spawn=cur_c_ss_spawn,
         cur_contract_ss_sn=cur_c_ss_sn,
         cur_contract_s_sg=cur_c_s_sg,

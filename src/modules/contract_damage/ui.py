@@ -417,15 +417,19 @@ class ContractDamageView(QWidget):
         self.override_badge.setVisible(ov_count > 0)
 
         # Sync right controls
+        sim = self.state.is_simulation_mode
         for k, ctrl in self.num_controls.items():
             _, is_ov = self.state.get_effective(f"cd.{k}", getattr(base, k))
             ctrl.set_values(float(getattr(eff, k)), float(getattr(base, k)), is_ov)
+            ctrl.set_mode_locked(sim)
         for k, ctrl in self.bool_controls.items():
             _, is_ov = self.state.get_effective(f"cd.{k}", getattr(base, k))
             ctrl.set_values(bool(getattr(eff, k)), is_ov)
+            ctrl.set_mode_locked(sim)
 
         _, pd_ov = self.state.get_effective("cd.current_pd", base.current_pd)
         self.pd_edit.setText(format_number(eff.current_pd, notation=notation, decimals=3))
+        self.pd_edit.setEnabled(sim)
         self.pd_edit.setProperty("overridden", "true" if pd_ov else "false")
         self.pd_edit.style().unpolish(self.pd_edit)
         self.pd_edit.style().polish(self.pd_edit)
@@ -499,13 +503,21 @@ class ContractDamageView(QWidget):
 
             self._cur_spins[i].setMaximum(max(row.max_level, row.current_level, 60))
             self._cur_spins[i].setValue(row.current_level)
-            self._cur_spins[i].setEnabled(row.unlocked)
+            self._cur_spins[i].setEnabled(row.unlocked and sim)
 
             self._des_spins[i].setMaximum(max(row.max_level, row.desired_level, 60))
             self._des_spins[i].setValue(row.desired_level)
             self._des_spins[i].setEnabled(row.unlocked)
 
-            m_item = QTableWidgetItem(str(row.max_level) if row.unlocked else "未解锁")
+            if not row.unlocked:
+                m_item = QTableWidgetItem("未解锁")
+                m_item.setForeground(QColor("#64748B"))
+            elif row.current_level >= row.max_level:
+                m_item = QTableWidgetItem(f"✓ 已满 ({row.max_level})")
+                m_item.setForeground(QColor("#34D399"))
+            else:
+                m_item = QTableWidgetItem(f"差 {row.max_level - row.current_level} / {row.max_level}")
+                m_item.setForeground(QColor("#FBBF24"))
             m_item.setTextAlignment(Qt.AlignCenter)
             self.upg_table.setItem(i, 5, m_item)
 

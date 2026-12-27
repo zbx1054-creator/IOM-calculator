@@ -174,9 +174,11 @@ class FrogspawnView(QWidget):
         self.btn_reset.setVisible(ov_count > 0)
         self.btn_reset.setText(f"还原青蛙模拟参数 ({ov_count})")
 
+        sim = self.state.is_simulation_mode
         for fn, ctrl in self.controls.items():
             _, is_ov = self.state.get_effective(f"frog.{fn}", getattr(base, fn))
             ctrl.set_values(float(getattr(eff, fn)), float(getattr(base, fn)), is_ov)
+            ctrl.set_mode_locked(sim)
 
         res = calculate_frogspawn(eff, self.data)
         base_res = calculate_frogspawn(base, self.data) if ov_count > 0 else res

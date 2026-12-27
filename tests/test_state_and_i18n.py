@@ -47,7 +47,14 @@ class TestCoreStateAndI18n(unittest.TestCase):
             self.assertTrue(st.has_json)
             self.assertEqual(st.game_version, "v2.2.64")
 
-            # Override & restore
+            # Permanent IAP & Reality mode persistence
+            st.set_iap("poly_potency_vp", True)
+            st.set_override("frog.gem_multi", 2.5, base_value=1.0)  # Reality mode -> saved permanently!
+            self.assertEqual(st.get_effective("frog.gem_multi", 1.0), (2.5, False))
+
+            # Switch into Simulation Mode -> test overrides & snapshots
+            st.enter_simulation_mode()
+            self.assertTrue(st.is_simulation_mode)
             st.set_override("frog.lootfrog_capacity", 12.0, base_value=8.0)
             val, is_ov = st.get_effective("frog.lootfrog_capacity", 8.0)
             self.assertEqual(val, 12.0)
@@ -61,10 +68,24 @@ class TestCoreStateAndI18n(unittest.TestCase):
             st.switch_profile(AppState.DEFAULT_PROFILE)
             self.assertEqual(st.get_effective("frog.lootfrog_capacity", 8.0)[0], 12.0)
 
+            # Exit Simulation Mode WITHOUT saving -> returns cleanly to pure Reality data while preserving IAP & manual reality values
+            st.exit_simulation_mode(save_changes=False)
+            self.assertFalse(st.is_simulation_mode)
+            self.assertEqual(st.get_effective("frog.lootfrog_capacity", 8.0), (8.0, False))
+            self.assertEqual(st.get_effective("frog.gem_multi", 1.0), (2.5, False))
+            self.assertTrue(st.get_iap("poly_potency_vp"))
+
+            # Re-importing JSON with reset_overrides=True still preserves IAP & reality manual values!
+            st.import_json(sample, reset_overrides=True)
+            self.assertTrue(st.get_iap("poly_potency_vp"))
+            self.assertEqual(st.get_effective("frog.gem_multi", 1.0), (2.5, False))
+
             # Persistence reload
             st2 = AppState(Path(td) / "state.json")
             self.assertEqual(st2.game_version, "v2.2.64")
             self.assertIn("满配假设", st2.list_profiles())
+            self.assertTrue(st2.get_iap("poly_potency_vp"))
+            self.assertEqual(st2.get_effective("frog.gem_multi", 1.0), (2.5, False))
 
 
 if __name__ == "__main__":

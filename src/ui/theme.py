@@ -174,6 +174,33 @@ def build_stylesheet() -> str:
         font-size: 11px;
         font-weight: 600;
     }
+    QLabel[role="badge_manual"] {
+        background-color: rgba(99, 102, 241, 45);
+        color: #A5B4FC;
+        border: 1px solid rgba(129, 140, 248, 130);
+        border-radius: 4px;
+        padding: 1px 4px;
+        font-size: 10px;
+        font-weight: 700;
+    }
+    QLabel[role="badge_max"] {
+        background-color: rgba(16, 185, 129, 45);
+        color: #34D399;
+        border: 1px solid rgba(52, 211, 153, 140);
+        border-radius: 4px;
+        padding: 1px 4px;
+        font-size: 10px;
+        font-weight: 700;
+    }
+    QLabel[role="badge_unmax"] {
+        background-color: rgba(245, 158, 11, 42);
+        color: #FBBF24;
+        border: 1px solid rgba(251, 191, 36, 140);
+        border-radius: 4px;
+        padding: 1px 4px;
+        font-size: 10px;
+        font-weight: 700;
+    }
 
     /* Buttons */
     QPushButton {
@@ -227,6 +254,26 @@ def build_stylesheet() -> str:
         background-color: #1E2536;
         color: #EDF2F7;
     }
+    QPushButton[mode="reality"] {
+        background-color: #0F2E26;
+        border: 1px solid #34D399AA;
+        color: #34D399;
+        font-weight: 700;
+        padding: 5px 12px;
+    }
+    QPushButton[mode="reality"]:hover {
+        background-color: #154035;
+    }
+    QPushButton[mode="simulation"] {
+        background-color: #3B280D;
+        border: 1px solid #F59E0B;
+        color: #FDE68A;
+        font-weight: 700;
+        padding: 5px 12px;
+    }
+    QPushButton[mode="simulation"]:hover {
+        background-color: #543812;
+    }
 
     /* Inputs */
     QLineEdit, QPlainTextEdit, QDoubleSpinBox, QSpinBox, QComboBox {
@@ -245,6 +292,22 @@ def build_stylesheet() -> str:
         border: 1px solid #F59E0B;
         border-left: 3px solid #F59E0B;
         color: #FDE68A;
+    }
+    QDoubleSpinBox:disabled, QSpinBox:disabled, QLineEdit:disabled {
+        background-color: #131826;
+        color: #CBD5E1;
+        border: 1px solid #1F293D;
+    }
+    QCheckBox:disabled {
+        color: #CBD5E1;
+    }
+    QCheckBox::indicator:disabled {
+        border: 1px solid #334155;
+        background-color: #131826;
+    }
+    QCheckBox::indicator:checked:disabled {
+        background-color: #164E63;
+        border-color: #22D3EE88;
     }
     QComboBox::drop-down {
         border: none;

@@ -535,6 +535,10 @@ class StarGainView(QWidget):
     def _on_bool_changed(self, key: str, val: bool) -> None:
         if self._updating:
             return
+        iap_map = {"iap_poly_vp": "poly_potency_vp", "iap_3q_bundle": "three_quarter_bundle"}
+        if key in iap_map and not self.state.is_simulation_mode:
+            self.state.set_iap(iap_map[key], bool(val))
+            return
         _, base = build_effective_inputs(self.state, self.data)
         self.state.set_override(f"sg.{key}", bool(val), getattr(base, key))
 
@@ -644,12 +648,15 @@ class StarGainView(QWidget):
         self.override_badge.setVisible(ov_count > 0)
 
         # Sync right panel
+        sim = self.state.is_simulation_mode
         for k, ctrl in self.num_controls.items():
             _, is_ov = self.state.get_effective(f"sg.{k}", getattr(base, k))
             ctrl.set_values(float(getattr(eff, k)), float(getattr(base, k)), is_ov)
+            ctrl.set_mode_locked(sim)
         for k, ctrl in self.bool_controls.items():
             _, is_ov = self.state.get_effective(f"sg.{k}", getattr(base, k))
             ctrl.set_values(bool(getattr(eff, k)), is_ov)
+            ctrl.set_mode_locked(sim)
 
         for cb, val in (
             (self.star_combo, eff.followed_star),
@@ -885,8 +892,8 @@ class StarGainView(QWidget):
             capi.setTextAlignment(Qt.AlignCenter)
             self.cl_table.setItem(i, 4, capi)
 
-            st_item = QTableWidgetItem("✓ 已满" if r.remaining == 0 else f"差 {r.remaining}")
+            st_item = QTableWidgetItem("✓ 已满" if r.remaining == 0 else f"未满 · 差 {r.remaining}")
             st_item.setTextAlignment(Qt.AlignCenter)
-            st_item.setForeground(QColor("#34D399") if r.remaining == 0 else QColor("#94A3B8"))
+            st_item.setForeground(QColor("#34D399") if r.remaining == 0 else QColor("#FBBF24"))
             self.cl_table.setItem(i, 5, st_item)
         self._updating = False

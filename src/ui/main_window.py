@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from PySide6.QtCore import Qt
-from PySide6.QtGui import QAction
+from PySide6.QtGui import QAction, QCloseEvent
 from PySide6.QtWidgets import (
     QComboBox,
     QFrame,
@@ -10,6 +10,7 @@ from PySide6.QtWidgets import (
     QLabel,
     QMainWindow,
     QMenu,
+    QMessageBox,
     QPushButton,
     QScrollArea,
     QStackedWidget,
@@ -108,6 +109,12 @@ class MainWindow(QMainWindow):
         self.btn_json_pill.setProperty("variant", "ghost")
         self.btn_json_pill.clicked.connect(lambda: self.navigate("save_hub"))
         lay.addWidget(self.btn_json_pill)
+
+        # Reality vs Simulation Mode master switch
+        self.btn_mode_toggle = QPushButton("真实模式")
+        self.btn_mode_toggle.setCursor(Qt.PointingHandCursor)
+        self.btn_mode_toggle.clicked.connect(self._on_toggle_work_mode)
+        lay.addWidget(self.btn_mode_toggle)
 
         lay.addStretch(1)
 
@@ -274,6 +281,25 @@ class MainWindow(QMainWindow):
                 "QPushButton { background-color: #292012; border: 1px solid #F59E0B88; color: #FBBF24; font-weight: 600; padding: 4px 10px; border-radius: 7px; }"
             )
 
+        # Update Reality vs Simulation mode switch pill
+        if self.state.is_simulation_mode:
+            ov_cnt = self.state.count_overrides()
+            self.btn_mode_toggle.setText(f"🧪 模拟模式 ({ov_cnt}项) · 点此返回真实" if ov_cnt > 0 else "🧪 模拟模式 · 点此返回真实")
+            self.btn_mode_toggle.setProperty("mode", "simulation")
+            self.btn_mode_toggle.setToolTip("当前为【模拟模式】：所有字段均已解锁可自由假设；切回真实模式或关闭前可选择是否保存模拟结果。")
+        else:
+            self.btn_mode_toggle.setText("📌 真实模式 · 点此切模拟")
+            self.btn_mode_toggle.setProperty("mode", "reality")
+            self.btn_mode_toggle.setToolTip("当前为【真实模式】：JSON 属性锁定防误改，所有标有“手动”的非 JSON / 内购项可填并永久保存；点击可切换至模拟沙盒。")
+        self.btn_mode_toggle.style().unpolish(self.btn_mode_toggle)
+        self.btn_mode_toggle.style().polish(self.btn_mode_toggle)
+
+        self.profile_combo.setEnabled(self.state.is_simulation_mode)
+        self.profile_combo.setToolTip(
+            "模拟方案快照（仅模拟模式生效）"
+            if self.state.is_simulation_mode
+            else "当前为真实模式；切换到【模拟模式】后可自由切换多套模拟方案"
+        )
         self.profile_combo.blockSignals(True)
         self.profile_combo.clear()
         for pname in self.state.list_profiles():
@@ -282,6 +308,52 @@ class MainWindow(QMainWindow):
         if idx >= 0:
             self.profile_combo.setCurrentIndex(idx)
         self.profile_combo.blockSignals(False)
+
+    def _ask_leave_simulation(self, closing: bool = False) -> str:
+        """Ask user whether to save or discard simulation overrides. Returns 'save' | 'discard' | 'cancel'."""
+        ov_cnt = self.state.count_overrides()
+        box = QMessageBox(self)
+        box.setWindowTitle("关闭软件 — 是否保留模拟数据？" if closing else "切换回真实模式 — 是否保存本次模拟？")
+        box.setIcon(QMessageBox.Question)
+        box.setText(
+            f"当前模拟方案“{self.state.active_profile}”包含 {ov_cnt} 项模拟改动。\n"
+            f"请选择如何处理这些模拟数据（你的真实 JSON 与永久手动数据不会受任何影响）："
+        )
+        btn_save = box.addButton("保存模拟方案" + ("并退出" if closing else "并返回真实"), QMessageBox.AcceptRole)
+        btn_discard = box.addButton("不保存，还原回真实数据", QMessageBox.DestructiveRole)
+        btn_cancel = box.addButton("取消（继续模拟）", QMessageBox.RejectRole)
+        box.setDefaultButton(btn_save)
+        box.exec()
+        clicked = box.clickedButton()
+        if clicked == btn_save:
+            return "save"
+        if clicked == btn_discard:
+            return "discard"
+        return "cancel"
+
+    def _on_toggle_work_mode(self) -> None:
+        if not self.state.is_simulation_mode:
+            self.state.enter_simulation_mode()
+            return
+        if self.state.has_unsaved_sim_changes:
+            choice = self._ask_leave_simulation(closing=False)
+            if choice == "cancel":
+                return
+            self.state.exit_simulation_mode(save_changes=(choice == "save"))
+        else:
+            self.state.exit_simulation_mode(save_changes=True)
+
+    def closeEvent(self, event: QCloseEvent) -> None:
+        if self.state.is_simulation_mode and self.state.has_unsaved_sim_changes:
+            choice = self._ask_leave_simulation(closing=True)
+            if choice == "cancel":
+                event.ignore()
+                return
+            self.state.exit_simulation_mode(save_changes=(choice == "save"))
+        else:
+            if self.state.auto_save_reality:
+                self.state.save()
+        event.accept()
 
     def _on_profile_combo_changed(self, name: str) -> None:
         if name:

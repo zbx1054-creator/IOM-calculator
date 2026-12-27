@@ -121,7 +121,7 @@ class FishingView(QWidget):
         # Right panel
         right_scroll = QScrollArea()
         right_scroll.setWidgetResizable(True)
-        right_scroll.setMinimumWidth(365)
+        right_scroll.setMinimumWidth(385)
         right_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
         rpanel = QWidget()
         rlay = QVBoxLayout(rpanel)
@@ -138,10 +138,10 @@ class FishingView(QWidget):
         self._add_bool(g1, "elixir_3x_tick", "Elixir 3x Fishing Tick", "lootbug_and_elixir_uptime_array")
         self._add_bool(g1, "angler_equipped", "Angler Drone Fueled", "is_drone_angler_equipped_and_fueled")
         self._add_bool(g1, "pike_active", "Pike Item Active", "item_uptime_array")
-        self._add_num(g1, "forbidden_sushi_bonus", "Forbidden Sushi Ticks", None, minimum=0, maximum=10, decimals=0, step=1)
+        self._add_num(g1, "forbidden_sushi_bonus", "Forbidden Sushi Ticks", None, minimum=0, maximum=10, decimals=0, step=1, cap=10)
         rlay.addWidget(g1)
 
-        g2 = SectionCard("关键外部加成与内购包", "自动读取 JSON 宠物/神像/雕像/工坊/遗物，可自由改动模拟。")
+        g2 = SectionCard("关键外部加成与内购包", "紫色【手动】项由账号永久保存；其余全部自动读取 JSON，满/未满自动标色。")
         self._add_bool(g2, "iap_fish_bundle", "Fish Bundle (+10% 3x Tick)", None)
         self._add_bool(g2, "iap_poly_vp", "[IAP] Poly Potency VP", None)
         self._add_bool(g2, "iap_leg_hauler", "Legendary Hauler Bundle", None)
@@ -152,20 +152,20 @@ class FishingView(QWidget):
         self._add_bool(g2, "abyss_t1_done", "Abyss Tribute 1 (-10% Ticks)", "fishing_legendary_tribute_levels_array")
         self._add_bool(g2, "challenge_shiny_10", "Challenge Shiny Multi +10%", "challenge_upgrades_array")
         self._add_bool(g2, "dr_cool_skin", "Mr Nibbles Dr Cool Skin", "pet_skin_set_a_array")
-        self._add_num(g2, "mr_nibbles_lvl", "Mr Nibbles Level", "pet_array", minimum=0, maximum=30, decimals=0, step=1)
-        self._add_num(g2, "mr_nibbles_quest", "Mr Nibbles Quest", "pet_quest_array", minimum=0, maximum=20, decimals=0, step=1)
-        self._add_num(g2, "cetus_lvl", "Cetus Star Level", "stars_star_level_array", minimum=0, maximum=60, decimals=0, step=1)
-        self._add_num(g2, "ss_fish_mult", "Super Star Fish Multi Lvl", "stars_super_star_upgrades_array", minimum=0, maximum=30, decimals=0, step=1)
-        self._add_num(g2, "ws_drone_power", "Workshop Fishing Drone Power", "workshop_array", minimum=0, maximum=60, decimals=0, step=1)
-        self._add_num(g2, "ws_sushi_ticks", "Workshop Sushi Ticks", "workshop_array", minimum=0, maximum=60, decimals=0, step=1)
-        self._add_num(g2, "relic_5x_tick", "Fishing Ticks 5x Relic", "relics_array", minimum=0, maximum=30, decimals=0, step=1)
+        self._add_num(g2, "mr_nibbles_lvl", "Mr Nibbles Level", "pet_array", minimum=0, maximum=30, decimals=0, step=1, cap=25)
+        self._add_num(g2, "mr_nibbles_quest", "Mr Nibbles Quest", "pet_quest_array", minimum=0, maximum=20, decimals=0, step=1, cap=11)
+        self._add_num(g2, "cetus_lvl", "Cetus Star Level", "stars_star_level_array", minimum=0, maximum=60, decimals=0, step=1, cap=32)
+        self._add_num(g2, "ss_fish_mult", "Super Star Fish Multi Lvl", "stars_super_star_upgrades_array", minimum=0, maximum=30, decimals=0, step=1, cap=15)
+        self._add_num(g2, "ws_drone_power", "Workshop Fishing Drone Power", "workshop_array", minimum=0, maximum=60, decimals=0, step=1, cap=52)
+        self._add_num(g2, "ws_sushi_ticks", "Workshop Sushi Ticks", "workshop_array", minimum=0, maximum=60, decimals=0, step=1, cap=42)
+        self._add_num(g2, "relic_5x_tick", "Fishing Ticks 5x Relic", "relics_array", minimum=0, maximum=30, decimals=0, step=1, cap=21)
         self._add_num(g2, "game_speed", "Game Speed Multi", "game_speed_multi", minimum=0.1, maximum=500, decimals=2, step=0.2)
         rlay.addWidget(g2)
 
         rlay.addStretch(1)
         right_scroll.setWidget(rpanel)
         splitter.addWidget(right_scroll)
-        splitter.setSizes([720, 390])
+        splitter.setSizes([700, 410])
         root.addWidget(splitter, 1)
 
     def _build_upgrades_tab(self) -> QWidget:
@@ -409,6 +409,15 @@ class FishingView(QWidget):
     def _on_bool_changed(self, key: str, val: bool) -> None:
         if self._updating:
             return
+        iap_map = {
+            "iap_fish_bundle": "fish_bundle",
+            "iap_poly_vp": "poly_potency_vp",
+            "iap_leg_hauler": "legendary_hauler_bundle",
+            "iap_halfway": "halfway_package",
+        }
+        if key in iap_map and not self.state.is_simulation_mode:
+            self.state.set_iap(iap_map[key], bool(val))
+            return
         _, base = build_effective_inputs(self.state, self.data)
         self.state.set_override(f"fish.{key}", bool(val), getattr(base, key))
 
@@ -478,12 +487,15 @@ class FishingView(QWidget):
         self.override_badge.setText(f"已模拟修改 {ov_count} 项")
         self.override_badge.setVisible(ov_count > 0)
 
+        sim = self.state.is_simulation_mode
         for k, ctrl in self.num_controls.items():
             _, is_ov = self.state.get_effective(f"fish.{k}", getattr(base, k))
             ctrl.set_values(float(getattr(eff, k)), float(getattr(base, k)), is_ov)
+            ctrl.set_mode_locked(sim)
         for k, ctrl in self.bool_controls.items():
             _, is_ov = self.state.get_effective(f"fish.{k}", getattr(base, k))
             ctrl.set_values(bool(getattr(eff, k)), is_ov)
+            ctrl.set_mode_locked(sim)
 
         idx = self.dock_combo.findData(eff.active_dock)
         if idx >= 0:
@@ -529,9 +541,17 @@ class FishingView(QWidget):
             self.upg_table.setItem(i, 1, n_i)
 
             self._upg_spins[i].setValue(row.current_level)
-            self._upg_spins[i].setEnabled(row.unlocked)
+            self._upg_spins[i].setEnabled(row.unlocked and sim)
 
-            m_i = QTableWidgetItem(str(row.max_level))
+            if row.is_maxed:
+                m_i = QTableWidgetItem(f"✓ 满 ({row.max_level})")
+                m_i.setForeground(QColor("#34D399"))
+            elif not row.unlocked:
+                m_i = QTableWidgetItem(f"锁 ({row.max_level})")
+                m_i.setForeground(QColor("#64748B"))
+            else:
+                m_i = QTableWidgetItem(f"差 {row.max_level - row.current_level} / {row.max_level}")
+                m_i.setForeground(QColor("#FBBF24"))
             m_i.setTextAlignment(Qt.AlignCenter)
             self.upg_table.setItem(i, 3, m_i)
 
@@ -578,12 +598,12 @@ class FishingView(QWidget):
             r = row.index
             self._fill_gem_row(r, "宝石强化", row, notation)
             self._enh_spins[r].setValue(row.current_level)
-            self._enh_spins[r].setEnabled(row.unlocked)
+            self._enh_spins[r].setEnabled(row.unlocked and sim)
         for j, row in enumerate(res.skill_rows):
             r = n_enh + j
             self._fill_gem_row(r, "技能树", row, notation)
             self._skill_spins[j].setValue(row.current_level)
-            self._skill_spins[j].setEnabled(row.unlocked)
+            self._skill_spins[j].setEnabled(row.unlocked and sim)
 
         # Tab 3 Zenith target calculator
         tf_idx = self.tf_combo.findData(eff.target_fish_id)
@@ -659,7 +679,15 @@ class FishingView(QWidget):
             ni.setForeground(QColor("#64748B"))
         self.enh_table.setItem(r, 2, ni)
 
-        mi = QTableWidgetItem(str(row.max_level))
+        if row.is_maxed:
+            mi = QTableWidgetItem(f"✓ 满 ({row.max_level})")
+            mi.setForeground(QColor("#34D399"))
+        elif not row.unlocked:
+            mi = QTableWidgetItem(f"锁 ({row.max_level})")
+            mi.setForeground(QColor("#64748B"))
+        else:
+            mi = QTableWidgetItem(f"差 {row.max_level - row.current_level} / {row.max_level}")
+            mi.setForeground(QColor("#FBBF24"))
         mi.setTextAlignment(Qt.AlignCenter)
         self.enh_table.setItem(r, 4, mi)
 

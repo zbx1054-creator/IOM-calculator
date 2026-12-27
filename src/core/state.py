@@ -48,17 +48,30 @@ def parse_game_json(raw_text: str) -> dict[str, Any]:
     }
 
 
+ACCOUNT_IAP_DEFAULTS: dict[str, Any] = {
+    "founder_tier": "F2P",
+    "poly_potency_vp": False,
+    "three_quarter_bundle": False,
+    "fish_bundle": False,
+    "legendary_hauler_bundle": False,
+    "halfway_package": False,
+}
+
+
 class AppState:
     """
-    Single source of truth for the entire calculator:
-      1. `json_base`: parsed game JSON (`version`, `stats`, `imported_at`)
-      2. `profiles`: named simulation profiles, each holding `overrides: dict[str, Any]`
-      3. `active_profile`: currently active profile name
-      4. `manual_data`: non-JSON persistent user data (checklists, module preferences, etc.)
-      5. `preferences`: notation (`standard` / `scientific`), i18n settings, module order/visibility
+    Three-layer source of truth for the entire calculator:
+      1. `json_base`: parsed game JSON (`version`, `stats`, `imported_at`) — real game data
+      2. `manual_data`: permanent non-JSON user data:
+         - `account_iap`: permanent IAP purchases shared across all modules
+         - `reality_values`: permanent manual fields edited in Reality Mode
+         - checklists, bomb rotations, module preferences
+      3. `profiles` (`overrides`): temporary/saved simulation overrides active only in Simulation Mode
     """
 
     DEFAULT_PROFILE = "默认模拟方案"
+    MODE_REALITY = "reality"
+    MODE_SIMULATION = "simulation"
 
     def __init__(self, storage_path: Path | None = None) -> None:
         self.storage_path: Path = storage_path or (get_user_data_dir() / "iom_state.json")
@@ -70,13 +83,18 @@ class AppState:
         self.manual_data: dict[str, Any] = {
             "world3_checklist": {},
             "best_floor_ui": {"selected_ore": "Tin", "selected_vein": "Stone Vein", "show_w4": False},
+            "account_iap": dict(ACCOUNT_IAP_DEFAULTS),
+            "reality_values": {},
         }
         self.preferences: dict[str, Any] = {
             "notation": "standard",
             "i18n": {},
             "modules_order": [],
             "modules_disabled": [],
+            "auto_save_reality": True,
         }
+        self._mode: str = self.MODE_REALITY
+        self._sim_session_dirty: bool = False
         self._listeners: list[Callable[[str], None]] = []
         self.load()
 
@@ -112,6 +130,13 @@ class AppState:
             self.active_profile = next(iter(self.profiles))
         if isinstance(data.get("manual_data"), dict):
             self.manual_data.update(data["manual_data"])
+        # Ensure nested defaults exist
+        iap = dict(ACCOUNT_IAP_DEFAULTS)
+        if isinstance(self.manual_data.get("account_iap"), dict):
+            iap.update(self.manual_data["account_iap"])
+        self.manual_data["account_iap"] = iap
+        if not isinstance(self.manual_data.get("reality_values"), dict):
+            self.manual_data["reality_values"] = {}
         if isinstance(data.get("preferences"), dict):
             self.preferences.update(data["preferences"])
 
@@ -167,49 +192,139 @@ class AppState:
             return arr[index]
         return default
 
+    # --- Reality vs Simulation Mode & Permanent IAP/Manual Layer ---
+    @property
+    def mode(self) -> str:
+        return self._mode
+
+    @property
+    def is_simulation_mode(self) -> bool:
+        return self._mode == self.MODE_SIMULATION
+
+    @property
+    def has_unsaved_sim_changes(self) -> bool:
+        return self.is_simulation_mode and (self._sim_session_dirty or len(self.current_overrides) > 0)
+
+    @property
+    def auto_save_reality(self) -> bool:
+        return bool(self.preferences.get("auto_save_reality", True))
+
+    def set_auto_save_reality(self, enabled: bool) -> None:
+        self.preferences["auto_save_reality"] = bool(enabled)
+        self.save()
+        self._emit("preference_changed")
+
+    def enter_simulation_mode(self) -> None:
+        if self._mode == self.MODE_SIMULATION:
+            return
+        self._mode = self.MODE_SIMULATION
+        self._sim_session_dirty = False
+        self._emit("mode_changed")
+
+    def exit_simulation_mode(self, save_changes: bool = False) -> None:
+        if not save_changes:
+            self.current_overrides.clear()
+        self._mode = self.MODE_REALITY
+        self._sim_session_dirty = False
+        self.save()
+        self._emit("mode_changed")
+
+    def get_iap(self, key: str, default: Any = None) -> Any:
+        iap = self.manual_data.setdefault("account_iap", dict(ACCOUNT_IAP_DEFAULTS))
+        if key in iap:
+            return iap[key]
+        return ACCOUNT_IAP_DEFAULTS.get(key, default)
+
+    def set_iap(self, key: str, value: Any) -> None:
+        iap = self.manual_data.setdefault("account_iap", dict(ACCOUNT_IAP_DEFAULTS))
+        iap[key] = value
+        if self.auto_save_reality:
+            self.save()
+        self._emit("iap_changed")
+
+    def get_reality(self, key: str, default: Any = None) -> Any:
+        rv = self.manual_data.setdefault("reality_values", {})
+        return rv.get(key, default)
+
+    def set_reality(self, key: str, value: Any, default_base: Any = None) -> None:
+        rv = self.manual_data.setdefault("reality_values", {})
+        if default_base is not None and _values_equal(value, default_base):
+            rv.pop(key, None)
+        else:
+            rv[key] = value
+        if self.auto_save_reality:
+            self.save()
+        self._emit("reality_changed")
+
+    def save_reality_now(self) -> None:
+        self.save()
+        self._emit("reality_changed")
+
     # --- Dual-layer Override System ---
     @property
     def current_overrides(self) -> dict[str, Any]:
         return self.profiles[self.active_profile].setdefault("overrides", {})
 
     def get_effective(self, key: str, base_value: Any) -> tuple[Any, bool]:
-        """Return (effective_value, is_overridden)."""
+        """Return (effective_value, is_overridden). In Reality mode, returns permanent reality value without sim overrides."""
+        rv = self.manual_data.get("reality_values", {})
+        reality_val = rv.get(key, base_value)
+        if not self.is_simulation_mode:
+            return reality_val, False
         ov = self.current_overrides
         if key in ov:
             return ov[key], True
-        return base_value, False
+        return reality_val, False
 
     def set_override(self, key: str, value: Any, base_value: Any = None) -> None:
+        if not self.is_simulation_mode:
+            self.set_reality(key, value, default_base=base_value)
+            return
+        rv = self.manual_data.get("reality_values", {})
+        eff_base = rv.get(key, base_value)
         ov = self.current_overrides
-        if base_value is not None and _values_equal(value, base_value):
+        if eff_base is not None and _values_equal(value, eff_base):
             ov.pop(key, None)
         else:
             ov[key] = value
-        self.save()
+        self._sim_session_dirty = True
         self._emit("override_changed")
 
     def clear_override(self, key: str) -> None:
+        if not self.is_simulation_mode:
+            rv = self.manual_data.setdefault("reality_values", {})
+            if key in rv:
+                del rv[key]
+                if self.auto_save_reality:
+                    self.save()
+                self._emit("reality_changed")
+            return
         if key in self.current_overrides:
             del self.current_overrides[key]
-            self.save()
+            self._sim_session_dirty = True
             self._emit("override_changed")
 
     def clear_overrides_by_prefix(self, prefix: str) -> int:
+        if not self.is_simulation_mode:
+            return 0
         ov = self.current_overrides
         keys = [k for k in ov if k.startswith(prefix)]
         for k in keys:
             del ov[k]
         if keys:
-            self.save()
+            self._sim_session_dirty = True
             self._emit("override_changed")
         return len(keys)
 
     def clear_all_overrides(self) -> None:
         self.current_overrides.clear()
+        self._sim_session_dirty = False
         self.save()
         self._emit("override_changed")
 
     def count_overrides(self, prefix: str | None = None) -> int:
+        if not self.is_simulation_mode:
+            return 0
         ov = self.current_overrides
         if prefix is None:
             return len(ov)

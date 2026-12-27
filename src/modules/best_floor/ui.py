@@ -408,12 +408,15 @@ class BestFloorView(QWidget):
         self.btn_reset_mod.setText(f"还原刷层模拟参数 ({ov_count})")
 
         # Sync simulation controls
+        sim = self.state.is_simulation_mode
         for fn, ctrl in self.num_controls.items():
             _, is_ov = self.state.get_effective(f"bf.{fn}", getattr(base, fn))
             ctrl.set_values(float(getattr(eff, fn)), float(getattr(base, fn)), is_ov)
+            ctrl.set_mode_locked(sim)
         for fn, ctrl in self.bool_controls.items():
             _, is_ov = self.state.get_effective(f"bf.{fn}", getattr(base, fn))
             ctrl.set_values(bool(getattr(eff, fn)), is_ov)
+            ctrl.set_mode_locked(sim)
 
         show_w4 = self.chk_ore_w4.isChecked()
         n = self.state.notation

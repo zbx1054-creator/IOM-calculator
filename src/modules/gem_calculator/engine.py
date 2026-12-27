@@ -200,6 +200,7 @@ def _card_mult(level: float) -> float:
 
 def extract_base_params(state: AppState, data: dict[str, Any] | None = None) -> GemCalcParams:
     p = GemCalcParams()
+    p.founder_tier = str(state.get_iap("founder_tier", "F2P"))
     if not state.has_json:
         return p
     p.is_json_loaded = True

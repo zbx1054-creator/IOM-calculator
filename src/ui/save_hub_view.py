@@ -7,6 +7,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtWidgets import (
     QCheckBox,
+    QComboBox,
     QFileDialog,
     QGridLayout,
     QHBoxLayout,
@@ -111,6 +112,65 @@ class SaveHubView(QWidget):
         import_card.body_layout.addWidget(self.status_lbl)
         self.lay.addWidget(import_card)
 
+        # Step 2: Global Permanent Account IAP & Reality Auto-Save Card
+        iap_card = SectionCard(
+            "第二步：账号永久内购包 & 真实数据永久保存开关（JSON 无法读取）",
+            "官方 JSON 不导出氪金内购与部分手动项；勾选一次即可在宝石/星辰/钓鱼等全模块永久共享，重导 JSON 或退出模拟均不会清空。",
+        )
+        save_row = QHBoxLayout()
+        save_row.setSpacing(12)
+        self.chk_auto_save_reality = QCheckBox("自动永久保存真实手动项与内购（推荐开启）")
+        self.chk_auto_save_reality.setChecked(self.state.auto_save_reality)
+        self.chk_auto_save_reality.stateChanged.connect(
+            lambda st: self.state.set_auto_save_reality(st == Qt.Checked.value)
+        )
+        save_row.addWidget(self.chk_auto_save_reality)
+        save_row.addStretch(1)
+        self.btn_save_reality = QPushButton("立即保存真实数据")
+        self.btn_save_reality.setProperty("variant", "primary")
+        self.btn_save_reality.clicked.connect(self._save_reality_now)
+        save_row.addWidget(self.btn_save_reality)
+        iap_card.body_layout.addLayout(save_row)
+
+        iap_grid = QGridLayout()
+        iap_grid.setSpacing(8)
+        f_row = QHBoxLayout()
+        f_lbl = QLabel("创始人等级 (Founder Tier)  [宝石计算器]")
+        f_lbl.setStyleSheet("color: #E2E8F0;")
+        self.founder_combo = QComboBox()
+        self.founder_combo.setFixedWidth(130)
+        for tname in ["F2P"] + [f"Tier {i}" for i in range(1, 14)]:
+            self.founder_combo.addItem(tname, tname)
+        self.founder_combo.currentIndexChanged.connect(self._on_founder_iap_changed)
+        f_row.addWidget(f_lbl)
+        f_row.addWidget(self.founder_combo)
+        f_row.addStretch(1)
+        iap_grid.addLayout(f_row, 0, 0, 1, 2)
+
+        self.iap_checks: dict[str, QCheckBox] = {}
+        iap_specs = [
+            ("poly_potency_vp", "[内购] 多彩效力礼盒 (Poly Potency VP)  ·  星辰 / 钓鱼"),
+            ("three_quarter_bundle", "[内购] 四分之三礼包 (Three Quarter Bundle)  ·  星辰"),
+            ("fish_bundle", "[内购] 钓鱼礼包 (+10% 三倍跳动, Fish Bundle)  ·  钓鱼"),
+            ("legendary_hauler_bundle", "[内购] 传说拖网礼包 (Legendary Hauler)  ·  钓鱼"),
+            ("halfway_package", "[内购] 半程礼包 (+10% 钓竿战力, Halfway Package)  ·  钓鱼"),
+        ]
+        for idx, (ikey, label) in enumerate(iap_specs):
+            chk = QCheckBox(label)
+            chk.stateChanged.connect(lambda st, k=ikey: self._on_iap_chk_changed(k, st == Qt.Checked.value))
+            self.iap_checks[ikey] = chk
+            iap_grid.addWidget(chk, 1 + idx // 2, idx % 2)
+        iap_card.body_layout.addLayout(iap_grid)
+
+        manual_tip = QLabel(
+            "💡 提示：各计算器模块中凡带有紫色【手动】标签的参数（如星辰 41 项手动清单、青蛙宝石倍率、钓鱼禁忌寿司/每小时宝石、契约本轮已完成数等），"
+            "均属于 JSON 读不出来的项目；在顶栏【真实模式】下填好后会自动永久保存，不会因重导 JSON 丢失。"
+        )
+        manual_tip.setProperty("role", "muted")
+        manual_tip.setWordWrap(True)
+        iap_card.body_layout.addWidget(manual_tip)
+        self.lay.addWidget(iap_card)
+
         # Bottom split: Profiles + Active Overrides inspector
         bottom_row = QHBoxLayout()
         bottom_row.setSpacing(14)
@@ -194,6 +254,23 @@ class SaveHubView(QWidget):
             self.status_lbl.setText("尚未导入游戏 JSON。现在也可直接进入各模块手动调整模拟，或导入 JSON 自动填充所有参数。")
             self.status_lbl.setStyleSheet("color: #94A3B8;")
 
+        # Sync permanent IAP card controls
+        self.chk_auto_save_reality.blockSignals(True)
+        self.chk_auto_save_reality.setChecked(self.state.auto_save_reality)
+        self.chk_auto_save_reality.blockSignals(False)
+
+        self.founder_combo.blockSignals(True)
+        ft = str(self.state.get_iap("founder_tier", "F2P"))
+        fi = self.founder_combo.findData(ft)
+        if fi >= 0:
+            self.founder_combo.setCurrentIndex(fi)
+        self.founder_combo.blockSignals(False)
+
+        for ikey, chk in self.iap_checks.items():
+            chk.blockSignals(True)
+            chk.setChecked(bool(self.state.get_iap(ikey, False)))
+            chk.blockSignals(False)
+
         # Rebuild profile list
         self.profile_list.blockSignals(True)
         self.profile_list.clear()
@@ -276,6 +353,18 @@ class SaveHubView(QWidget):
         pname = current.data(Qt.UserRole)
         if pname:
             self.state.switch_profile(pname)
+
+    def _on_founder_iap_changed(self) -> None:
+        val = self.founder_combo.currentData()
+        if val:
+            self.state.set_iap("founder_tier", str(val))
+
+    def _on_iap_chk_changed(self, key: str, checked: bool) -> None:
+        self.state.set_iap(key, bool(checked))
+
+    def _save_reality_now(self) -> None:
+        self.state.save_reality_now()
+        QMessageBox.information(self, "已永久保存", "当前所有真实手动数据、永久内购设置及清单进度已写入本地存档文件。")
 
     def _reset_all_overrides(self) -> None:
         if not self.state.current_overrides:

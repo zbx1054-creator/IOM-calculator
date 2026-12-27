@@ -503,6 +503,9 @@ class GemCalculatorView(QWidget):
     def _on_override(self, field_name: str, val) -> None:
         if self._updating:
             return
+        if field_name == "founder_tier" and not self.state.is_simulation_mode:
+            self.state.set_iap("founder_tier", str(val))
+            return
         base = extract_base_params(self.state, self.data)
         bval = getattr(base, field_name)
         if isinstance(bval, int) and not isinstance(bval, bool):
@@ -526,12 +529,15 @@ class GemCalculatorView(QWidget):
         self.btn_reset_mod.setText(f"还原宝石模拟参数 ({ov_count})")
 
         # Sync right panel controls
+        sim = self.state.is_simulation_mode
         for fn, ctrl in self.num_controls.items():
             _, is_ov = self.state.get_effective(f"gem.{fn}", getattr(base, fn))
             ctrl.set_values(float(getattr(eff, fn)), float(getattr(base, fn)), is_ov)
+            ctrl.set_mode_locked(sim)
         for fn, ctrl in self.bool_controls.items():
             _, is_ov = self.state.get_effective(f"gem.{fn}", getattr(base, fn))
             ctrl.set_values(bool(getattr(eff, fn)), is_ov)
+            ctrl.set_mode_locked(sim)
 
         # Sync Founder & Divine inputs
         ci = self.cb_cur_founder.findData(eff.founder_tier)
