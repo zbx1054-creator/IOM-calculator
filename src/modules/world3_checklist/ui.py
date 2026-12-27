@@ -24,6 +24,7 @@ from src.core.state import AppState
 from src.modules.world3_checklist.engine import (
     compute_progress,
     evaluate_json_hint,
+    has_json_check,
     load_world3_data,
     sync_json_milestones,
 )
@@ -91,6 +92,8 @@ class World3ChecklistView(QWidget):
         self.filter_combo.addItem("显示全部", "all")
         self.filter_combo.addItem("仅看未完成", "todo")
         self.filter_combo.addItem("仅看已完成", "done")
+        self.filter_combo.addItem("仅看 JSON 自动项", "json_auto")
+        self.filter_combo.addItem("仅看需手动项", "manual_only")
         self.filter_combo.currentIndexChanged.connect(self._apply_filters)
         f_row.addWidget(self.filter_combo)
 
@@ -109,8 +112,15 @@ class World3ChecklistView(QWidget):
             self.section_tab_indices[sec["id"]] = idx
         root.addWidget(self.tabs, 1)
 
-        self.state.subscribe(lambda _e: self.refresh())
+        self.state.subscribe(self._on_state_event)
         self.i18n.subscribe(self._refresh_texts)
+        if self.state.has_json:
+            sync_json_milestones(self.data, self.state)
+        self.refresh()
+
+    def _on_state_event(self, event: str) -> None:
+        if event == "json_imported" and self.state.has_json:
+            sync_json_milestones(self.data, self.state)
         self.refresh()
 
     def _build_section_page(self, sec: dict) -> QWidget:
@@ -170,7 +180,11 @@ class World3ChecklistView(QWidget):
             QMessageBox.information(self, "尚未导入 JSON", "请先到左侧“存档与属性中心”导入游戏 JSON。")
             return
         newly = sync_json_milestones(self.data, self.state)
-        QMessageBox.information(self, "同步完成", f"根据你的 JSON 属性（方尖碑等级 / 黑洞等级），已自动勾选 {newly} 项已达标里程碑。")
+        QMessageBox.information(
+            self,
+            "同步完成",
+            f"已扫描全部 80 项 JSON 自动检测规则（传说鱼/献祭/雕像/钓鱼强化/技能树/神圣挑战/黑洞/方尖碑/蝴蝶），本次新自动勾选 {newly} 项已达标里程碑！",
+        )
 
     def _clear_all(self) -> None:
         if QMessageBox.question(self, "确认清空", "确定清空世界 3 进度清单中的所有勾选记录吗？") == QMessageBox.Yes:
@@ -201,6 +215,10 @@ class World3ChecklistView(QWidget):
                 visible = False
             elif mode == "done" and not is_done:
                 visible = False
+            elif mode == "json_auto" and not has_json_check(item):
+                visible = False
+            elif mode == "manual_only" and has_json_check(item):
+                visible = False
             if hide_opt and item.get("optional"):
                 visible = False
             if q and (q not in item["zh"].lower()) and (q not in item["en"].lower()):
@@ -230,21 +248,30 @@ class World3ChecklistView(QWidget):
 
             hint_lbl = frame.findChild(QLabel, "json_hint")
             if hint_lbl:
-                hint = evaluate_json_hint(item, self.state)
-                if hint is True:
-                    hint_lbl.setText("JSON 已达标 ✓")
-                    hint_lbl.setProperty("role", "badge_pos")
-                    hint_lbl.style().unpolish(hint_lbl)
-                    hint_lbl.style().polish(hint_lbl)
-                    hint_lbl.setVisible(True)
-                elif hint is False:
-                    hint_lbl.setText("JSON 未达标")
-                    hint_lbl.setProperty("role", "badge_override")
+                if has_json_check(item):
+                    hint = evaluate_json_hint(item, self.state)
+                    if hint is True:
+                        hint_lbl.setText("✓ JSON 已达标")
+                        hint_lbl.setProperty("role", "badge_max")
+                        hint_lbl.setToolTip("当前导入的 JSON 已确认达到此里程碑要求")
+                    elif hint is False:
+                        hint_lbl.setText("JSON 未达标")
+                        hint_lbl.setProperty("role", "badge_unmax")
+                        hint_lbl.setToolTip("当前导入的 JSON 尚未达到此里程碑要求")
+                    else:
+                        hint_lbl.setText("JSON 自动")
+                        hint_lbl.setProperty("role", "badge_pos")
+                        hint_lbl.setToolTip("导入游戏 JSON 后将自动检测此项进度并勾选")
                     hint_lbl.style().unpolish(hint_lbl)
                     hint_lbl.style().polish(hint_lbl)
                     hint_lbl.setVisible(True)
                 else:
-                    hint_lbl.setVisible(False)
+                    hint_lbl.setText("手动")
+                    hint_lbl.setProperty("role", "badge_manual")
+                    hint_lbl.setToolTip("官方 JSON 不导出此项，勾选后将永久保存在本地")
+                    hint_lbl.style().unpolish(hint_lbl)
+                    hint_lbl.style().polish(hint_lbl)
+                    hint_lbl.setVisible(True)
 
         self._refresh_texts()
         self._apply_filters()

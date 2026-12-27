@@ -9,86 +9,753 @@
       "note_zh": "许多目标可能会乱序完成，这完全正常；本清单是社区经验路线，而非死板顺序。",
       "note_en": "Many things will happen out of order, this is normal. This isn't a scientific list, just a cumulation of ideas.",
       "items": [
-        {"id": "w3_m01", "zh": "捕获虹鳟鱼 (1号船坞传说鱼)", "en": "Get Rainbow Trout (D1 Legendary)"},
-        {"id": "w3_m02", "zh": "捕获沙丘鳗虫 (2号船坞传说鱼)", "en": "Get Dunes Eelworm (D2 Legendary)"},
-        {"id": "w3_m03", "zh": "完成 1号船坞献祭 1 (D1 Tribute 1)", "en": "D1 Tribute 1"},
-        {"id": "w3_m04", "zh": "镀金 虹鳟鱼卡牌", "en": "Gild Rainbow Trout card"},
-        {"id": "w3_m05", "zh": "完成 2号船坞献祭 1 (D2 Tribute 1)", "en": "D2 Tribute 1"},
-        {"id": "w3_m06", "zh": "镀金 沙丘鳗虫卡牌", "en": "Gild Eelworm card"},
-        {"id": "w3_m07", "zh": "完成 1号船坞献祭 2 (D1 Tribute 2)", "en": "D1 Tribute 2"},
-        {"id": "w3_m08", "zh": "全部雕像镀金", "en": "Gild all statues"},
-        {"id": "w3_m09", "zh": "白金化 2~4 座雕像", "en": "Plat 2-4 statues"},
-        {"id": "w3_m10", "zh": "完成 2号船坞献祭 2 (D2 Tribute 2)", "en": "D2 Tribute 2"},
-        {"id": "w3_m11", "zh": "神圣挑战 1：留在第 1 层，花 50k~60k 宝石跳过契约", "en": "Divine Challenge 1 - Stay on floor 1, spend 50-60k gems skipping contracts"},
-        {"id": "w3_m12", "zh": "捕获巨齿鲨 (4号船坞传说鱼)", "en": "Get Megalodon (D4 Legendary)"},
-        {"id": "w3_m13", "zh": "镀金 巨齿鲨卡牌", "en": "Gild Megalodon card"},
-        {"id": "w3_m14", "zh": "刷钓鱼升级直到解锁 T2 船坞", "en": "Farm fishing upgrades until tier 2 docks"},
-        {"id": "w3_m15", "zh": "黑洞等级 1", "en": "Blackhole 1", "json_check": {"key": "black_hole_level", "gte": 1}},
-        {"id": "w3_m16", "zh": "黑洞等级 2", "en": "Blackhole 2", "json_check": {"key": "black_hole_level", "gte": 2}},
-        {"id": "w3_m17", "zh": "[可选] 捕获冰川窃壳兽 (3号船坞传说鱼)", "en": "[Optional] Get Glacial Shellstealer (D3 Legendary)", "optional": true},
-        {"id": "w3_m18", "zh": "[可选] 捕获放射性蛞蝓 (5号船坞传说鱼)", "en": "[Optional] Get Radioactive Slug (D5 Legendary)", "optional": true},
-        {"id": "w3_m19", "zh": "投入 1.4M~2M 宝石升级钓鱼强化", "en": "Invest 1.4m-2m gems in fishing enhancements"},
-        {"id": "w3_m20", "zh": "完成 8号船坞钓鱼升级", "en": "Finish dock 8 fishing upgrades"},
-        {"id": "w3_m21", "zh": "捕获克苏鲁 (6号船坞传说鱼)，建议 6/87k 以上，可提鱼竿/无人机倍率冲 7/87k", "en": "Get Cthulhu (D6 Legendary). Should be 6/87k or better, can get more rod mult/drone mult for 7/87k"},
-        {"id": "w3_m22", "zh": "煤炭发电机达到 24 级", "en": "Generator level 24"},
-        {"id": "w3_m23", "zh": "【等待克苏鲁 / D6T2 之前并行事项】", "en": "While waiting for Cthulhu / Before D6T2", "is_group": true},
-        {"id": "w3_m24", "zh": "持续慢刷 T2 钓鱼公告直到解锁最底层升级", "en": "Slowly keep doing t2 notices to get to the bottom of the upgrades", "indent": 1},
-        {"id": "w3_m25", "zh": "购买煤炭升级里的虚空倍率，目标 8+ 级", "en": "Buy void mult from coal upgrades, aim for 8+ levels", "indent": 1},
-        {"id": "w3_m26", "zh": "完成 5号船坞献祭 1（若已捕获蛞蝓）", "en": "D5 Tribute 1 (If you have Slug)", "indent": 1},
-        {"id": "w3_m27", "zh": "白金化 5 座雕像", "en": "5 plat statues", "indent": 1},
-        {"id": "w3_m28", "zh": "点满 3/3 虚空召唤技能 (Call of the Void)", "en": "Buy 3/3 Call of the Void skill", "indent": 1},
-        {"id": "w3_m29", "zh": "多彩化 虚空传送门卡牌 (Poly card for void portal)", "en": "Poly card for void portal", "indent": 1},
-        {"id": "w3_m30", "zh": "超级星辰升级：黄金矿石点满 15/15", "en": "Superstar upgrades 15/15 gold ores", "indent": 1},
-        {"id": "w3_m31", "zh": "提前囤积 6号船坞献祭所需的鱼、星辰、矿脉和宝石", "en": "Prefarm fish, stars, veins and gems for d6's tribute", "indent": 1},
-        {"id": "w3_m32", "zh": "完成 6号船坞献祭 1 (D6 Tribute 1)", "en": "D6 Tribute 1"},
-        {"id": "w3_m33", "zh": "完成 6号船坞献祭 2 —— 解锁第 4 个无人机槽位", "en": "D6 Tribute 2 - Unlocks 4th drone slot"},
-        {"id": "w3_m34", "zh": "【开始多彩化传说鱼卡牌】", "en": "Start to poly legendary fish.", "is_group": true},
-        {"id": "w3_m35", "zh": "D1 - 虹鳟鱼 (Rainbow Trout)", "en": "D1 - Rainbow trout", "indent": 1},
-        {"id": "w3_m36", "zh": "D2 - 沙丘鳗虫 (Dune's Eelworm)", "en": "D2 - Dune's eelworm", "indent": 1},
-        {"id": "w3_m37", "zh": "D4 - 巨齿鲨 (Megalodon)", "en": "D4 - Megalodon", "indent": 1},
-        {"id": "w3_m38", "zh": "白金化 7 座雕像", "en": "7 plat statues"},
-        {"id": "w3_m39", "zh": "突破方尖碑 64 级 —— 需要较多遗物 (~120k+) 与白金工艺雕像", "en": "OB 64 - Needs a decent number of relics (~120k+) and plat craftsmanship", "json_check": {"key": "obelisk_level", "gte": 64}},
-        {"id": "w3_m40", "zh": "煤炭发电机达到 28 级", "en": "Generator level 28"},
-        {"id": "w3_m41", "zh": "继续投资钓鱼强化（优先 T2 跳动缩减、双倍跳动概率）", "en": "Invest more in fishing enhances (Prioritise T2 tick reduction, 2x ticks chance)"},
-        {"id": "w3_m42", "zh": "推进 T2 船坞获取更多钓鱼升级（鱼竿 59~60 级），理想状态 D7/D8 均达 9/87k 同刷", "en": "Push T2 docks for more fishing upgrades (Rod 59-60). Ideally, you can get both D7 and D8 to 9/87k to farm both at once."},
-        {"id": "w3_m43", "zh": "捕获微光象拔蚌 (7号船坞传说鱼)", "en": "Get Glimmering Geoduck (D7 Legendary)"},
-        {"id": "w3_m44", "zh": "捕获熔岩利维坦 (8号船坞传说鱼)", "en": "Get Laviathan (D8 Legendary)"},
-        {"id": "w3_m45", "zh": "购买 1/3 蛙群狂热技能 (Frog Frenzy)", "en": "Buy 1/3 Frog Frenzy skill"},
-        {"id": "w3_m46", "zh": "购买方尖碑粉碎者技能 (Obelisk Mincer)", "en": "Buy Obelisk Mincer Skill"},
-        {"id": "w3_m47", "zh": "购买 1/3 就埋在这儿技能 (Buried it Here)", "en": "Buy 1/3 Buried it Here skill"},
-        {"id": "w3_m48", "zh": "完成 4号船坞献祭 1 (D4 Tribute 1)", "en": "D4 Tribute 1"},
-        {"id": "w3_m49", "zh": "煤炭发电机达到 30 级 —— 塔罗斯 560 级后解锁炼狱无人机", "en": "Generator level 30 - Unlocks infernal drones after Talos 560"},
-        {"id": "w3_m50", "zh": "刷满剩余煤炭升级，满级后继续冲发电机 31 级", "en": "Can now work on remaining coal upgrades, then work on Gen 31 once they're maxed", "indent": 1},
-        {"id": "w3_m51", "zh": "【着力提升金属锭产出】", "en": "Work on increasing bar income", "is_group": true},
-        {"id": "w3_m52", "zh": "点满 3/3 就埋在这儿技能 (Buried it Here)", "en": "3/3 Buried it Here skill", "indent": 1},
-        {"id": "w3_m53", "zh": "T2 公告 —— 千层面升级 (约 7~12 级)", "en": "T2 notice - lasagna upgrade (7-12ish)", "indent": 1},
-        {"id": "w3_m54", "zh": "黑洞等级 3~5", "en": "Blackhole 3-5", "indent": 1, "json_check": {"key": "black_hole_level", "gte": 5}},
-        {"id": "w3_m55", "zh": "若已攒够 D7T2 所需的 1.3M 宝石，优先镀金熔岩利维坦", "en": "Gild Laviathan if you have the 1.3m gems for D7T2 already", "indent": 1},
-        {"id": "w3_m56", "zh": "完成 D5T2（若不靠它也能凑够 125oc 赎金矿则可放在 D7T2 后）", "en": "D5T2 - Do this after D7T2 if you can get 125oc Ransomite without it", "indent": 1},
-        {"id": "w3_m57", "zh": "白金化 9 座雕像（若有白金点火雕像可更早完成）", "en": "9 Plat statues (can be done earlier if you have plat Ignition)"},
-        {"id": "w3_m58", "zh": "完成 D7 献祭 1 —— 星辰产出（T2 必需）", "en": "D7 Tribute 1 - Star income, needed for T2"},
-        {"id": "w3_m59", "zh": "完成 D7 献祭 2 —— 黄金宝石炸弹", "en": "D7 Tribute 2 - Golden gem bomb"},
-        {"id": "w3_m60", "zh": "完成 D3 献祭 1 —— 闪耀矿脉、图腾宠物上限", "en": "D3 Tribute 1 - Gleaming Veins, Totem pet cap"},
-        {"id": "w3_m61", "zh": "镀金 冰川窃壳兽卡牌", "en": "Gild Shellstealer"},
-        {"id": "w3_m62", "zh": "完成 D8 献祭 1 —— 解锁炼狱矿石与金属锭", "en": "D8 Tribute 1 - Unlocks infernal ores/bars"},
-        {"id": "w3_m63", "zh": "完成 D8 献祭 2 —— 解锁炼狱鱼类", "en": "D8 Tribute 2 - Unlocks infernal fish"},
-        {"id": "w3_m64", "zh": "完成 D4 献祭 2 —— 星辰产出", "en": "D4 Tribute 2 - Star income"},
-        {"id": "w3_m65", "zh": "[可选] 镀金 蛞蝓卡牌 —— 提升炸弹伤害/经验获取", "en": "[Optional] Gild Slug - More bomb damage/XP gain", "optional": true},
-        {"id": "w3_m66", "zh": "[可选] 捕获风暴巨蛇 (D9 传说鱼) 并完成献祭 1，以便在黑洞 12 前解锁蝴蝶宠物", "en": "[Optional] Get Storm Serpent (D9 Legendary) and its Tribute 1 to unlock Butterfly before BH12", "optional": true},
-        {"id": "w3_m67", "zh": "【推进黑洞 6~12 期间并行事项】", "en": "While doing Black Hole 6-12", "is_group": true, "json_check": {"key": "black_hole_level", "gte": 12}},
-        {"id": "w3_m68", "zh": "刷炼狱鱼（全部 T1 船坞鱼类）", "en": "Farm infernal fish (All t1 dock fish)", "indent": 1},
-        {"id": "w3_m69", "zh": "刷炼狱矿石与金属锭", "en": "Farm infernal ores/bars", "indent": 1},
-        {"id": "w3_m70", "zh": "刷炼狱传说鱼 (D1, D2, D3, D4)", "en": "Farm infernal legendary fish (d1,d2,d3,d4)", "indent": 1},
-        {"id": "w3_m71", "zh": "投入 4M+ 宝石到钓鱼强化", "en": "4m+ into fishing enhances", "indent": 1},
-        {"id": "w3_m72", "zh": "点满 3/3 为什么会有星星技能 (Why Are There Stars)", "en": "3/3 Why Are There Stars skill", "indent": 1},
-        {"id": "w3_m73", "zh": "点满 3/3 蛙群狂热技能 (Frog Frenzy)", "en": "3/3 Frog Frenzy skill", "indent": 1},
-        {"id": "w3_m74", "zh": "攒够 1.3M 宝石用于解锁蝴蝶宠物", "en": "1.3m gems for Butterfly", "indent": 1},
-        {"id": "w3_m75", "zh": "解锁蝴蝶宠物（通过 D9T1 或黑洞 12）", "en": "Unlock Butterfly pet (with either D9T1 or BH12)"},
-        {"id": "w3_m76", "zh": "使用蛙卵 (Frogspawn) 给蝴蝶升级（确保 3/3 蛙群狂热 + 多彩战利品蛙卡牌）", "en": "Use frogspawn to level Butterfly (make sure you have 3/3 frog frenzy, poly lootfrog card)"},
-        {"id": "w3_m77", "zh": "购买蝴蝶皮肤 —— 解锁炼狱宠物", "en": "Buy Butterfly skin - Unlocks infernal pets"},
-        {"id": "w3_m78", "zh": "黑洞等级 13 —— 解锁黄金原始肉", "en": "Black Hole 13 - Golden primal meat", "json_check": {"key": "black_hole_level", "gte": 13}},
-        {"id": "w3_m79", "zh": "突破方尖碑 66 级", "en": "OB 66", "json_check": {"key": "obelisk_level", "gte": 66}},
-        {"id": "w3_m80", "zh": "考古学：完成恐龙任务 9~10 且遗物全满后飞升考古，使用代币解锁新神像", "en": "Archeology - After dino quest 9-10 and all relics maxed, ascend archeology. Use tokens to unlock new idols when available."}
+        {
+          "id": "w3_m01",
+          "zh": "捕获虹鳟鱼 (1号船坞传说鱼)",
+          "en": "Get Rainbow Trout (D1 Legendary)",
+          "json_check": {
+            "key": "fishing_legendary_tribute_levels_array",
+            "index": 0,
+            "gte": 1
+          }
+        },
+        {
+          "id": "w3_m02",
+          "zh": "捕获沙丘鳗虫 (2号船坞传说鱼)",
+          "en": "Get Dunes Eelworm (D2 Legendary)",
+          "json_check": {
+            "key": "fishing_legendary_tribute_levels_array",
+            "index": 1,
+            "gte": 1
+          }
+        },
+        {
+          "id": "w3_m03",
+          "zh": "完成 1号船坞献祭 1 (D1 Tribute 1)",
+          "en": "D1 Tribute 1",
+          "json_check": {
+            "key": "fishing_legendary_tribute_levels_array",
+            "index": 0,
+            "gte": 2
+          }
+        },
+        {
+          "id": "w3_m04",
+          "zh": "镀金 虹鳟鱼卡牌",
+          "en": "Gild Rainbow Trout card",
+          "json_check": {
+            "key": "fishing_legendary_card_levels_array",
+            "index": 0,
+            "gte": 2
+          }
+        },
+        {
+          "id": "w3_m05",
+          "zh": "完成 2号船坞献祭 1 (D2 Tribute 1)",
+          "en": "D2 Tribute 1",
+          "json_check": {
+            "key": "fishing_legendary_tribute_levels_array",
+            "index": 1,
+            "gte": 2
+          }
+        },
+        {
+          "id": "w3_m06",
+          "zh": "镀金 沙丘鳗虫卡牌",
+          "en": "Gild Eelworm card",
+          "json_check": {
+            "key": "fishing_legendary_card_levels_array",
+            "index": 1,
+            "gte": 2
+          }
+        },
+        {
+          "id": "w3_m07",
+          "zh": "完成 1号船坞献祭 2 (D1 Tribute 2)",
+          "en": "D1 Tribute 2",
+          "json_check": {
+            "key": "fishing_legendary_tribute_levels_array",
+            "index": 0,
+            "gte": 3
+          }
+        },
+        {
+          "id": "w3_m08",
+          "zh": "全部雕像镀金",
+          "en": "Gild all statues",
+          "json_check": {
+            "type": "statue_count",
+            "set": 2,
+            "min_tier": 2,
+            "count": 9
+          }
+        },
+        {
+          "id": "w3_m09",
+          "zh": "白金化 2~4 座雕像",
+          "en": "Plat 2-4 statues",
+          "json_check": {
+            "type": "statue_count",
+            "set": 2,
+            "min_tier": 3,
+            "count": 2
+          }
+        },
+        {
+          "id": "w3_m10",
+          "zh": "完成 2号船坞献祭 2 (D2 Tribute 2)",
+          "en": "D2 Tribute 2",
+          "json_check": {
+            "key": "fishing_legendary_tribute_levels_array",
+            "index": 1,
+            "gte": 3
+          }
+        },
+        {
+          "id": "w3_m11",
+          "zh": "神圣挑战 1：留在第 1 层，花 50k~60k 宝石跳过契约",
+          "en": "Divine Challenge 1 - Stay on floor 1, spend 50-60k gems skipping contracts",
+          "json_check": {
+            "key": "challenge_upgrades_array",
+            "index": 27,
+            "gte": 1
+          }
+        },
+        {
+          "id": "w3_m12",
+          "zh": "捕获巨齿鲨 (4号船坞传说鱼)",
+          "en": "Get Megalodon (D4 Legendary)",
+          "json_check": {
+            "key": "fishing_legendary_tribute_levels_array",
+            "index": 3,
+            "gte": 1
+          }
+        },
+        {
+          "id": "w3_m13",
+          "zh": "镀金 巨齿鲨卡牌",
+          "en": "Gild Megalodon card",
+          "json_check": {
+            "key": "fishing_legendary_card_levels_array",
+            "index": 3,
+            "gte": 2
+          }
+        },
+        {
+          "id": "w3_m14",
+          "zh": "刷钓鱼升级直到解锁 T2 船坞",
+          "en": "Farm fishing upgrades until tier 2 docks",
+          "json_check": {
+            "key": "fishing_upgrades_array",
+            "index": 12,
+            "gte": 1
+          }
+        },
+        {
+          "id": "w3_m15",
+          "zh": "黑洞等级 1",
+          "en": "Blackhole 1",
+          "json_check": {
+            "key": "black_hole_level",
+            "gte": 1
+          }
+        },
+        {
+          "id": "w3_m16",
+          "zh": "黑洞等级 2",
+          "en": "Blackhole 2",
+          "json_check": {
+            "key": "black_hole_level",
+            "gte": 2
+          }
+        },
+        {
+          "id": "w3_m17",
+          "zh": "[可选] 捕获冰川窃壳兽 (3号船坞传说鱼)",
+          "en": "[Optional] Get Glacial Shellstealer (D3 Legendary)",
+          "optional": true,
+          "json_check": {
+            "key": "fishing_legendary_tribute_levels_array",
+            "index": 2,
+            "gte": 1
+          }
+        },
+        {
+          "id": "w3_m18",
+          "zh": "[可选] 捕获放射性蛞蝓 (5号船坞传说鱼)",
+          "en": "[Optional] Get Radioactive Slug (D5 Legendary)",
+          "optional": true,
+          "json_check": {
+            "key": "fishing_legendary_tribute_levels_array",
+            "index": 4,
+            "gte": 1
+          }
+        },
+        {
+          "id": "w3_m19",
+          "zh": "投入 1.4M~2M 宝石升级钓鱼强化",
+          "en": "Invest 1.4m-2m gems in fishing enhancements",
+          "json_check": {
+            "type": "fishing_enh_gems",
+            "gte": 1400000
+          }
+        },
+        {
+          "id": "w3_m20",
+          "zh": "完成 8号船坞钓鱼升级",
+          "en": "Finish dock 8 fishing upgrades",
+          "json_check": {
+            "key": "fishing_upgrades_array",
+            "index": 14,
+            "gte": 20
+          }
+        },
+        {
+          "id": "w3_m21",
+          "zh": "捕获克苏鲁 (6号船坞传说鱼)，建议 6/87k 以上，可提鱼竿/无人机倍率冲 7/87k",
+          "en": "Get Cthulhu (D6 Legendary). Should be 6/87k or better, can get more rod mult/drone mult for 7/87k",
+          "json_check": {
+            "key": "fishing_legendary_tribute_levels_array",
+            "index": 5,
+            "gte": 1
+          }
+        },
+        {
+          "id": "w3_m22",
+          "zh": "煤炭发电机达到 24 级",
+          "en": "Generator level 24"
+        },
+        {
+          "id": "w3_m23",
+          "zh": "【等待克苏鲁 / D6T2 之前并行事项】",
+          "en": "While waiting for Cthulhu / Before D6T2",
+          "is_group": true
+        },
+        {
+          "id": "w3_m24",
+          "zh": "持续慢刷 T2 钓鱼公告直到解锁最底层升级",
+          "en": "Slowly keep doing t2 notices to get to the bottom of the upgrades",
+          "indent": 1
+        },
+        {
+          "id": "w3_m25",
+          "zh": "购买煤炭升级里的虚空倍率，目标 8+ 级",
+          "en": "Buy void mult from coal upgrades, aim for 8+ levels",
+          "indent": 1
+        },
+        {
+          "id": "w3_m26",
+          "zh": "完成 5号船坞献祭 1（若已捕获蛞蝓）",
+          "en": "D5 Tribute 1 (If you have Slug)",
+          "indent": 1,
+          "json_check": {
+            "key": "fishing_legendary_tribute_levels_array",
+            "index": 4,
+            "gte": 2
+          }
+        },
+        {
+          "id": "w3_m27",
+          "zh": "白金化 5 座雕像",
+          "en": "5 plat statues",
+          "indent": 1,
+          "json_check": {
+            "type": "statue_count",
+            "set": 2,
+            "min_tier": 3,
+            "count": 5
+          }
+        },
+        {
+          "id": "w3_m28",
+          "zh": "点满 3/3 虚空召唤技能 (Call of the Void)",
+          "en": "Buy 3/3 Call of the Void skill",
+          "indent": 1,
+          "json_check": {
+            "key": "skill_tree_nodes_array",
+            "index": 57,
+            "gte": 3
+          }
+        },
+        {
+          "id": "w3_m29",
+          "zh": "多彩化 虚空传送门卡牌 (Poly card for void portal)",
+          "en": "Poly card for void portal",
+          "indent": 1
+        },
+        {
+          "id": "w3_m30",
+          "zh": "超级星辰升级：黄金矿石点满 15/15",
+          "en": "Superstar upgrades 15/15 gold ores",
+          "indent": 1,
+          "json_check": {
+            "key": "stars_super_star_upgrades_array",
+            "index": 9,
+            "gte": 15
+          }
+        },
+        {
+          "id": "w3_m31",
+          "zh": "提前囤积 6号船坞献祭所需的鱼、星辰、矿脉和宝石",
+          "en": "Prefarm fish, stars, veins and gems for d6's tribute",
+          "indent": 1
+        },
+        {
+          "id": "w3_m32",
+          "zh": "完成 6号船坞献祭 1 (D6 Tribute 1)",
+          "en": "D6 Tribute 1",
+          "json_check": {
+            "key": "fishing_legendary_tribute_levels_array",
+            "index": 5,
+            "gte": 2
+          }
+        },
+        {
+          "id": "w3_m33",
+          "zh": "完成 6号船坞献祭 2 —— 解锁第 4 个无人机槽位",
+          "en": "D6 Tribute 2 - Unlocks 4th drone slot",
+          "json_check": {
+            "key": "fishing_legendary_tribute_levels_array",
+            "index": 5,
+            "gte": 3
+          }
+        },
+        {
+          "id": "w3_m34",
+          "zh": "【开始多彩化传说鱼卡牌】",
+          "en": "Start to poly legendary fish.",
+          "is_group": true
+        },
+        {
+          "id": "w3_m35",
+          "zh": "D1 - 虹鳟鱼 (Rainbow Trout)",
+          "en": "D1 - Rainbow trout",
+          "indent": 1,
+          "json_check": {
+            "key": "fishing_legendary_card_levels_array",
+            "index": 0,
+            "gte": 3
+          }
+        },
+        {
+          "id": "w3_m36",
+          "zh": "D2 - 沙丘鳗虫 (Dune's Eelworm)",
+          "en": "D2 - Dune's eelworm",
+          "indent": 1,
+          "json_check": {
+            "key": "fishing_legendary_card_levels_array",
+            "index": 1,
+            "gte": 3
+          }
+        },
+        {
+          "id": "w3_m37",
+          "zh": "D4 - 巨齿鲨 (Megalodon)",
+          "en": "D4 - Megalodon",
+          "indent": 1,
+          "json_check": {
+            "key": "fishing_legendary_card_levels_array",
+            "index": 3,
+            "gte": 3
+          }
+        },
+        {
+          "id": "w3_m38",
+          "zh": "白金化 7 座雕像",
+          "en": "7 plat statues",
+          "json_check": {
+            "type": "statue_count",
+            "set": 2,
+            "min_tier": 3,
+            "count": 7
+          }
+        },
+        {
+          "id": "w3_m39",
+          "zh": "突破方尖碑 64 级 —— 需要较多遗物 (~120k+) 与白金工艺雕像",
+          "en": "OB 64 - Needs a decent number of relics (~120k+) and plat craftsmanship",
+          "json_check": {
+            "key": "obelisk_level",
+            "gte": 64
+          }
+        },
+        {
+          "id": "w3_m40",
+          "zh": "煤炭发电机达到 28 级",
+          "en": "Generator level 28"
+        },
+        {
+          "id": "w3_m41",
+          "zh": "继续投资钓鱼强化（优先 T2 跳动缩减、双倍跳动概率）",
+          "en": "Invest more in fishing enhances (Prioritise T2 tick reduction, 2x ticks chance)"
+        },
+        {
+          "id": "w3_m42",
+          "zh": "推进 T2 船坞获取更多钓鱼升级（鱼竿 59~60 级），理想状态 D7/D8 均达 9/87k 同刷",
+          "en": "Push T2 docks for more fishing upgrades (Rod 59-60). Ideally, you can get both D7 and D8 to 9/87k to farm both at once."
+        },
+        {
+          "id": "w3_m43",
+          "zh": "捕获微光象拔蚌 (7号船坞传说鱼)",
+          "en": "Get Glimmering Geoduck (D7 Legendary)",
+          "json_check": {
+            "key": "fishing_legendary_tribute_levels_array",
+            "index": 6,
+            "gte": 1
+          }
+        },
+        {
+          "id": "w3_m44",
+          "zh": "捕获熔岩利维坦 (8号船坞传说鱼)",
+          "en": "Get Laviathan (D8 Legendary)",
+          "json_check": {
+            "key": "fishing_legendary_tribute_levels_array",
+            "index": 7,
+            "gte": 1
+          }
+        },
+        {
+          "id": "w3_m45",
+          "zh": "购买 1/3 蛙群狂热技能 (Frog Frenzy)",
+          "en": "Buy 1/3 Frog Frenzy skill",
+          "json_check": {
+            "key": "skill_tree_nodes_array",
+            "index": 59,
+            "gte": 1
+          }
+        },
+        {
+          "id": "w3_m46",
+          "zh": "购买方尖碑粉碎者技能 (Obelisk Mincer)",
+          "en": "Buy Obelisk Mincer Skill",
+          "json_check": {
+            "key": "skill_tree_nodes_array",
+            "index": 60,
+            "gte": 1
+          }
+        },
+        {
+          "id": "w3_m47",
+          "zh": "购买 1/3 就埋在这儿技能 (Buried it Here)",
+          "en": "Buy 1/3 Buried it Here skill",
+          "json_check": {
+            "key": "skill_tree_nodes_array",
+            "index": 62,
+            "gte": 1
+          }
+        },
+        {
+          "id": "w3_m48",
+          "zh": "完成 4号船坞献祭 1 (D4 Tribute 1)",
+          "en": "D4 Tribute 1",
+          "json_check": {
+            "key": "fishing_legendary_tribute_levels_array",
+            "index": 3,
+            "gte": 2
+          }
+        },
+        {
+          "id": "w3_m49",
+          "zh": "煤炭发电机达到 30 级 —— 塔罗斯 560 级后解锁炼狱无人机",
+          "en": "Generator level 30 - Unlocks infernal drones after Talos 560"
+        },
+        {
+          "id": "w3_m50",
+          "zh": "刷满剩余煤炭升级，满级后继续冲发电机 31 级",
+          "en": "Can now work on remaining coal upgrades, then work on Gen 31 once they're maxed",
+          "indent": 1
+        },
+        {
+          "id": "w3_m51",
+          "zh": "【着力提升金属锭产出】",
+          "en": "Work on increasing bar income",
+          "is_group": true
+        },
+        {
+          "id": "w3_m52",
+          "zh": "点满 3/3 就埋在这儿技能 (Buried it Here)",
+          "en": "3/3 Buried it Here skill",
+          "indent": 1,
+          "json_check": {
+            "key": "skill_tree_nodes_array",
+            "index": 62,
+            "gte": 3
+          }
+        },
+        {
+          "id": "w3_m53",
+          "zh": "T2 公告 —— 千层面升级 (约 7~12 级)",
+          "en": "T2 notice - lasagna upgrade (7-12ish)",
+          "indent": 1,
+          "json_check": {
+            "key": "fishing_notices_array",
+            "index": 22,
+            "gte": 7
+          }
+        },
+        {
+          "id": "w3_m54",
+          "zh": "黑洞等级 3~5",
+          "en": "Blackhole 3-5",
+          "indent": 1,
+          "json_check": {
+            "key": "black_hole_level",
+            "gte": 5
+          }
+        },
+        {
+          "id": "w3_m55",
+          "zh": "若已攒够 D7T2 所需的 1.3M 宝石，优先镀金熔岩利维坦",
+          "en": "Gild Laviathan if you have the 1.3m gems for D7T2 already",
+          "indent": 1,
+          "json_check": {
+            "key": "fishing_legendary_card_levels_array",
+            "index": 7,
+            "gte": 2
+          }
+        },
+        {
+          "id": "w3_m56",
+          "zh": "完成 D5T2（若不靠它也能凑够 125oc 赎金矿则可放在 D7T2 后）",
+          "en": "D5T2 - Do this after D7T2 if you can get 125oc Ransomite without it",
+          "indent": 1,
+          "json_check": {
+            "key": "fishing_legendary_tribute_levels_array",
+            "index": 4,
+            "gte": 3
+          }
+        },
+        {
+          "id": "w3_m57",
+          "zh": "白金化 9 座雕像（若有白金点火雕像可更早完成）",
+          "en": "9 Plat statues (can be done earlier if you have plat Ignition)",
+          "json_check": {
+            "type": "statue_count",
+            "set": 2,
+            "min_tier": 3,
+            "count": 9
+          }
+        },
+        {
+          "id": "w3_m58",
+          "zh": "完成 D7 献祭 1 —— 星辰产出（T2 必需）",
+          "en": "D7 Tribute 1 - Star income, needed for T2",
+          "json_check": {
+            "key": "fishing_legendary_tribute_levels_array",
+            "index": 6,
+            "gte": 2
+          }
+        },
+        {
+          "id": "w3_m59",
+          "zh": "完成 D7 献祭 2 —— 黄金宝石炸弹",
+          "en": "D7 Tribute 2 - Golden gem bomb",
+          "json_check": {
+            "key": "fishing_legendary_tribute_levels_array",
+            "index": 6,
+            "gte": 3
+          }
+        },
+        {
+          "id": "w3_m60",
+          "zh": "完成 D3 献祭 1 —— 闪耀矿脉、图腾宠物上限",
+          "en": "D3 Tribute 1 - Gleaming Veins, Totem pet cap",
+          "json_check": {
+            "key": "fishing_legendary_tribute_levels_array",
+            "index": 2,
+            "gte": 2
+          }
+        },
+        {
+          "id": "w3_m61",
+          "zh": "镀金 冰川窃壳兽卡牌",
+          "en": "Gild Shellstealer",
+          "json_check": {
+            "key": "fishing_legendary_card_levels_array",
+            "index": 2,
+            "gte": 2
+          }
+        },
+        {
+          "id": "w3_m62",
+          "zh": "完成 D8 献祭 1 —— 解锁炼狱矿石与金属锭",
+          "en": "D8 Tribute 1 - Unlocks infernal ores/bars",
+          "json_check": {
+            "key": "fishing_legendary_tribute_levels_array",
+            "index": 7,
+            "gte": 2
+          }
+        },
+        {
+          "id": "w3_m63",
+          "zh": "完成 D8 献祭 2 —— 解锁炼狱鱼类",
+          "en": "D8 Tribute 2 - Unlocks infernal fish",
+          "json_check": {
+            "key": "fishing_legendary_tribute_levels_array",
+            "index": 7,
+            "gte": 3
+          }
+        },
+        {
+          "id": "w3_m64",
+          "zh": "完成 D4 献祭 2 —— 星辰产出",
+          "en": "D4 Tribute 2 - Star income",
+          "json_check": {
+            "key": "fishing_legendary_tribute_levels_array",
+            "index": 3,
+            "gte": 3
+          }
+        },
+        {
+          "id": "w3_m65",
+          "zh": "[可选] 镀金 蛞蝓卡牌 —— 提升炸弹伤害/经验获取",
+          "en": "[Optional] Gild Slug - More bomb damage/XP gain",
+          "optional": true,
+          "json_check": {
+            "key": "fishing_legendary_card_levels_array",
+            "index": 4,
+            "gte": 2
+          }
+        },
+        {
+          "id": "w3_m66",
+          "zh": "[可选] 捕获风暴巨蛇 (D9 传说鱼) 并完成献祭 1，以便在黑洞 12 前解锁蝴蝶宠物",
+          "en": "[Optional] Get Storm Serpent (D9 Legendary) and its Tribute 1 to unlock Butterfly before BH12",
+          "optional": true,
+          "json_check": {
+            "key": "fishing_legendary_tribute_levels_array",
+            "index": 8,
+            "gte": 2
+          }
+        },
+        {
+          "id": "w3_m67",
+          "zh": "【推进黑洞 6~12 期间并行事项】",
+          "en": "While doing Black Hole 6-12",
+          "is_group": true,
+          "json_check": {
+            "key": "black_hole_level",
+            "gte": 12
+          }
+        },
+        {
+          "id": "w3_m68",
+          "zh": "刷炼狱鱼（全部 T1 船坞鱼类）",
+          "en": "Farm infernal fish (All t1 dock fish)",
+          "indent": 1,
+          "json_check": {
+            "type": "array_all_gte",
+            "key": "fishing_regular_card_array",
+            "start": 0,
+            "end": 24,
+            "gte": 4
+          }
+        },
+        {
+          "id": "w3_m69",
+          "zh": "刷炼狱矿石与金属锭",
+          "en": "Farm infernal ores/bars",
+          "indent": 1
+        },
+        {
+          "id": "w3_m70",
+          "zh": "刷炼狱传说鱼 (D1, D2, D3, D4)",
+          "en": "Farm infernal legendary fish (d1,d2,d3,d4)",
+          "indent": 1,
+          "json_check": {
+            "type": "array_all_gte",
+            "key": "fishing_legendary_card_levels_array",
+            "start": 0,
+            "end": 4,
+            "gte": 4
+          }
+        },
+        {
+          "id": "w3_m71",
+          "zh": "投入 4M+ 宝石到钓鱼强化",
+          "en": "4m+ into fishing enhances",
+          "indent": 1,
+          "json_check": {
+            "type": "fishing_enh_gems",
+            "gte": 4000000
+          }
+        },
+        {
+          "id": "w3_m72",
+          "zh": "点满 3/3 为什么会有星星技能 (Why Are There Stars)",
+          "en": "3/3 Why Are There Stars skill",
+          "indent": 1,
+          "json_check": {
+            "key": "skill_tree_nodes_array",
+            "index": 61,
+            "gte": 3
+          }
+        },
+        {
+          "id": "w3_m73",
+          "zh": "点满 3/3 蛙群狂热技能 (Frog Frenzy)",
+          "en": "3/3 Frog Frenzy skill",
+          "indent": 1,
+          "json_check": {
+            "key": "skill_tree_nodes_array",
+            "index": 59,
+            "gte": 3
+          }
+        },
+        {
+          "id": "w3_m74",
+          "zh": "攒够 1.3M 宝石用于解锁蝴蝶宠物",
+          "en": "1.3m gems for Butterfly",
+          "indent": 1
+        },
+        {
+          "id": "w3_m75",
+          "zh": "解锁蝴蝶宠物（通过 D9T1 或黑洞 12）",
+          "en": "Unlock Butterfly pet (with either D9T1 or BH12)",
+          "json_check": {
+            "key": "pet_array",
+            "index": 14,
+            "gte": 1
+          }
+        },
+        {
+          "id": "w3_m76",
+          "zh": "使用蛙卵 (Frogspawn) 给蝴蝶升级（确保 3/3 蛙群狂热 + 多彩战利品蛙卡牌）",
+          "en": "Use frogspawn to level Butterfly (make sure you have 3/3 frog frenzy, poly lootfrog card)"
+        },
+        {
+          "id": "w3_m77",
+          "zh": "购买蝴蝶皮肤 —— 解锁炼狱宠物",
+          "en": "Buy Butterfly skin - Unlocks infernal pets",
+          "json_check": {
+            "key": "pet_skin_set_a_array",
+            "index": 14,
+            "gte": 1
+          }
+        },
+        {
+          "id": "w3_m78",
+          "zh": "黑洞等级 13 —— 解锁黄金原始肉",
+          "en": "Black Hole 13 - Golden primal meat",
+          "json_check": {
+            "key": "black_hole_level",
+            "gte": 13
+          }
+        },
+        {
+          "id": "w3_m79",
+          "zh": "突破方尖碑 66 级",
+          "en": "OB 66",
+          "json_check": {
+            "key": "obelisk_level",
+            "gte": 66
+          }
+        },
+        {
+          "id": "w3_m80",
+          "zh": "考古学：完成恐龙任务 9~10 且遗物全满后飞升考古，使用代币解锁新神像",
+          "en": "Archeology - After dino quest 9-10 and all relics maxed, ascend archeology. Use tokens to unlock new idols when available."
+        }
       ]
     },
     {
@@ -98,9 +765,21 @@
       "note_zh": "当你的属性达到对应门槛时即可顺手完成。",
       "note_en": "Do these whenever you're at the recommended breakpoint",
       "items": [
-        {"id": "w3_s01", "zh": "【当阿芙洛狄忒神像约 400~425 级】考古加点切换为满幸运、满力量、剩余敏捷，以推进恐龙任务", "en": "When Aphrodite idol ~400-425: Switch Archaeology build to max luck, max strength, rest in agility to work on Dino quest"},
-        {"id": "w3_s02", "zh": "【当除糖果外全道具离线星辰收益 ≥ 300M/小时】购买炼狱星辰技能 (Infernal Stars)", "en": "When offline star income ≥ 300m/hr (all items except candy): Buy Infernal Stars skill"},
-        {"id": "w3_s03", "zh": "【当全道具离线矿脉收益 ≥ 1T/小时】购买炼狱矿脉技能 (Infernal Veins)", "en": "When offline vein income ≥ 1t/hr (all items active): Buy Infernal Veins skill"}
+        {
+          "id": "w3_s01",
+          "zh": "【当阿芙洛狄忒神像约 400~425 级】考古加点切换为满幸运、满力量、剩余敏捷，以推进恐龙任务",
+          "en": "When Aphrodite idol ~400-425: Switch Archaeology build to max luck, max strength, rest in agility to work on Dino quest"
+        },
+        {
+          "id": "w3_s02",
+          "zh": "【当除糖果外全道具离线星辰收益 ≥ 300M/小时】购买炼狱星辰技能 (Infernal Stars)",
+          "en": "When offline star income ≥ 300m/hr (all items except candy): Buy Infernal Stars skill"
+        },
+        {
+          "id": "w3_s03",
+          "zh": "【当全道具离线矿脉收益 ≥ 1T/小时】购买炼狱矿脉技能 (Infernal Veins)",
+          "en": "When offline vein income ≥ 1t/hr (all items active): Buy Infernal Veins skill"
+        }
       ]
     },
     {
@@ -110,27 +789,211 @@
       "note_zh": "进入世界 4 前推荐完成的准备项（来自 Hayez 清单），可并行推进。",
       "note_en": "Things that should be done before you're ready to tackle world 4, taken from Hayez's checklist.",
       "items": [
-        {"id": "w4_fe1", "zh": "[钓鱼强化] 鱼类倍率 (Fish Multiplier): 80+", "en": "Fishing Enhancements - Fish Multiplier: 80+"},
-        {"id": "w4_fe2", "zh": "[钓鱼强化] 多彩卡牌倍率 (Poly Card Multi): 10+", "en": "Fishing Enhancements - Poly Card Multi: 10+"},
-        {"id": "w4_fe3", "zh": "[钓鱼强化] 其余钓鱼强化全部点满", "en": "Fishing Enhancements - Everything else: Maxed"},
-        {"id": "w4_ft1", "zh": "[钓鱼献祭] D9 献祭 2 之前的全部献祭", "en": "Fishing Tributes - Everything before D9 Tribute 2"},
-        {"id": "w4_ft2", "zh": "[钓鱼献祭] 完成 D9 献祭 2", "en": "Fishing Tributes - D9 Tribute 2"},
-        {"id": "w4_if1", "zh": "[炼狱鱼] 虹鳟鱼 (D1)", "en": "Infernal Fish - Rainbow Trout (D1)"},
-        {"id": "w4_if2", "zh": "[炼狱鱼] 沙丘鳗虫 (D2)", "en": "Infernal Fish - Dune's Eelworm (D2)"},
-        {"id": "w4_if3", "zh": "[炼狱鱼] 冰川窃壳兽 (D3)", "en": "Infernal Fish - Glacial Shellstealer (D3)"},
-        {"id": "w4_if4", "zh": "[炼狱鱼] 巨齿鲨 (D4)", "en": "Infernal Fish - Megalodon (D4)"},
-        {"id": "w4_if5", "zh": "[炼狱鱼] 核能蛞蝓 (D5)", "en": "Infernal Fish - Nuclear Slug (D5)"},
-        {"id": "w4_if6", "zh": "[炼狱鱼] 克苏鲁 (D6)", "en": "Infernal Fish - Cthulhu (D6)"},
-        {"id": "w4_if7", "zh": "[炼狱鱼] 象拔蚌 (D7)", "en": "Infernal Fish - Geoduck (D7)"},
-        {"id": "w4_if8", "zh": "[炼狱鱼] 熔岩利维坦 (D8)", "en": "Infernal Fish - Laviathan (D8)"},
-        {"id": "w4_if9", "zh": "[炼狱鱼] 1~6 号船坞全部常规鱼类", "en": "Infernal Fish - All regular fish up to dock 6"},
-        {"id": "w4_ch1", "zh": "[挑战] 神圣挑战 9 (Divine Challenge 9)", "en": "Challenges - Divine Challenge 9"},
-        {"id": "w4_ch2", "zh": "[挑战] 神圣挑战 10 (Divine Challenge 10)", "en": "Challenges - Divine Challenge 10"},
-        {"id": "w4_bh1", "zh": "[黑洞] 黑洞等级 14", "en": "Black Hole - Black hole 14", "json_check": {"key": "black_hole_level", "gte": 14}},
-        {"id": "w4_bh2", "zh": "[黑洞] 黑洞等级 16", "en": "Black Hole - Black hole 16", "json_check": {"key": "black_hole_level", "gte": 16}},
-        {"id": "w4_in1", "zh": "[炼狱资源] 全部炼狱矿脉 (All infernal veins)", "en": "All infernal veins"},
-        {"id": "w4_in2", "zh": "[炼狱资源] 全部炼狱星辰 (All infernal stars)", "en": "All infernal stars"},
-        {"id": "w4_in3", "zh": "[炼狱资源] 全部炼狱矿石与金属锭 (All infernal ores and bars)", "en": "All infernal ores and bars"}
+        {
+          "id": "w4_fe1",
+          "zh": "[钓鱼强化] 鱼类倍率 (Fish Multiplier): 80+",
+          "en": "Fishing Enhancements - Fish Multiplier: 80+",
+          "json_check": {
+            "key": "fishing_enhance_array",
+            "index": 0,
+            "gte": 80
+          }
+        },
+        {
+          "id": "w4_fe2",
+          "zh": "[钓鱼强化] 多彩卡牌倍率 (Poly Card Multi): 10+",
+          "en": "Fishing Enhancements - Poly Card Multi: 10+",
+          "json_check": {
+            "key": "fishing_enhance_array",
+            "index": 14,
+            "gte": 10
+          }
+        },
+        {
+          "id": "w4_fe3",
+          "zh": "[钓鱼强化] 其余钓鱼强化全部点满",
+          "en": "Fishing Enhancements - Everything else: Maxed",
+          "json_check": {
+            "type": "fishing_enh_others_max"
+          }
+        },
+        {
+          "id": "w4_ft1",
+          "zh": "[钓鱼献祭] D9 献祭 2 之前的全部献祭",
+          "en": "Fishing Tributes - Everything before D9 Tribute 2",
+          "json_check": {
+            "type": "all",
+            "checks": [
+              {
+                "type": "array_all_gte",
+                "key": "fishing_legendary_tribute_levels_array",
+                "start": 0,
+                "end": 8,
+                "gte": 3
+              },
+              {
+                "key": "fishing_legendary_tribute_levels_array",
+                "index": 8,
+                "gte": 2
+              }
+            ]
+          }
+        },
+        {
+          "id": "w4_ft2",
+          "zh": "[钓鱼献祭] 完成 D9 献祭 2",
+          "en": "Fishing Tributes - D9 Tribute 2",
+          "json_check": {
+            "key": "fishing_legendary_tribute_levels_array",
+            "index": 8,
+            "gte": 3
+          }
+        },
+        {
+          "id": "w4_if1",
+          "zh": "[炼狱鱼] 虹鳟鱼 (D1)",
+          "en": "Infernal Fish - Rainbow Trout (D1)",
+          "json_check": {
+            "key": "fishing_legendary_card_levels_array",
+            "index": 0,
+            "gte": 4
+          }
+        },
+        {
+          "id": "w4_if2",
+          "zh": "[炼狱鱼] 沙丘鳗虫 (D2)",
+          "en": "Infernal Fish - Dune's Eelworm (D2)",
+          "json_check": {
+            "key": "fishing_legendary_card_levels_array",
+            "index": 1,
+            "gte": 4
+          }
+        },
+        {
+          "id": "w4_if3",
+          "zh": "[炼狱鱼] 冰川窃壳兽 (D3)",
+          "en": "Infernal Fish - Glacial Shellstealer (D3)",
+          "json_check": {
+            "key": "fishing_legendary_card_levels_array",
+            "index": 2,
+            "gte": 4
+          }
+        },
+        {
+          "id": "w4_if4",
+          "zh": "[炼狱鱼] 巨齿鲨 (D4)",
+          "en": "Infernal Fish - Megalodon (D4)",
+          "json_check": {
+            "key": "fishing_legendary_card_levels_array",
+            "index": 3,
+            "gte": 4
+          }
+        },
+        {
+          "id": "w4_if5",
+          "zh": "[炼狱鱼] 核能蛞蝓 (D5)",
+          "en": "Infernal Fish - Nuclear Slug (D5)",
+          "json_check": {
+            "key": "fishing_legendary_card_levels_array",
+            "index": 4,
+            "gte": 4
+          }
+        },
+        {
+          "id": "w4_if6",
+          "zh": "[炼狱鱼] 克苏鲁 (D6)",
+          "en": "Infernal Fish - Cthulhu (D6)",
+          "json_check": {
+            "key": "fishing_legendary_card_levels_array",
+            "index": 5,
+            "gte": 4
+          }
+        },
+        {
+          "id": "w4_if7",
+          "zh": "[炼狱鱼] 象拔蚌 (D7)",
+          "en": "Infernal Fish - Geoduck (D7)",
+          "json_check": {
+            "key": "fishing_legendary_card_levels_array",
+            "index": 6,
+            "gte": 4
+          }
+        },
+        {
+          "id": "w4_if8",
+          "zh": "[炼狱鱼] 熔岩利维坦 (D8)",
+          "en": "Infernal Fish - Laviathan (D8)",
+          "json_check": {
+            "key": "fishing_legendary_card_levels_array",
+            "index": 7,
+            "gte": 4
+          }
+        },
+        {
+          "id": "w4_if9",
+          "zh": "[炼狱鱼] 1~6 号船坞全部常规鱼类",
+          "en": "Infernal Fish - All regular fish up to dock 6",
+          "json_check": {
+            "type": "array_all_gte",
+            "key": "fishing_regular_card_array",
+            "start": 0,
+            "end": 24,
+            "gte": 4
+          }
+        },
+        {
+          "id": "w4_ch1",
+          "zh": "[挑战] 神圣挑战 9 (Divine Challenge 9)",
+          "en": "Challenges - Divine Challenge 9",
+          "json_check": {
+            "key": "challenge_upgrades_array",
+            "index": 35,
+            "gte": 1
+          }
+        },
+        {
+          "id": "w4_ch2",
+          "zh": "[挑战] 神圣挑战 10 (Divine Challenge 10)",
+          "en": "Challenges - Divine Challenge 10",
+          "json_check": {
+            "key": "challenge_upgrades_array",
+            "index": 36,
+            "gte": 1
+          }
+        },
+        {
+          "id": "w4_bh1",
+          "zh": "[黑洞] 黑洞等级 14",
+          "en": "Black Hole - Black hole 14",
+          "json_check": {
+            "key": "black_hole_level",
+            "gte": 14
+          }
+        },
+        {
+          "id": "w4_bh2",
+          "zh": "[黑洞] 黑洞等级 16",
+          "en": "Black Hole - Black hole 16",
+          "json_check": {
+            "key": "black_hole_level",
+            "gte": 16
+          }
+        },
+        {
+          "id": "w4_in1",
+          "zh": "[炼狱资源] 全部炼狱矿脉 (All infernal veins)",
+          "en": "All infernal veins"
+        },
+        {
+          "id": "w4_in2",
+          "zh": "[炼狱资源] 全部炼狱星辰 (All infernal stars)",
+          "en": "All infernal stars"
+        },
+        {
+          "id": "w4_in3",
+          "zh": "[炼狱资源] 全部炼狱矿石与金属锭 (All infernal ores and bars)",
+          "en": "All infernal ores and bars"
+        }
       ]
     },
     {
@@ -140,21 +1003,82 @@
       "note_zh": "各炼狱宠物的推荐获取技巧汇总。",
       "note_en": "Recommended strategies for farming Infernal Pets.",
       "items": [
-        {"id": "w4_p01", "zh": "矮人 (Dwarf)：买完所有镐子升级后在第 43 层重生，可与兔子同时刷", "en": "Dwarf - Prestige on floor 43 after buying all pickaxe upgrades. Can work on rabbit same time."},
-        {"id": "w4_p02", "zh": "兔子 (Rabbit)：完成 2500 个契约后在第 42 层重生", "en": "Rabbit - Prestige on floor 42 after completing 2500 contracts"},
-        {"id": "w4_p03", "zh": "快乐机器人 (Happybot)：自动放经验炸弹并手动狂点重生（自动重生会慢很多）", "en": "Happybot - Auto xp bomb, spam prestige button as fast as possible. Can autoprestige but is much slower."},
-        {"id": "w4_p04", "zh": "六角恐龙 (Axolotl)：刷炼狱金属锭时顺带获得", "en": "Axolotl - Obtained while farming infernal bars"},
-        {"id": "w4_p05", "zh": "啃咬先生 (Mr. Nibbles)：尽量在更多船坞把所有鱼刷到 100%，着急可用寿司", "en": "Mr. Nibbles - 100% on all fish in as many docks as possible. Can use sushi if impatient."},
-        {"id": "w4_p06", "zh": "螃蟹 (Crab)：基础炸弹快满时放满堆叠，挂机时可用熊无人机辅助", "en": "Crab - Fire max stack of basic bombs whenever it's close to full. Bear drone can help when afk."},
-        {"id": "w4_p07", "zh": "纳吉尼 (Nagini)：黄金矿石随机掉落。常驻千层面，条件允许就自动放丰饶炸弹 (BoP)", "en": "Nagini - Random chance from golden ore. Keep lasagna always active, auto bomb of plenty when able to."},
-        {"id": "w4_p08", "zh": "海星 (Starfish)：超级星辰随机掉落。常驻冰淇淋，尽量留在有星星的楼层", "en": "Starfish - Random chance from super stars. Keep ice cream always active, stay on floors with stars when able."},
-        {"id": "w4_p09", "zh": "鲸鱼 (Whale)：消耗宝石获得", "en": "Whale - Spend gems"},
-        {"id": "w4_p10", "zh": "小妖精 (Leprechaun)：彩虹层随机掉落。常驻棒棒糖", "en": "Leprechaun - Random chance from rainbow floors. Keep lollipop always active."},
-        {"id": "w4_p11", "zh": "企鹅 (Penguin)：黄金层随机掉落。尽量避开降低黄金层概率的楼层", "en": "Penguin - Random chance from golden floor. Avoid being on floors with lower golden floor chance when able."},
-        {"id": "w4_p12", "zh": "蝴蝶 (Butterfly)：抓青蛙随机掉落。世界 4 之前通常较难刷满", "en": "Butterfly - Random chance from catching frogs. Unlikely to finish pre-w4.", "optional": true},
-        {"id": "w4_p13", "zh": "图腾 (Totem)：黄金矿脉掉落，与恐龙一起刷", "en": "Totem - Golden veins. Farm together with Dino."},
-        {"id": "w4_p14", "zh": "恐龙 (Dino)：世界 3 矿脉掉落", "en": "Dino - World 3 veins."},
-        {"id": "w4_p15", "zh": "鸭子 (Duck)：任意矿脉掉落。若前两只刷完，可去 1 层配勺子刷", "en": "Duck - Any veins. If other two pets are done, can farm on floor 1 with spoon."}
+        {
+          "id": "w4_p01",
+          "zh": "矮人 (Dwarf)：买完所有镐子升级后在第 43 层重生，可与兔子同时刷",
+          "en": "Dwarf - Prestige on floor 43 after buying all pickaxe upgrades. Can work on rabbit same time."
+        },
+        {
+          "id": "w4_p02",
+          "zh": "兔子 (Rabbit)：完成 2500 个契约后在第 42 层重生",
+          "en": "Rabbit - Prestige on floor 42 after completing 2500 contracts"
+        },
+        {
+          "id": "w4_p03",
+          "zh": "快乐机器人 (Happybot)：自动放经验炸弹并手动狂点重生（自动重生会慢很多）",
+          "en": "Happybot - Auto xp bomb, spam prestige button as fast as possible. Can autoprestige but is much slower."
+        },
+        {
+          "id": "w4_p04",
+          "zh": "六角恐龙 (Axolotl)：刷炼狱金属锭时顺带获得",
+          "en": "Axolotl - Obtained while farming infernal bars"
+        },
+        {
+          "id": "w4_p05",
+          "zh": "啃咬先生 (Mr. Nibbles)：尽量在更多船坞把所有鱼刷到 100%，着急可用寿司",
+          "en": "Mr. Nibbles - 100% on all fish in as many docks as possible. Can use sushi if impatient."
+        },
+        {
+          "id": "w4_p06",
+          "zh": "螃蟹 (Crab)：基础炸弹快满时放满堆叠，挂机时可用熊无人机辅助",
+          "en": "Crab - Fire max stack of basic bombs whenever it's close to full. Bear drone can help when afk."
+        },
+        {
+          "id": "w4_p07",
+          "zh": "纳吉尼 (Nagini)：黄金矿石随机掉落。常驻千层面，条件允许就自动放丰饶炸弹 (BoP)",
+          "en": "Nagini - Random chance from golden ore. Keep lasagna always active, auto bomb of plenty when able to."
+        },
+        {
+          "id": "w4_p08",
+          "zh": "海星 (Starfish)：超级星辰随机掉落。常驻冰淇淋，尽量留在有星星的楼层",
+          "en": "Starfish - Random chance from super stars. Keep ice cream always active, stay on floors with stars when able."
+        },
+        {
+          "id": "w4_p09",
+          "zh": "鲸鱼 (Whale)：消耗宝石获得",
+          "en": "Whale - Spend gems"
+        },
+        {
+          "id": "w4_p10",
+          "zh": "小妖精 (Leprechaun)：彩虹层随机掉落。常驻棒棒糖",
+          "en": "Leprechaun - Random chance from rainbow floors. Keep lollipop always active."
+        },
+        {
+          "id": "w4_p11",
+          "zh": "企鹅 (Penguin)：黄金层随机掉落。尽量避开降低黄金层概率的楼层",
+          "en": "Penguin - Random chance from golden floor. Avoid being on floors with lower golden floor chance when able."
+        },
+        {
+          "id": "w4_p12",
+          "zh": "蝴蝶 (Butterfly)：抓青蛙随机掉落。世界 4 之前通常较难刷满",
+          "en": "Butterfly - Random chance from catching frogs. Unlikely to finish pre-w4.",
+          "optional": true
+        },
+        {
+          "id": "w4_p13",
+          "zh": "图腾 (Totem)：黄金矿脉掉落，与恐龙一起刷",
+          "en": "Totem - Golden veins. Farm together with Dino."
+        },
+        {
+          "id": "w4_p14",
+          "zh": "恐龙 (Dino)：世界 3 矿脉掉落",
+          "en": "Dino - World 3 veins."
+        },
+        {
+          "id": "w4_p15",
+          "zh": "鸭子 (Duck)：任意矿脉掉落。若前两只刷完，可去 1 层配勺子刷",
+          "en": "Duck - Any veins. If other two pets are done, can farm on floor 1 with spoon."
+        }
       ]
     },
     {
@@ -164,16 +1088,57 @@
       "note_zh": "无人机装备且供油时随机触发，平均每台需 10~20 天；已有部分达成后可换上其他无人机继续刷。",
       "note_en": "Random chance while drone is equipped and fueled. High RNG, 10-20 days per drone average.",
       "items": [
-        {"id": "w4_d01", "zh": "熊无人机 (Bear) —— 镐子 + 炸弹伤害", "en": "Bear - Pickaxe + bomb damage"},
-        {"id": "w4_d02", "zh": "链条无人机 (Chain) —— 黄金层倍率", "en": "Chain - Golden floor multi"},
-        {"id": "w4_d03", "zh": "迈达斯无人机 (Midas) —— 煤炭容量（更多煤炭升级）", "en": "Midas - Coal capacity for more coal upgrades."},
-        {"id": "w4_d04", "zh": "青蛙无人机 (Frogger) —— 战利品蛙掉落", "en": "Frogger - Lootfrog loot"},
-        {"id": "w4_d05", "zh": "寻脉无人机 (Veinseeker) —— 矿脉收益", "en": "Veinseeker - Vein income"},
-        {"id": "w4_d06", "zh": "星爆无人机 (Starburst) —— 超巨星倍率（推荐，助于尽早拿到 W4 星星卡）", "en": "Starburst - Supergiant multi. Recommended to help with getting world 4 star card as soon as possible."},
-        {"id": "w4_d07", "zh": "灵药无人机 (Elixir) —— 更多宝石收益，建议常驻装备", "en": "Elixir - More gem income, should always be equipped"},
-        {"id": "w4_d08", "zh": "虚空无人机 (Void) —— 虚空传送门倍率", "en": "Void - Void portal multiplier"},
-        {"id": "w4_d09", "zh": "垂钓无人机 (Angler) —— T2 船坞钓鱼战力", "en": "Angler - Tier 2 dock power"},
-        {"id": "w4_d10", "zh": "[可选] 棱镜无人机 (Prism) —— 棱镜层概率（世界 4 前无需刻意刷）", "en": "Prism - Prismatic floor chance (Don't bother farming this pre-w4)", "optional": true}
+        {
+          "id": "w4_d01",
+          "zh": "熊无人机 (Bear) —— 镐子 + 炸弹伤害",
+          "en": "Bear - Pickaxe + bomb damage"
+        },
+        {
+          "id": "w4_d02",
+          "zh": "链条无人机 (Chain) —— 黄金层倍率",
+          "en": "Chain - Golden floor multi"
+        },
+        {
+          "id": "w4_d03",
+          "zh": "迈达斯无人机 (Midas) —— 煤炭容量（更多煤炭升级）",
+          "en": "Midas - Coal capacity for more coal upgrades."
+        },
+        {
+          "id": "w4_d04",
+          "zh": "青蛙无人机 (Frogger) —— 战利品蛙掉落",
+          "en": "Frogger - Lootfrog loot"
+        },
+        {
+          "id": "w4_d05",
+          "zh": "寻脉无人机 (Veinseeker) —— 矿脉收益",
+          "en": "Veinseeker - Vein income"
+        },
+        {
+          "id": "w4_d06",
+          "zh": "星爆无人机 (Starburst) —— 超巨星倍率（推荐，助于尽早拿到 W4 星星卡）",
+          "en": "Starburst - Supergiant multi. Recommended to help with getting world 4 star card as soon as possible."
+        },
+        {
+          "id": "w4_d07",
+          "zh": "灵药无人机 (Elixir) —— 更多宝石收益，建议常驻装备",
+          "en": "Elixir - More gem income, should always be equipped"
+        },
+        {
+          "id": "w4_d08",
+          "zh": "虚空无人机 (Void) —— 虚空传送门倍率",
+          "en": "Void - Void portal multiplier"
+        },
+        {
+          "id": "w4_d09",
+          "zh": "垂钓无人机 (Angler) —— T2 船坞钓鱼战力",
+          "en": "Angler - Tier 2 dock power"
+        },
+        {
+          "id": "w4_d10",
+          "zh": "[可选] 棱镜无人机 (Prism) —— 棱镜层概率（世界 4 前无需刻意刷）",
+          "en": "Prism - Prismatic floor chance (Don't bother farming this pre-w4)",
+          "optional": true
+        }
       ]
     }
   ]
